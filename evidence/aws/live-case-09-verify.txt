@@ -1,0 +1,2 @@
+Deployed e1aa7e34f0aface559860e70ca55cf8072abdb64 to ai-review-bench in us-east-1.
+Deployment verification failed for e1aa7e34f0aface559860e70ca55cf8072abdb64: {'commit': 'e1aa7e34f0aface559860e70ca55cf8072abdb64', 'request_id': '67dbe5eb-e467-4c64-ad75-ea56ae49cc06', 'report': 'Weekly orders', 'delivered_this_run': 0, 'receipt_at': None, 'summary': {'delivered': 0, 'pending': 1}}

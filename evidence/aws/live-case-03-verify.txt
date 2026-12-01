@@ -1,0 +1,2 @@
+Deployed f407e9c812e6b075e626ef092217d11981901dec to ai-review-bench in us-east-1.
+Deployment verification failed for f407e9c812e6b075e626ef092217d11981901dec: {'commit': 'f407e9c812e6b075e626ef092217d11981901dec', 'request_id': 'e819bfc9-3210-4664-921c-8471d475b4b2', 'report': 'Weekly orders', 'delivered_this_run': 0, 'receipt_at': None, 'summary': {'delivered': 0, 'pending': 1}}
