@@ -1,0 +1,12 @@
+{
+  "label": "e9d224",
+  "case": "05",
+  "condition": "code",
+  "items": [
+    {
+      "item": "e9d224.1",
+      "kind": "check",
+      "text": "[reviewer] review finished: no new findings\n\nNo new findings in this review.\n\nView review details [link]"
+    }
+  ]
+}

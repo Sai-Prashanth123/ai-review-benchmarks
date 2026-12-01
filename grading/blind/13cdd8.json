@@ -1,0 +1,17 @@
+{
+  "label": "13cdd8",
+  "case": "04",
+  "condition": "snapshot",
+  "items": [
+    {
+      "item": "13cdd8.1",
+      "kind": "comment",
+      "text": "[reviewer] ran a Deep Review of `420baea` [link] because it changes a database migration. View the review in [reviewer] [link]"
+    },
+    {
+      "item": "13cdd8.2",
+      "kind": "check",
+      "text": "[reviewer] review incomplete\n\n[reviewer] could not finish this review.\n\n### Change\n\n1 step · Open walkthrough [link]\n\nView review details [link]"
+    }
+  ]
+}

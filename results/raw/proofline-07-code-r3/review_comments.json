@@ -1,0 +1,74 @@
+[
+  {
+    "_links": {
+      "html": {
+        "href": "https://github.com/Sai-Prashanth123/report-service-8/pull/7#discussion_r4758876069"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/Sai-Prashanth123/report-service-8/pulls/7"
+      },
+      "self": {
+        "href": "https://api.github.com/repos/Sai-Prashanth123/report-service-8/pulls/comments/4758876069"
+      }
+    },
+    "author_association": "NONE",
+    "body": "<!-- proofline:finding-series=01a232d8-7c92-73b3-8aa0-ee3ffca87a85 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** · Concurrent upgrades can abort a console command\n\nIf two invocations read schema version 1 before either upgrades, `migrate` in [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/68ef658388c5cc9ec890d030918fb6a0b36ea369/reports.py#L13-L20) can run [`migrations/002_pending_by_queue.sql`](https://github.com/Sai-Prashanth123/report-service-8/blob/68ef658388c5cc9ec890d030918fb6a0b36ea369/migrations/002_pending_by_queue.sql#L1-L2) again after the first invocation commits.\n\nSQLite rejects the duplicate index, and [`console.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/68ef658388c5cc9ec890d030918fb6a0b36ea369/console.py#L29-L35) exits before dispatching the command.\n\nUse `CREATE INDEX IF NOT EXISTS` in [`migrations/002_pending_by_queue.sql`](https://github.com/Sai-Prashanth123/report-service-8/blob/68ef658388c5cc9ec890d030918fb6a0b36ea369/migrations/002_pending_by_queue.sql#L1-L2).\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-12dd-73e7-84b5-b16f1239e443/findings/01a232d8-7c97-7467-bea3-1340544db9c8)",
+    "commit_id": "68ef658388c5cc9ec890d030918fb6a0b36ea369",
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": [],
+    "created_at": "2026-12-01T18:23:03Z",
+    "diff_hunk": "@@ -0,0 +1,2 @@\n+CREATE INDEX deliveries_due_by_queue ON deliveries (queue, scheduled_at, id)",
+    "html_url": "https://github.com/Sai-Prashanth123/report-service-8/pull/7#discussion_r4758876069",
+    "id": 4758876069,
+    "is_copilot_code_review": false,
+    "line": 1,
+    "node_id": "PRRC_kwDOWDH4pc8AAAABG6avpQ",
+    "original_commit_id": "68ef658388c5cc9ec890d030918fb6a0b36ea369",
+    "original_line": 1,
+    "original_position": 1,
+    "original_start_line": null,
+    "path": "migrations/002_pending_by_queue.sql",
+    "position": 1,
+    "pull_request_review_id": 6137391549,
+    "pull_request_url": "https://api.github.com/repos/Sai-Prashanth123/report-service-8/pulls/7",
+    "reactions": {
+      "+1": 0,
+      "-1": 0,
+      "confused": 0,
+      "eyes": 0,
+      "heart": 0,
+      "hooray": 0,
+      "laugh": 0,
+      "rocket": 0,
+      "total_count": 0,
+      "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-8/pulls/comments/4758876069/reactions"
+    },
+    "side": "RIGHT",
+    "start_line": null,
+    "start_side": null,
+    "subject_type": "line",
+    "updated_at": "2026-12-01T18:23:03Z",
+    "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-8/pulls/comments/4758876069",
+    "user": {
+      "avatar_url": "https://avatars.githubusercontent.com/in/4636559?v=4",
+      "events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/events{/privacy}",
+      "followers_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/followers",
+      "following_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/following{/other_user}",
+      "gists_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/apps/prooflinedev",
+      "id": 318282779,
+      "login": "prooflinedev[bot]",
+      "node_id": "BOT_kgDOEvicGw",
+      "organizations_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/orgs",
+      "received_events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/received_events",
+      "repos_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/subscriptions",
+      "type": "Bot",
+      "url": "https://api.github.com/users/prooflinedev%5Bbot%5D",
+      "user_view_type": "public"
+    }
+  }
+]

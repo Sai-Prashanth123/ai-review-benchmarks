@@ -1,0 +1,23 @@
+{
+  "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+  "branch": "change-05-ctx-r3",
+  "case": "05",
+  "collected_at": null,
+  "condition": "snapshot",
+  "event_ids": [],
+  "first_response_at": null,
+  "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+  "id": "greptile-05-snapshot-r3",
+  "notes": [
+    "not opened: Greptile canary PR (case 01) got no response; app not active on report-service-7"
+  ],
+  "opened_at": null,
+  "pr_number": null,
+  "pr_url": null,
+  "provider": "greptile",
+  "raw_sha256": {},
+  "repeat": 3,
+  "repo": "Sai-Prashanth123/report-service-7",
+  "status": "unattempted",
+  "triggered_at": null
+}

@@ -213,3 +213,23 @@ def final_grades() -> dict[str, dict]:
 
 def claim_counts(claims: list[dict]) -> Counter:
     return Counter(c["label"].split(":", 1)[0] for c in claims)
+
+
+def grader_workspace(grader: str, dest: Path) -> Path:
+    """Copy exactly what a grader may see into an empty folder: no identity map, no results, no other grades."""
+    import shutil
+    if dest.exists() and any(dest.iterdir()):
+        raise RuntimeError(f"{dest} is not empty")
+    dest.mkdir(parents=True, exist_ok=True)
+    allowed = ["protocol/PROTOCOL.md", "protocol/answer-key.json", f"grading/GRADER_{grader}.md"]
+    allowed += [str(p.relative_to(ROOT)).replace("\\", "/") for p in (ROOT / "cases").rglob("*") if p.is_file()]
+    allowed += [str(p.relative_to(ROOT)).replace("\\", "/") for p in (ROOT / "protocol" / "holdout").rglob("*") if p.is_file()]
+    for rel in allowed:
+        (dest / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / rel, dest / rel)
+    order = grader_order(grader)
+    (dest / "grading" / "blind").mkdir(parents=True, exist_ok=True)
+    for label in order:
+        shutil.copyfile(BLIND / f"{label}.json", dest / "grading" / "blind" / f"{label}.json")
+    (dest / "grading" / "ORDER.txt").write_text("\n".join(order) + "\n", encoding="utf-8")
+    return dest

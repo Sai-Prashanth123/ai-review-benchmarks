@@ -1,0 +1,30 @@
+[
+  {
+    "at": "2026-12-01T17:59:17Z",
+    "body": "Proofline review finished: 1 finding in this run\n\n### Findings\n\n- **Warning**: [Delivery skips the final partial batch](https://github.com/Sai-Prashanth123/report-service-8/pull/3#discussion_r4758567179) · Location: [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/6cca1e909a083c5a7f3fefc60ba637c2c84c411c/reports.py#L68-L89) lines 68 to 89\n\n### Change\n\n1 step · [Open walkthrough](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232bd-b278-7563-823f-d04b07f32b6c/walkthrough?from=check)\n\n[View review details](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232bd-b278-7563-823f-d04b07f32b6c)\n\n### Needs attention\n\n- 1 open finding needs attention.\n\n",
+    "conclusion": "success",
+    "id": "check_run:142861121944",
+    "kind": "check",
+    "url": "https://github.com/Sai-Prashanth123/report-service-8/runs/142861121944"
+  },
+  {
+    "at": "2026-12-01T17:59:19Z",
+    "body": "<!-- proofline:review-comment -->\n<!-- proofline:review-publication:ab1c47b8-d781-4cd9-8704-a7ee183127ad -->\n**Proofline** has 1 new finding to review.\n\n[View full review in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232bd-b278-7563-823f-d04b07f32b6c)\n\n<!-- proofline:published-findings -->\n<!-- proofline:published-finding-series=01a232c1-f267-7048-9f34-ebe9463997b5 -->\n<!-- proofline:published-thread-series=01a232c1-f267-7048-9f34-ebe9463997b5 -->\n<!-- /proofline:published-findings -->\n<!-- proofline:published-code=01a232c1-f269-7292-a49f-a32945ff701c -->\n<!-- proofline:published-code-thread=01a232c1-f269-7292-a49f-a32945ff701c -->",
+    "id": "review:6136983952",
+    "kind": "review",
+    "review_id": 6136983952,
+    "state": "COMMENTED",
+    "url": "https://github.com/Sai-Prashanth123/report-service-8/pull/3#pullrequestreview-6136983952"
+  },
+  {
+    "at": "2026-12-01T17:59:19Z",
+    "body": "<!-- proofline:finding-series=01a232c1-f267-7048-9f34-ebe9463997b5 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** · Delivery skips the final partial batch\n\n`deliver_due` in [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/6cca1e909a083c5a7f3fefc60ba637c2c84c411c/reports.py#L68-L89) only processes full batches, so it skips all jobs when fewer than 20 are due.\n\nSkipped jobs stay pending, and `main` in [`console.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/6cca1e909a083c5a7f3fefc60ba637c2c84c411c/console.py#L32-L35) prints a count that excludes them.\n\nUse `len(jobs)` as the range stop so the existing slice includes the final partial batch.\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232bd-b278-7563-823f-d04b07f32b6c/findings/01a232c1-f269-7292-a49f-a32945ff701c)",
+    "id": "review_comment:4758567179",
+    "in_reply_to": null,
+    "kind": "inline",
+    "line": 78,
+    "path": "reports.py",
+    "review_id": 6136983952,
+    "url": "https://github.com/Sai-Prashanth123/report-service-8/pull/3#discussion_r4758567179"
+  }
+]

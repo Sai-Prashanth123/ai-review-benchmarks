@@ -7,6 +7,7 @@ import hashlib
 import json
 import subprocess
 import sys
+from pathlib import Path
 
 from . import collect as collect_mod
 from . import grading, report, runner
@@ -119,6 +120,10 @@ def cmd_grader_order(args):
     print("\n".join(grading.grader_order(args.grader)))
 
 
+def cmd_grader_workspace(args):
+    print(grading.grader_workspace(args.grader, Path(args.dest)))
+
+
 def cmd_adjudicate(args):
     grading.adjudicate_interactive()
 
@@ -160,6 +165,10 @@ def main(argv=None):
     g = sub.add_parser("grader-order", help="print a grader's shuffled packet order")
     g.add_argument("grader", choices=["A", "B"])
     g.set_defaults(fn=cmd_grader_order)
+    w = sub.add_parser("grader-workspace", help="build an isolated folder for one grader")
+    w.add_argument("grader", choices=["A", "B"])
+    w.add_argument("dest")
+    w.set_defaults(fn=cmd_grader_workspace)
     sub.add_parser("adjudicate", help="human second reader for disagreements").set_defaults(fn=cmd_adjudicate)
     sub.add_parser("report", help="regenerate results tables and HTML").set_defaults(fn=cmd_report)
     args = cli.parse_args(argv)

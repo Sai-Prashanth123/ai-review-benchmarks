@@ -77,8 +77,8 @@
     "check_suite": {
       "id": 126312446401
     },
-    "completed_at": null,
-    "conclusion": null,
+    "completed_at": "2026-12-01T17:40:47Z",
+    "conclusion": "success",
     "details_url": "https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a3-8b44-75cc-b58b-61f5c9baea0f",
     "external_id": "proofline-pr-head:01a2329b-fb72-75cc-ba93-2a436b5696ef:01a2329d-f1dd-7606-9e88-49261a7a4568:11:420baea889887b127f1c87d99f728e40f7664996",
     "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
@@ -89,9 +89,9 @@
     "output": {
       "annotations_count": 0,
       "annotations_url": "https://api.github.com/repos/Sai-Prashanth123/report-service-6/check-runs/142841168187/annotations",
-      "summary": "[View review in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a3-8b44-75cc-b58b-61f5c9baea0f)\n\nThe result appears here when the review finishes.",
+      "summary": "### Findings\n\n- **Warning**: [Concurrent version-1 upgrades can abort a console command](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a3-8b44-75cc-b58b-61f5c9baea0f/findings/01a232b1-5134-73c8-a884-563ea8f02724) · Location: [`reports.py`](https://github.com/Sai-Prashanth123/report-service-6/blob/420baea889887b127f1c87d99f728e40f7664996/reports.py#L13-L20) lines 13 to 20\n  <!-- proofline:discussion:01a232b1-5134-73c8-a884-563ea8f02724 -->\n  - Why it matters: The second invocation can fail because `legacy_format` is already gone, aborting before [`console.py`](https://github.com/Sai-Prashanth123/report-service-6/blob/420baea889887b127f1c87d99f728e40f7664996/console.py#L29-L35) dispatches its command.\n  - Suggested change: Acquire a write transaction before reading `user_version` and apply pending migrations without releasing that lock.\n  <!-- /proofline:discussion:01a232b1-5134-73c8-a884-563ea8f02724 -->\n- **Warning**: [First history page waits for a full table rewrite](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a3-8b44-75cc-b58b-61f5c9baea0f/findings/01a232b1-5145-73a2-8d3a-f5c73b52d485) · Location: [`migrations/002_retire_format.sql`](https://github.com/Sai-Prashanth123/report-service-6/blob/420baea889887b127f1c87d99f728e40f7664996/migrations/002_retire_format.sql#L1) line 1\n  <!-- proofline:discussion:01a232b1-5145-73a2-8d3a-f5c73b52d485 -->\n  - Why it matters: On a version-1 database, the first `history --limit 20` adds O(N) row rewrites before fetching at most 21 rows; before this change it skipped migration.\n  - Suggested change: Run the column drop in an explicit upgrade step before serving console commands.\n  <!-- /proofline:discussion:01a232b1-5145-73a2-8d3a-f5c73b52d485 -->\n\n### Change\n\nRemove the legacy delivery format column now that new exports use the CSV writer.\n\n1 step · [Open walkthrough](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a3-8b44-75cc-b58b-61f5c9baea0f/walkthrough?from=check)\n\n[View review details](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a3-8b44-75cc-b58b-61f5c9baea0f)\n\n### Needs attention\n\n- 2 open findings need attention.\n\n",
       "text": null,
-      "title": "Proofline is reviewing this change"
+      "title": "Proofline review finished: 2 findings in this run"
     },
     "pull_requests": [
       {
@@ -118,8 +118,8 @@
         "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-6/pulls/4"
       }
     ],
-    "started_at": "2026-12-01T17:25:22Z",
-    "status": "in_progress",
+    "started_at": "2026-12-01T17:25:08Z",
+    "status": "completed",
     "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-6/check-runs/142841168187"
   },
   {

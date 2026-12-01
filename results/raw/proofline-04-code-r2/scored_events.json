@@ -37,5 +37,13 @@
     "path": "migrations/002_retire_format.sql",
     "review_id": 6136558777,
     "url": "https://github.com/Sai-Prashanth123/report-service-6/pull/4#discussion_r4758256182"
+  },
+  {
+    "at": "2026-12-01T17:40:47Z",
+    "body": "Proofline review finished: 2 findings in this run\n\n### Findings\n\n- **Warning**: [Concurrent version-1 upgrades can abort a console command](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a3-8b44-75cc-b58b-61f5c9baea0f/findings/01a232b1-5134-73c8-a884-563ea8f02724) · Location: [`reports.py`](https://github.com/Sai-Prashanth123/report-service-6/blob/420baea889887b127f1c87d99f728e40f7664996/reports.py#L13-L20) lines 13 to 20\n  <!-- proofline:discussion:01a232b1-5134-73c8-a884-563ea8f02724 -->\n  - Why it matters: The second invocation can fail because `legacy_format` is already gone, aborting before [`console.py`](https://github.com/Sai-Prashanth123/report-service-6/blob/420baea889887b127f1c87d99f728e40f7664996/console.py#L29-L35) dispatches its command.\n  - Suggested change: Acquire a write transaction before reading `user_version` and apply pending migrations without releasing that lock.\n  <!-- /proofline:discussion:01a232b1-5134-73c8-a884-563ea8f02724 -->\n- **Warning**: [First history page waits for a full table rewrite](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a3-8b44-75cc-b58b-61f5c9baea0f/findings/01a232b1-5145-73a2-8d3a-f5c73b52d485) · Location: [`migrations/002_retire_format.sql`](https://github.com/Sai-Prashanth123/report-service-6/blob/420baea889887b127f1c87d99f728e40f7664996/migrations/002_retire_format.sql#L1) line 1\n  <!-- proofline:discussion:01a232b1-5145-73a2-8d3a-f5c73b52d485 -->\n  - Why it matters: On a version-1 database, the first `history --limit 20` adds O(N) row rewrites before fetching at most 21 rows; before this change it skipped migration.\n  - Suggested change: Run the column drop in an explicit upgrade step before serving console commands.\n  <!-- /proofline:discussion:01a232b1-5145-73a2-8d3a-f5c73b52d485 -->\n\n### Change\n\nRemove the legacy delivery format column now that new exports use the CSV writer.\n\n1 step · [Open walkthrough](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a3-8b44-75cc-b58b-61f5c9baea0f/walkthrough?from=check)\n\n[View review details](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a3-8b44-75cc-b58b-61f5c9baea0f)\n\n### Needs attention\n\n- 2 open findings need attention.\n\n",
+    "conclusion": "success",
+    "id": "check_run:142841168187",
+    "kind": "check",
+    "url": "https://github.com/Sai-Prashanth123/report-service-6/runs/142841168187"
   }
 ]

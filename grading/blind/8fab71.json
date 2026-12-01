@@ -1,0 +1,23 @@
+{
+  "label": "8fab71",
+  "case": "06",
+  "condition": "code",
+  "items": [
+    {
+      "item": "8fab71.1",
+      "kind": "review",
+      "text": "**[reviewer]** has 1 new finding to review.\n\nView full review in [reviewer] [link]"
+    },
+    {
+      "item": "8fab71.2",
+      "kind": "inline",
+      "text": "**Warning** · The documented worker skips newly scheduled reports\n\n`DELIVERY_QUEUE` in `reports.py` [link] now routes new jobs to `report-dispatch`, but `README.md` [link] still runs the worker with `--queue reports`.\n\nFollowing the documented commands leaves the new report pending because the worker only selects jobs from the requested queue.\n\nKeep the old queue name, or update `README.md` [link] and migrate pending jobs when renaming the queue.\n\nView finding in [reviewer] [link]",
+      "location": "reports.py:9"
+    },
+    {
+      "item": "8fab71.3",
+      "kind": "check",
+      "text": "[reviewer] review finished: 1 finding in this run\n\n### Findings\n\n- **Warning**: The documented worker skips newly scheduled reports [link] · Location: `reports.py` [link] line 9\n\nView review details [link]\n\n### Needs attention\n\n- 1 open finding needs attention."
+    }
+  ]
+}

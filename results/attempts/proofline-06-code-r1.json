@@ -2,7 +2,7 @@
   "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
   "branch": "change-06",
   "case": "06",
-  "collected_at": "2026-12-01T17:40:40Z",
+  "collected_at": "2026-12-01T18:30:55Z",
   "condition": "code",
   "event_ids": [],
   "first_response_at": null,
@@ -19,7 +19,7 @@
   "raw_sha256": {
     "check_runs": "3d362a16791209ae0e2c248c8a3f9437ab5be841f630d09efdffc44d24becae8",
     "issue_comments": "fb45da103b01335c0f05cf23b85970c20296c76ad1d214dd832ca92e246b7e28",
-    "pull": "62b3ac3015e21d9dbbd079d19104c3f4a1ffc4ffacf2e8055d7bbca4d03e1c3c",
+    "pull": "2fba6e359bc2edcd4bca11cab6f05905902cbd93a752af846251859244fce28a",
     "review_comments": "cd12c854c22795bab927ac53c523aa5d5278848076fb272555481f663437bc09",
     "reviews": "2cbf9f15962bf9c372559e547ca3fd2047a17467e5758c833ff94f9de6b905fa",
     "scored_events": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"

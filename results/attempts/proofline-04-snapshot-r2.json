@@ -2,10 +2,14 @@
   "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
   "branch": "change-04-ctx-r2",
   "case": "04",
-  "collected_at": "2026-12-01T17:40:22Z",
+  "collected_at": "2026-12-01T18:30:26Z",
   "condition": "snapshot",
   "event_ids": [
-    "issue_comment:7319522520"
+    "issue_comment:7319522520",
+    "check_run:142841168187",
+    "review:6136652749",
+    "review_comment:4758332056",
+    "review_comment:4758332073"
   ],
   "first_response_at": "2026-12-01T17:34:47Z",
   "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
@@ -19,12 +23,12 @@
   "pr_url": "https://github.com/Sai-Prashanth123/report-service-6/pull/11",
   "provider": "proofline",
   "raw_sha256": {
-    "check_runs": "0bfea681609c62e3967862ba23bb20eab1b81b87b51e1c580c289d9c81777ad8",
-    "issue_comments": "68b96dacfa3770a18a84181fe89d6b4588840fd62f327a9dd5077b62109bace2",
-    "pull": "6b26de136070c3a5a636235556bb84a747c7f8339755660138ae68c8bbfa79d7",
-    "review_comments": "fc3916426866e44eac8ea84d4e0a889c787cf62f82a37187465162c00027b6d9",
-    "reviews": "32446f797b841bac273a1c0ab7eb0cca00c8ddd41d29cd364899ff833343f279",
-    "scored_events": "1a2fbb8fa92c84e15f52b35706924f3df151dd2ed2333c3aaf40bffa32ace15d"
+    "check_runs": "318233956459823797b6af233d9bb653a98454d8001045b6653d9266f56a822c",
+    "issue_comments": "e549b91f0b5e4115e4f40bd7e84de9ff2e889eff6cd9b5a0f17ae59093357494",
+    "pull": "a555fb6ca9cdf84d6a1ce65883ea7d5f2881a0af570bb164d006a0683929b64d",
+    "review_comments": "2d28707e445bf46c54dfd136cf3ec87cb70547be82083e26499ad4c01ddf80c9",
+    "reviews": "82f0846b027e287665858451987ea9325cddedfae1372bd8d112cfe4e98a0721",
+    "scored_events": "27a1bb32c0b9c0b4a3ea73b3a9e7d2a17ba024668681e8f53ffea896479808a6"
   },
   "repeat": 2,
   "repo": "Sai-Prashanth123/report-service-6",

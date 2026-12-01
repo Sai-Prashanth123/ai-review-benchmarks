@@ -1,0 +1,12 @@
+{
+  "label": "49451a",
+  "case": "05",
+  "condition": "code",
+  "items": [
+    {
+      "item": "49451a.1",
+      "kind": "check",
+      "text": "[reviewer] review finished: no new findings\n\nNo new findings in this review.\n\nView review details [link]"
+    }
+  ]
+}

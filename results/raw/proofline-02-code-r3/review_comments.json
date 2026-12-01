@@ -1,0 +1,74 @@
+[
+  {
+    "_links": {
+      "html": {
+        "href": "https://github.com/Sai-Prashanth123/report-service-8/pull/2#discussion_r4758517637"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/Sai-Prashanth123/report-service-8/pulls/2"
+      },
+      "self": {
+        "href": "https://api.github.com/repos/Sai-Prashanth123/report-service-8/pulls/comments/4758517637"
+      }
+    },
+    "author_association": "NONE",
+    "body": "<!-- proofline:finding-series=01a232be-ce2c-7557-bd01-406d27f545e6 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** · Report names with commas or line breaks break CSV exports\n\n`write_export` in [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/9d551b83dc3a9b0c30868859ea97feef934e7b9b/reports.py#L52-L56) joins fields without CSV quoting, even though `schedule` accepts report names containing commas, quotes, or line breaks.\n\nCSV readers can split one report name into extra columns or records.\n\nRestore `csv.writer` and pass it each row while iterating the database cursor.\n\n<details>\n<summary>Details</summary>\n\n`main` in [`console.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/9d551b83dc3a9b0c30868859ea97feef934e7b9b/console.py#L17-L19) passes the name to `schedule` in [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/9d551b83dc3a9b0c30868859ea97feef934e7b9b/reports.py#L52-L56) without filtering CSV metacharacters. The candidate’s `None` case is not reachable through the schema in [`migrations/001_initial.sql`](https://github.com/Sai-Prashanth123/report-service-8/blob/9d551b83dc3a9b0c30868859ea97feef934e7b9b/migrations/001_initial.sql#L1-L4): the exported ID is an integer primary key, and both other exported columns are `NOT NULL`.\n\n</details>\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232bd-9b0b-70f3-b736-b90c54207d35/findings/01a232be-ce30-737c-ba88-4e84d93d7d52)",
+    "commit_id": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": [],
+    "created_at": "2026-12-01T17:55:26Z",
+    "diff_hunk": "@@ -51,11 +50,10 @@ def history(db, limit, cursor=None):\n \n \n def write_export(db, output):\n-    writer = csv.writer(output)\n-    writer.writerow([\"id\", \"report\", \"scheduled_at\"])\n-    rows = db.execute(\"SELECT id, report, scheduled_at FROM deliveries ORDER BY id\").fetchall()\n+    output.write(\"id,report,scheduled_at\\n\")\n+    rows = db.execute(\"SELECT id, report, scheduled_at FROM deliveries ORDER BY id\")\n     for row in rows:\n-        writer.writerow(row)\n+        output.write(\",\".join(map(str, row)) + \"\\n\")",
+    "html_url": "https://github.com/Sai-Prashanth123/report-service-8/pull/2#discussion_r4758517637",
+    "id": 4758517637,
+    "is_copilot_code_review": false,
+    "line": 56,
+    "node_id": "PRRC_kwDOWDH4pc8AAAABG6E3hQ",
+    "original_commit_id": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
+    "original_line": 56,
+    "original_position": 18,
+    "original_start_line": null,
+    "path": "reports.py",
+    "position": 18,
+    "pull_request_review_id": 6136915157,
+    "pull_request_url": "https://api.github.com/repos/Sai-Prashanth123/report-service-8/pulls/2",
+    "reactions": {
+      "+1": 0,
+      "-1": 0,
+      "confused": 0,
+      "eyes": 0,
+      "heart": 0,
+      "hooray": 0,
+      "laugh": 0,
+      "rocket": 0,
+      "total_count": 0,
+      "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-8/pulls/comments/4758517637/reactions"
+    },
+    "side": "RIGHT",
+    "start_line": null,
+    "start_side": null,
+    "subject_type": "line",
+    "updated_at": "2026-12-01T17:55:27Z",
+    "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-8/pulls/comments/4758517637",
+    "user": {
+      "avatar_url": "https://avatars.githubusercontent.com/in/4636559?v=4",
+      "events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/events{/privacy}",
+      "followers_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/followers",
+      "following_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/following{/other_user}",
+      "gists_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/apps/prooflinedev",
+      "id": 318282779,
+      "login": "prooflinedev[bot]",
+      "node_id": "BOT_kgDOEvicGw",
+      "organizations_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/orgs",
+      "received_events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/received_events",
+      "repos_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/subscriptions",
+      "type": "Bot",
+      "url": "https://api.github.com/users/prooflinedev%5Bbot%5D",
+      "user_view_type": "public"
+    }
+  }
+]

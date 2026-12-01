@@ -1,0 +1,125 @@
+[
+  {
+    "app": {
+      "client_id": "Iv23lieSzVosCVhEq3Va",
+      "created_at": "2026-08-18T14:23:12Z",
+      "description": "# Review code against production\r\n\r\nProofline reviews pull requests against the infrastructure they will deploy into, so you can find evidence-backed deployment risks, inspect the evidence, and see what remains unknown.\r\n\r\n## Evidence behind each finding\r\n\r\nProofline connects your code change to a read-only snapshot of your cloud and checks the constraints between the change and that infrastructure. It then publishes supported findings in GitHub, along with the evidence behind each one.\r\n\r\n## Your infrastructure stays under your control\r\n\r\nInfrastructure integrations are read-only. You choose which repositories to connect and how to address the findings.\r\n\r\n## FREE Code Reviews\r\n\r\nGet one month of [free code review](https://proofline.sh/blog/free-ai-code-review) for private repositories, or free code review for public repositories.\r\n\r\n\r\n",
+      "events": [
+        "check_run",
+        "create",
+        "delete",
+        "deployment",
+        "deployment_protection_rule",
+        "deployment_review",
+        "deployment_status",
+        "issues",
+        "issue_comment",
+        "label",
+        "member",
+        "membership",
+        "merge_group",
+        "organization",
+        "public",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "push",
+        "repository",
+        "status",
+        "team",
+        "workflow_job",
+        "workflow_run"
+      ],
+      "external_url": "https://proofline.sh",
+      "html_url": "https://github.com/apps/prooflinedev",
+      "id": 4636559,
+      "name": "ProoflineDev",
+      "node_id": "A_kwHOEwuTac4ARr-P",
+      "owner": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/319525737?v=4",
+        "events_url": "https://api.github.com/users/prooflinedev/events{/privacy}",
+        "followers_url": "https://api.github.com/users/prooflinedev/followers",
+        "following_url": "https://api.github.com/users/prooflinedev/following{/other_user}",
+        "gists_url": "https://api.github.com/users/prooflinedev/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/prooflinedev",
+        "id": 319525737,
+        "login": "prooflinedev",
+        "node_id": "O_kgDOEwuTaQ",
+        "organizations_url": "https://api.github.com/users/prooflinedev/orgs",
+        "received_events_url": "https://api.github.com/users/prooflinedev/received_events",
+        "repos_url": "https://api.github.com/users/prooflinedev/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/prooflinedev/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/prooflinedev/subscriptions",
+        "type": "Organization",
+        "url": "https://api.github.com/users/prooflinedev",
+        "user_view_type": "public"
+      },
+      "permissions": {
+        "actions": "read",
+        "attestations": "read",
+        "checks": "write",
+        "contents": "write",
+        "deployments": "write",
+        "emails": "read",
+        "issues": "write",
+        "members": "read",
+        "merge_queues": "read",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read"
+      },
+      "slug": "prooflinedev",
+      "updated_at": "2026-11-27T09:07:17Z"
+    },
+    "check_suite": {
+      "id": 126328155161
+    },
+    "completed_at": "2026-12-01T18:30:59Z",
+    "conclusion": "success",
+    "details_url": "https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-4893-7627-a5a3-ae1131140504",
+    "external_id": "proofline-pr-head:01a2329b-fb72-75cc-ba93-2a436b5696ef:01a232b7-642c-763e-ba2b-84f5b9ab275d:9:88320f2905678b209c982f4ea65e9cf1b1fa485d",
+    "head_sha": "88320f2905678b209c982f4ea65e9cf1b1fa485d",
+    "html_url": "https://github.com/Sai-Prashanth123/report-service-8/runs/142861399872",
+    "id": 142861399872,
+    "name": "Proofline",
+    "node_id": "CR_kwDOWDH4pc8AAAAhQzP3QA",
+    "output": {
+      "annotations_count": 0,
+      "annotations_url": "https://api.github.com/repos/Sai-Prashanth123/report-service-8/check-runs/142861399872/annotations",
+      "summary": "### Findings\n\n- **Serious**: [Scheduling can raise OverflowError for previously accepted timestamps](https://github.com/Sai-Prashanth123/report-service-8/pull/9#discussion_r4758979765) · Location: [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/reports.py#L23-L29) lines 23 to 29\n- **Warning**: [Worker skips due reports after timestamps switch to milliseconds](https://github.com/Sai-Prashanth123/report-service-8/pull/9#discussion_r4758979779) · Location: [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/reports.py#L23-L29) lines 23 to 29\n- **Warning**: [Migration can round oversized timestamps](https://github.com/Sai-Prashanth123/report-service-8/pull/9#discussion_r4758979796) · Location: [`migrations/002_scheduled_ms.sql`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/migrations/002_scheduled_ms.sql#L1) line 1\n- **Warning**: [Concurrent startup can multiply delivery timestamps twice](https://github.com/Sai-Prashanth123/report-service-8/pull/9#discussion_r4758979807) · Location: [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/reports.py#L13-L20) lines 13 to 20\n- **Warning**: [Report outputs return milliseconds instead of documented seconds](https://github.com/Sai-Prashanth123/report-service-8/pull/9#discussion_r4758979821) · Location: [`README.md`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/README.md?plain=1#L14) line 14\n- **Warning**: [Upgrading can silently round large scheduled timestamps](https://github.com/Sai-Prashanth123/report-service-8/pull/9#discussion_r4758979843) · Location: [`migrations/002_scheduled_ms.sql`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/migrations/002_scheduled_ms.sql#L1) line 1\n- **Warning**: [Numeric-string timestamps can be stored as infinity](https://github.com/Sai-Prashanth123/report-service-8/pull/9#discussion_r4758979861) · Location: [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/reports.py#L23-L29) lines 23 to 29\n\n### Change\n\nStore delivery schedules in milliseconds so reports queued within the same second can retain their time order.\n\n1 step · [Open walkthrough](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-4893-7627-a5a3-ae1131140504/walkthrough?from=check)\n\n[View review details](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-4893-7627-a5a3-ae1131140504)\n\n### Needs attention\n\n- 7 open findings need attention.\n\n",
+      "text": null,
+      "title": "Proofline review finished: 7 findings in this run"
+    },
+    "pull_requests": [
+      {
+        "base": {
+          "ref": "main",
+          "repo": {
+            "id": 1479669925,
+            "name": "report-service-8",
+            "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-8"
+          },
+          "sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a"
+        },
+        "head": {
+          "ref": "change-09-r3",
+          "repo": {
+            "id": 1479669925,
+            "name": "report-service-8",
+            "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-8"
+          },
+          "sha": "88320f2905678b209c982f4ea65e9cf1b1fa485d"
+        },
+        "id": 5591350436,
+        "number": 9,
+        "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-8/pulls/9"
+      }
+    ],
+    "started_at": "2026-12-01T17:54:20Z",
+    "status": "completed",
+    "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-8/check-runs/142861399872"
+  }
+]

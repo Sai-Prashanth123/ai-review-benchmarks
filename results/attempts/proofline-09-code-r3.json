@@ -1,0 +1,41 @@
+{
+  "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+  "branch": "change-09-r3",
+  "case": "09",
+  "collected_at": "2026-12-01T18:31:47Z",
+  "condition": "code",
+  "event_ids": [
+    "issue_comment:7320304105",
+    "check_run:142861399872",
+    "review:6137519106",
+    "review_comment:4758979765",
+    "review_comment:4758979779",
+    "review_comment:4758979796",
+    "review_comment:4758979807",
+    "review_comment:4758979821",
+    "review_comment:4758979843",
+    "review_comment:4758979861"
+  ],
+  "first_response_at": "2026-12-01T18:02:29Z",
+  "head_sha": "88320f2905678b209c982f4ea65e9cf1b1fa485d",
+  "id": "proofline-09-code-r3",
+  "notes": [
+    "Proofline check run still in_progress 34 min after start when collected at 18:28 UTC; scored on output present then"
+  ],
+  "opened_at": "2026-12-01T17:54:16Z",
+  "pr_number": 9,
+  "pr_url": "https://github.com/Sai-Prashanth123/report-service-8/pull/9",
+  "provider": "proofline",
+  "raw_sha256": {
+    "check_runs": "b5ee21849c9d10dd6ded18497992253c908c6f577f89845b71c6a8b5e05e283a",
+    "issue_comments": "daa7788cebe33a371f6f66ee656e08225342c3a7b5453870fda621f9d9c18231",
+    "pull": "ce8294c2cdb9b7aed63285f4f7befb73ab256a1bf9fde1128d402cadf4ae63f0",
+    "review_comments": "bbf84a2a45ca34c1b8936a1254c78a71604435ad6bf263ca7353cae01a02c440",
+    "reviews": "4028fc442212a266bbcbc75b6ac4d3a36aab4a84461866c68bc75f87f0b450d3",
+    "scored_events": "e7f978d0eef0ea70995fa1068ffe0e362b6740be3361f3a1b86522bb7afa46bd"
+  },
+  "repeat": 3,
+  "repo": "Sai-Prashanth123/report-service-8",
+  "status": "reviewed",
+  "triggered_at": "2026-12-01T17:54:16Z"
+}

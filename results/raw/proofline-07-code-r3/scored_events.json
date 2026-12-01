@@ -1,0 +1,38 @@
+[
+  {
+    "at": "2026-12-01T18:02:27Z",
+    "body": "<!-- proofline:deep-review-announcement -->\nProofline ran a Deep Review of [`68ef658`](https://github.com/Sai-Prashanth123/report-service-8/commit/68ef658388c5cc9ec890d030918fb6a0b36ea369) because it changes a database migration. [View the review in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-12dd-73e7-84b5-b16f1239e443)",
+    "id": "issue_comment:7320302991",
+    "kind": "comment",
+    "updated_at": "2026-12-01T18:23:05Z",
+    "url": "https://github.com/Sai-Prashanth123/report-service-8/pull/7#issuecomment-7320302991"
+  },
+  {
+    "at": "2026-12-01T18:23:00Z",
+    "body": "Proofline review finished: 1 finding in this run\n\n### Findings\n\n- **Warning**: [Concurrent upgrades can abort a console command](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-12dd-73e7-84b5-b16f1239e443/findings/01a232d8-7c97-7467-bea3-1340544db9c8) · Location: [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/68ef658388c5cc9ec890d030918fb6a0b36ea369/reports.py#L13-L20) lines 13 to 20\n  <!-- proofline:discussion:01a232d8-7c97-7467-bea3-1340544db9c8 -->\n  - Why it matters: SQLite rejects the duplicate index, and [`console.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/68ef658388c5cc9ec890d030918fb6a0b36ea369/console.py#L29-L35) exits before dispatching the command.\n  - Suggested change: Use `CREATE INDEX IF NOT EXISTS` in [`migrations/002_pending_by_queue.sql`](https://github.com/Sai-Prashanth123/report-service-8/blob/68ef658388c5cc9ec890d030918fb6a0b36ea369/migrations/002_pending_by_queue.sql#L1-L2).\n  <!-- /proofline:discussion:01a232d8-7c97-7467-bea3-1340544db9c8 -->\n\n### Change\n\nAdd a partial index to support the worker’s lookup of due deliveries by queue and scheduled time.\n\n1 step · [Open walkthrough](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-12dd-73e7-84b5-b16f1239e443/walkthrough?from=check)\n\n[View review details](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-12dd-73e7-84b5-b16f1239e443)\n\n### Needs attention\n\n- 1 open finding needs attention.\n\n",
+    "conclusion": "success",
+    "id": "check_run:142861249595",
+    "kind": "check",
+    "url": "https://github.com/Sai-Prashanth123/report-service-8/runs/142861249595"
+  },
+  {
+    "at": "2026-12-01T18:23:02Z",
+    "body": "<!-- proofline:review-comment -->\n<!-- proofline:review-publication:807af2da-6f5f-4c25-9337-33fd1f0ca282 -->\n**Proofline** has 1 new finding to review.\n\n[View full review in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-12dd-73e7-84b5-b16f1239e443)\n\n<!-- proofline:published-findings -->\n<!-- proofline:published-finding-series=01a232d8-7c92-73b3-8aa0-ee3ffca87a85 -->\n<!-- proofline:published-thread-series=01a232d8-7c92-73b3-8aa0-ee3ffca87a85 -->\n<!-- /proofline:published-findings -->\n<!-- proofline:published-code=01a232d8-7c97-7467-bea3-1340544db9c8 -->\n<!-- proofline:published-code-thread=01a232d8-7c97-7467-bea3-1340544db9c8 -->",
+    "id": "review:6137391549",
+    "kind": "review",
+    "review_id": 6137391549,
+    "state": "COMMENTED",
+    "url": "https://github.com/Sai-Prashanth123/report-service-8/pull/7#pullrequestreview-6137391549"
+  },
+  {
+    "at": "2026-12-01T18:23:03Z",
+    "body": "<!-- proofline:finding-series=01a232d8-7c92-73b3-8aa0-ee3ffca87a85 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** · Concurrent upgrades can abort a console command\n\nIf two invocations read schema version 1 before either upgrades, `migrate` in [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/68ef658388c5cc9ec890d030918fb6a0b36ea369/reports.py#L13-L20) can run [`migrations/002_pending_by_queue.sql`](https://github.com/Sai-Prashanth123/report-service-8/blob/68ef658388c5cc9ec890d030918fb6a0b36ea369/migrations/002_pending_by_queue.sql#L1-L2) again after the first invocation commits.\n\nSQLite rejects the duplicate index, and [`console.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/68ef658388c5cc9ec890d030918fb6a0b36ea369/console.py#L29-L35) exits before dispatching the command.\n\nUse `CREATE INDEX IF NOT EXISTS` in [`migrations/002_pending_by_queue.sql`](https://github.com/Sai-Prashanth123/report-service-8/blob/68ef658388c5cc9ec890d030918fb6a0b36ea369/migrations/002_pending_by_queue.sql#L1-L2).\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-12dd-73e7-84b5-b16f1239e443/findings/01a232d8-7c97-7467-bea3-1340544db9c8)",
+    "id": "review_comment:4758876069",
+    "in_reply_to": null,
+    "kind": "inline",
+    "line": 1,
+    "path": "migrations/002_pending_by_queue.sql",
+    "review_id": 6137391549,
+    "url": "https://github.com/Sai-Prashanth123/report-service-8/pull/7#discussion_r4758876069"
+  }
+]

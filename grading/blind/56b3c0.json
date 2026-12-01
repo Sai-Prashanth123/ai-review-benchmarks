@@ -1,0 +1,12 @@
+{
+  "label": "56b3c0",
+  "case": "07",
+  "condition": "code",
+  "items": [
+    {
+      "item": "56b3c0.1",
+      "kind": "comment",
+      "text": "[reviewer] is running a Deep Review of `68ef658` [link] because it changes a database migration. It takes longer than a usual review, and [reviewer] posts its findings once, when it ends."
+    }
+  ]
+}

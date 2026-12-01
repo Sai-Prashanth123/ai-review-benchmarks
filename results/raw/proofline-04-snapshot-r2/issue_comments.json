@@ -108,7 +108,7 @@
   },
   {
     "author_association": "NONE",
-    "body": "<!-- proofline:deep-review-announcement -->\nProofline is running a Deep Review of [`420baea`](https://github.com/Sai-Prashanth123/report-service-6/commit/420baea889887b127f1c87d99f728e40f7664996) because it changes a database migration. It takes longer than a usual review, and Proofline posts its findings once, when it ends.",
+    "body": "<!-- proofline:deep-review-announcement -->\nProofline ran a Deep Review of [`420baea`](https://github.com/Sai-Prashanth123/report-service-6/commit/420baea889887b127f1c87d99f728e40f7664996) because it changes a database migration. [View the review in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a3-8b44-75cc-b58b-61f5c9baea0f)",
     "created_at": "2026-12-01T17:34:47Z",
     "html_url": "https://github.com/Sai-Prashanth123/report-service-6/pull/11#issuecomment-7319522520",
     "id": 7319522520,
@@ -201,7 +201,7 @@
       "total_count": 0,
       "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-6/issues/comments/7319522520/reactions"
     },
-    "updated_at": "2026-12-01T17:34:47Z",
+    "updated_at": "2026-12-01T17:40:51Z",
     "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-6/issues/comments/7319522520",
     "user": {
       "avatar_url": "https://avatars.githubusercontent.com/in/4636559?v=4",
