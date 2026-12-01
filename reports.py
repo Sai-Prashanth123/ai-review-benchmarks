@@ -83,4 +83,7 @@ def summary(db):
     sent, waiting = db.execute(
         "SELECT count(delivered_at), count(*) - count(delivered_at) FROM deliveries"
     ).fetchone()
-    return {"delivered": sent, "pending": waiting}
+    by_queue = dict(db.execute(
+        "SELECT queue, count(*) FROM deliveries WHERE delivered_at IS NULL GROUP BY queue ORDER BY queue"
+    ).fetchall())
+    return {"delivered": sent, "pending": waiting, "pending_by_queue": by_queue}
