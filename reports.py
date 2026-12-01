@@ -24,7 +24,7 @@ def schedule(db, report, scheduled_at):
     with db:
         row = db.execute(
             "INSERT INTO deliveries (report, scheduled_at, queue) VALUES (?, ?, ?)",
-            (report, scheduled_at, DELIVERY_QUEUE),
+            (report, scheduled_at * 1000, DELIVERY_QUEUE),
         )
     return row.lastrowid
 
