@@ -1,0 +1,23 @@
+{
+  "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+  "branch": "change-02",
+  "case": "02",
+  "collected_at": null,
+  "condition": "code",
+  "event_ids": [],
+  "first_response_at": null,
+  "head_sha": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
+  "id": "copilot-02-code-r1",
+  "notes": [
+    "Copilot code review not available on the Sai-Prashanth123 account (no Copilot plan); not installed"
+  ],
+  "opened_at": null,
+  "pr_number": null,
+  "pr_url": null,
+  "provider": "copilot",
+  "raw_sha256": {},
+  "repeat": 1,
+  "repo": "Sai-Prashanth123/report-service-4",
+  "status": "unattempted",
+  "triggered_at": null
+}

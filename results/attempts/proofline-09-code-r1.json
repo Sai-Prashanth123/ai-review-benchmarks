@@ -1,0 +1,23 @@
+{
+  "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+  "branch": "change-09",
+  "case": "09",
+  "collected_at": null,
+  "condition": "code",
+  "event_ids": [],
+  "first_response_at": null,
+  "head_sha": "88320f2905678b209c982f4ea65e9cf1b1fa485d",
+  "id": "proofline-09-code-r1",
+  "notes": [
+    "excluded (setup deviation D2): Proofline app was not active on report-service-1; no output; CodeRabbit and Greptile reviewed this PR instead (0 Proofline events)"
+  ],
+  "opened_at": "2026-12-01T17:03:30Z",
+  "pr_number": 9,
+  "pr_url": "https://github.com/Sai-Prashanth123/report-service-1/pull/9",
+  "provider": "proofline",
+  "raw_sha256": {},
+  "repeat": 1,
+  "repo": "Sai-Prashanth123/report-service-1",
+  "status": "excluded",
+  "triggered_at": "2026-12-01T17:03:30Z"
+}

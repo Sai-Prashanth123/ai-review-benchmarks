@@ -1,0 +1,220 @@
+[
+  {
+    "app": {
+      "client_id": "Iv1.6aaafe4fe882736b",
+      "created_at": "2023-06-14T15:47:27Z",
+      "description": "# Transforming Code Reviews with AI\r\n\r\n## Features\r\n\r\n**Automated Reviews**: Continuous reviews of the pull requests including incremental commits. \r\n\r\n**Summarization**: Generates high-level summary and a technical walkthrough of the PR changes. \r\n\r\n**Line-by-line review**: Provides line-by-line suggestions committable with one click.\r\n\r\n**Codebase verification**:  Verifies the impact on the overall codebase and identifies missing changes.\r\n\r\n**Insights into your code**:  Ask any questions on your codebase within the pull request \r\n\r\n**Chat about your code** : Chat with the bot around your code. The more you chat, the smarter it gets.\r\n\r\n**Issue Validation**:  Validates the PR against the linked issues and identifies other related issues \r\n\r\n\r\n\r\n",
+      "events": [
+        "check_run",
+        "issues",
+        "issue_comment",
+        "label",
+        "membership",
+        "merge_group",
+        "organization",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "release",
+        "repository",
+        "team"
+      ],
+      "external_url": "https://coderabbit.ai?utm_source=cr_app&utm_medium=github",
+      "html_url": "https://github.com/apps/coderabbitai",
+      "id": 347564,
+      "name": "coderabbitai",
+      "node_id": "A_kwHOB96YWc4ABU2s",
+      "owner": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/132028505?v=4",
+        "events_url": "https://api.github.com/users/coderabbitai/events{/privacy}",
+        "followers_url": "https://api.github.com/users/coderabbitai/followers",
+        "following_url": "https://api.github.com/users/coderabbitai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/coderabbitai/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/coderabbitai",
+        "id": 132028505,
+        "login": "coderabbitai",
+        "node_id": "O_kgDOB96YWQ",
+        "organizations_url": "https://api.github.com/users/coderabbitai/orgs",
+        "received_events_url": "https://api.github.com/users/coderabbitai/received_events",
+        "repos_url": "https://api.github.com/users/coderabbitai/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/coderabbitai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/coderabbitai/subscriptions",
+        "type": "Organization",
+        "url": "https://api.github.com/users/coderabbitai",
+        "user_view_type": "public"
+      },
+      "permissions": {
+        "actions": "read",
+        "checks": "write",
+        "contents": "write",
+        "discussions": "read",
+        "issues": "write",
+        "members": "read",
+        "merge_queues": "read",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "write",
+        "workflows": "write"
+      },
+      "slug": "coderabbitai",
+      "updated_at": "2026-11-01T03:09:41Z"
+    },
+    "check_suite": {
+      "id": 126300692948
+    },
+    "completed_at": "2026-12-01T17:05:56Z",
+    "conclusion": "success",
+    "details_url": "https://app.coderabbit.ai/change-stack/Sai-Prashanth123/report-service-1/pull/7?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA",
+    "external_id": "coderabbit-review-progress-v1:f43e68b5c7e607125461a9f6216a39823c96b59b86fd9e5e552480d07779d8fb",
+    "head_sha": "68ef658388c5cc9ec890d030918fb6a0b36ea369",
+    "html_url": "https://github.com/Sai-Prashanth123/report-service-1/runs/142825043394",
+    "id": 142825043394,
+    "name": "CodeRabbit",
+    "node_id": "CR_kwDOWDDxDM8AAAAhQQk1wg",
+    "output": {
+      "annotations_count": 0,
+      "annotations_url": "https://api.github.com/repos/Sai-Prashanth123/report-service-1/check-runs/142825043394/annotations",
+      "summary": "Result: Success - Review completed\nRun ID: `179dd233-074b-4cb9-a3dc-be17eeedc381`\nCodeRabbit Review: [Open CodeRabbit Review](https://app.coderabbit.ai/change-stack/Sai-Prashanth123/report-service-1/pull/7?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA)\n\n| Step | Status | Time |\n| --- | --- | --- |\n| Prepare review scope | Completed | 6s 687ms |\n| Prepare repository workspace | Completed | 462ms |\n| Run analysis checks | Completed | 49s 933ms |\n| Generate review feedback | Completed | 2m 7s 310ms |\n| Publish review results | Completed | 9s 386ms |\n| Time taken | | 3m 14s 22ms |\n| Recorded elapsed | | 3m 16s 237ms |\n\nRecorded elapsed is measured from the earliest recorded dispatch or receipt of this review request until this status was prepared. It includes earlier attempts and waits, but excludes time before that point and delivery of this update.",
+      "text": null,
+      "title": "Finished"
+    },
+    "pull_requests": [
+      {
+        "base": {
+          "ref": "main",
+          "repo": {
+            "id": 1479602444,
+            "name": "report-service-1",
+            "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-1"
+          },
+          "sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a"
+        },
+        "head": {
+          "ref": "change-07",
+          "repo": {
+            "id": 1479602444,
+            "name": "report-service-1",
+            "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-1"
+          },
+          "sha": "68ef658388c5cc9ec890d030918fb6a0b36ea369"
+        },
+        "id": 5590494303,
+        "number": 7,
+        "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-1/pulls/7"
+      }
+    ],
+    "started_at": "2026-12-01T17:02:48Z",
+    "status": "completed",
+    "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-1/check-runs/142825043394"
+  },
+  {
+    "app": {
+      "client_id": "Iv1.5ad00a8cea2f6701",
+      "created_at": "2024-04-02T00:16:23Z",
+      "description": "Greptile is an AI agent that reviews pull requests with full context of your codebase. It can catch hidden bugs, security vulnerabilities, and anti-patterns. ",
+      "events": [
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository"
+      ],
+      "external_url": "https://greptile.com/",
+      "html_url": "https://github.com/apps/greptile-apps",
+      "id": 867647,
+      "name": "Greptile Apps",
+      "node_id": "A_kwHOCFqEf84ADT0_",
+      "owner": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/140149887?v=4",
+        "events_url": "https://api.github.com/users/greptileai/events{/privacy}",
+        "followers_url": "https://api.github.com/users/greptileai/followers",
+        "following_url": "https://api.github.com/users/greptileai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/greptileai/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/greptileai",
+        "id": 140149887,
+        "login": "greptileai",
+        "node_id": "O_kgDOCFqEfw",
+        "organizations_url": "https://api.github.com/users/greptileai/orgs",
+        "received_events_url": "https://api.github.com/users/greptileai/received_events",
+        "repos_url": "https://api.github.com/users/greptileai/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/greptileai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/greptileai/subscriptions",
+        "type": "Organization",
+        "url": "https://api.github.com/users/greptileai",
+        "user_view_type": "public"
+      },
+      "permissions": {
+        "actions": "read",
+        "administration": "read",
+        "checks": "write",
+        "contents": "write",
+        "deployments": "read",
+        "issues": "write",
+        "members": "read",
+        "metadata": "read",
+        "pull_requests": "write",
+        "secret_scanning_alerts": "read",
+        "security_events": "read",
+        "statuses": "write",
+        "vulnerability_alerts": "read",
+        "workflows": "write"
+      },
+      "slug": "greptile-apps",
+      "updated_at": "2026-11-24T18:21:02Z"
+    },
+    "check_suite": {
+      "id": 126300693722
+    },
+    "completed_at": "2026-12-01T17:04:08Z",
+    "conclusion": "success",
+    "details_url": "https://app.greptile.com/-/switch-tenant?tenant=prashanth&next=%2FSai-Prashanth123%2Freport-service-1%2Fpull%2F7",
+    "external_id": "",
+    "head_sha": "68ef658388c5cc9ec890d030918fb6a0b36ea369",
+    "html_url": "https://github.com/Sai-Prashanth123/report-service-1/runs/142824967311",
+    "id": 142824967311,
+    "name": "Greptile Review",
+    "node_id": "CR_kwDOWDDxDM8AAAAhQQgMjw",
+    "output": {
+      "annotations_count": 0,
+      "annotations_url": "https://api.github.com/repos/Sai-Prashanth123/report-service-1/check-runs/142824967311/annotations",
+      "summary": "Greptile has reviewed the Pull Request.\n\n1 files reviewed, 0 comments added.",
+      "text": null,
+      "title": "Base review"
+    },
+    "pull_requests": [
+      {
+        "base": {
+          "ref": "main",
+          "repo": {
+            "id": 1479602444,
+            "name": "report-service-1",
+            "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-1"
+          },
+          "sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a"
+        },
+        "head": {
+          "ref": "change-07",
+          "repo": {
+            "id": 1479602444,
+            "name": "report-service-1",
+            "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-1"
+          },
+          "sha": "68ef658388c5cc9ec890d030918fb6a0b36ea369"
+        },
+        "id": 5590494303,
+        "number": 7,
+        "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-1/pulls/7"
+      }
+    ],
+    "started_at": "2026-12-01T17:02:42Z",
+    "status": "completed",
+    "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-1/check-runs/142824967311"
+  }
+]

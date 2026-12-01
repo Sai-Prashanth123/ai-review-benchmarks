@@ -1,0 +1,38 @@
+[
+  {
+    "at": "2026-12-01T17:10:23Z",
+    "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 4/5 · Hold merging until summary() reads the totals and queue counts from the same database snapshot.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125731742&amp;sig=7fa8a071250865b38991b094b27484ce3f6f787948c474dd00f2c1e56b05f677\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F10&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 4/5</h2>\n\n**[Low impact]** The change affects the operator\\-facing delivery summary\\.\n\nHold merging until `summary()` reads the totals and queue counts from the same database snapshot.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\">&nbsp;**Pending counts disagree** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/10#discussion_r4757943760\">▶</a>\n\n<h3>Summary</h3>\n\nAdds `pending_by_queue` to the delivery summary.\n- The delivery summary now shows pending counts for each queue.\n\n<!-- greptile_confidence_score:4 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Break down pending deliveries by queue\"](https://github.com/sai-prashanth123/report-service-3/commit/2a3f4bad82587e25c0f4d8035c809c571e6cab53) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
+    "id": "issue_comment:7318871982",
+    "kind": "comment",
+    "updated_at": "2026-12-01T17:10:32Z",
+    "url": "https://github.com/Sai-Prashanth123/report-service-3/pull/10#issuecomment-7318871982"
+  },
+  {
+    "at": "2026-12-01T17:10:27Z",
+    "body": "",
+    "id": "review:6136181912",
+    "kind": "review",
+    "review_id": 6136181912,
+    "state": "COMMENTED",
+    "url": "https://github.com/Sai-Prashanth123/report-service-3/pull/10#pullrequestreview-6136181912"
+  },
+  {
+    "at": "2026-12-01T17:10:27Z",
+    "body": "<a href=\"\"><img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\"></a> **Pending counts disagree**\n\n`summary()` reads the totals and queue counts in separate statements without a shared transaction. If a worker commits deliveries between those reads, `pending` still includes those jobs while `pending_by_queue` excludes them. Operators can see a pending total that disagrees with its breakdown.\n\nRead both counts from one database snapshot, either in one statement or with an explicit read transaction.",
+    "id": "review_comment:4757943760",
+    "in_reply_to": null,
+    "kind": "inline",
+    "line": 88,
+    "path": "reports.py",
+    "review_id": 6136181912,
+    "url": "https://github.com/Sai-Prashanth123/report-service-3/pull/10#discussion_r4757943760"
+  },
+  {
+    "at": "2026-12-01T17:10:30Z",
+    "body": "Base review\n\nGreptile has reviewed the Pull Request.\n\n1 files reviewed, 1 comments added.",
+    "conclusion": "success",
+    "id": "check_run:142829363818",
+    "kind": "check",
+    "url": "https://github.com/Sai-Prashanth123/report-service-3/runs/142829363818"
+  }
+]

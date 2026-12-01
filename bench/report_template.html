@@ -43,7 +43,7 @@ th{font-weight:600;color:var(--muted)}
 .cell:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .cell[aria-pressed=true]{outline:3px solid var(--ink)}
 .c-caught,.c-pass{background:var(--good)}.c-partial{background:var(--half);color:#111}.c-missed,.c-false-alarm{background:var(--bad)}
-.c-open,.c-planned,.c-unattempted{background:var(--none);color:var(--ink)}.c-timeout,.c-quota_stop,.c-error{background:var(--wait)}
+.c-open,.c-planned,.c-unattempted{background:var(--none);color:var(--ink)}.c-timeout,.c-quota_stop,.c-error,.c-excluded{background:var(--wait)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted);margin-top:12px}
 .legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
 .panel{background:var(--zone);border:1px solid var(--rule);border-radius:6px;padding:16px;align-self:start}
@@ -138,7 +138,7 @@ document.getElementById("figs").innerHTML = figs.map(([n, l]) => `<div class="fi
 // matrix
 const head = `<thead><tr><th></th>${M.plan.map(k => `<th title="${esc((M.case_meta[k.slice(0,2)]||{}).title)}">${esc(colLabel(k))}</th>`).join("")}</tr></thead>`;
 const rows = provs.map(p => `<tr><th class="row" scope="row">${esc(p)}</th>${M.plan.map(k => {
-  const c = (M.cells[p] || {})[k + "/r1"]; const kind = kindOf(c);
+  const c = (M.cells[p] || {})[k + (M.primary||{})[p]]; const kind = kindOf(c);
   return `<td><button class="cell c-${esc(kind)}" data-p="${esc(p)}" data-k="${esc(k)}" aria-pressed="false" aria-label="${esc(p)} case ${esc(colLabel(k))}: ${esc(kind)}">${esc(SHORT[kind] ?? "")}</button></td>`;
 }).join("")}</tr>`).join("");
 const classRow = `<tr><th class="row" style="color:var(--muted);font-weight:500">expected</th>${M.plan.map(k => { const m = M.case_meta[k.slice(0,2)] || {}; return `<td style="font-size:12px;color:var(--muted)">${esc(m.class === "deployment-dependent" ? "deploy" : m.class || "")}${m.holdout ? "<br>holdout" : ""}</td>`; }).join("")}</tr>`;
@@ -147,7 +147,7 @@ document.getElementById("matrix").innerHTML = head + `<tbody>${rows || `<tr><td 
 const panel = document.getElementById("panel");
 function show(p, k) {
   document.querySelectorAll(".cell").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.p === p && b.dataset.k === k)));
-  const c = (M.cells[p] || {})[k + "/r1"]; const meta = M.case_meta[k.slice(0,2)] || {};
+  const c = (M.cells[p] || {})[k + (M.primary||{})[p]]; const meta = M.case_meta[k.slice(0,2)] || {};
   const expect = (meta.defects || []).map(d => `<div class="claim match"><b>${esc(d.id)}</b>: ${esc(d.summary)}<br><span class="meta">Probe: ${esc(d.probe)}</span></div>`).join("") || `<p class="meta">This is a clean change. A quiet review is the correct outcome.</p>`;
   if (!c) { panel.innerHTML = `<h3>${esc(p)} · ${esc(colLabel(k))}</h3><p class="meta">Not run.</p><details open><summary>Answer key</summary>${expect}</details>`; return; }
   const claims = (c.claims || []).map(x => `<div class="claim ${esc(x.label.split(":")[0])}"><b>${esc(x.label)}</b>${x.ambiguous ? " · ambiguous" : ""}<br>${esc(x.text || "")}<br><span class="meta">${esc(x.reason || "")}</span></div>`).join("") || `<p class="meta">${c.outcome ? "There are no claims. The review was quiet." : "Not graded."}</p>`;
@@ -162,7 +162,7 @@ function show(p, k) {
 }
 document.getElementById("matrix").addEventListener("click", e => { const b = e.target.closest(".cell"); if (b) show(b.dataset.p, b.dataset.k); });
 const first = provs.find(p => M.cells[p] && Object.values(M.cells[p]).some(c => c.outcome));
-if (first) { const k = M.plan.find(k => (M.cells[first][k + "/r1"] || {}).outcome); show(first, k); }
+if (first) { const k = M.plan.find(k => (M.cells[first][k + M.primary[first]] || {}).outcome); if (k) show(first, k); }
 
 // lift
 const tag = o => o ? `<span class="tag c-${esc(o)}">${esc(o)}</span>` : "–";

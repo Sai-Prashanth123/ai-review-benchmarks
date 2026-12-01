@@ -84,6 +84,22 @@ def cmd_status(args):
         print(f"{a.id:34} {a.status:11} PR #{a.pr_number or '-':<4} events={len(a.event_ids):<3} {'; '.join(a.notes)}")
 
 
+def cmd_skip(args):
+    """Record planned attempts that will not run, so they stay visible in the coverage table."""
+    from .core import Attempt, attempt_id, branch_name, load_cases, planned_conditions
+    cases = load_cases()
+    for p in _providers(args.provider):
+        for case, condition in planned_conditions(cases):
+            aid = attempt_id(p.name, case, condition, 1)
+            path = ROOT / "results" / "attempts" / f"{aid}.json"
+            if path.exists():
+                continue
+            Attempt(id=aid, provider=p.name, case=case, condition=condition, repeat=1, repo=p.repo,
+                    branch=branch_name(case, condition, 1), base_sha=cases["base"]["sha"],
+                    head_sha=cases["cases"][case]["sha"], status="unattempted", notes=[args.reason]).save()
+        print(f"{p.name}: marked unattempted ({args.reason})")
+
+
 def cmd_all(args):
     for p in _providers(args.provider):
         runner.seed(p)
@@ -133,6 +149,10 @@ def main(argv=None):
     c.add_argument("-v", "--verbose", action="store_true")
     c.set_defaults(fn=cmd_collect)
     sub.add_parser("status", help="list attempts").set_defaults(fn=cmd_status)
+    k = sub.add_parser("skip", help="record a provider's planned attempts as unattempted, with a reason")
+    k.add_argument("provider", nargs="+")
+    k.add_argument("--reason", required=True)
+    k.set_defaults(fn=cmd_skip)
     a = sub.add_parser("all", help="seed + run for providers")
     a.add_argument("provider", nargs="*")
     a.set_defaults(fn=cmd_all)

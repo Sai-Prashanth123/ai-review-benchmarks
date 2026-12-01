@@ -27,14 +27,16 @@ def build() -> dict:
     cases = load_cases()
     key = load_answer_key()["cases"]
     plan = planned_conditions(cases)
-    providers = sorted(load_providers())
+    provider_cfg = load_providers()
+    providers = sorted(provider_cfg)
+    primary = {p: f"/r{provider_cfg[p].primary_repeat}" for p in providers}
     attempts = [a for a in load_attempts()]
     final = grading.final_grades()
 
     cells = defaultdict(dict)
     repeats = []
     for a in attempts:
-        if a.repeat != 1:
+        if a.repeat != provider_cfg[a.provider].primary_repeat:
             repeats.append(a.id)
         g = final.get(a.id)
         minutes = None
@@ -62,7 +64,7 @@ def build() -> dict:
 
     metrics = {}
     for p in providers:
-        row = {k: v for k, v in cells[p].items() if k.endswith("/r1")}
+        row = {k: v for k, v in cells[p].items() if k.endswith(primary[p])}
         defect = [(k, v) for k, v in row.items() if key[k[:2]]["class"] != "clean"
                   and k.split("/")[1] == "code" and v["outcome"] in SCORED_DEFECT]
         clean = [(k, v) for k, v in row.items() if key[k[:2]]["class"] == "clean" and v["outcome"] in ("pass", "false-alarm")]
@@ -86,13 +88,13 @@ def build() -> dict:
             "status_counts": dict(Counter(v["status"] for v in row.values())),
         }
 
-    lift = {p: {c: (cells[p].get(f"{c}/code/r1", {}).get("outcome"), cells[p].get(f"{c}/snapshot/r1", {}).get("outcome"))
+    lift = {p: {c: (cells[p].get(f"{c}/code{primary[p]}", {}).get("outcome"), cells[p].get(f"{c}/snapshot{primary[p]}", {}).get("outcome"))
                 for c in ("04", "05", "06")} for p in providers}
     holdout = {}
     for p in providers:
-        pub = [cells[p].get(f"{c}/code/r1", {}).get("outcome") for c in ("01", "02", "03")]
+        pub = [cells[p].get(f"{c}/code{primary[p]}", {}).get("outcome") for c in ("01", "02", "03")]
         holdout[p] = {"public": [o for o in pub if o in SCORED_DEFECT],
-                      "holdout": cells[p].get("09/code/r1", {}).get("outcome")}
+                      "holdout": cells[p].get(f"09/code{primary[p]}", {}).get("outcome")}
 
     oa, ob = {}, {}
     try:
@@ -107,13 +109,13 @@ def build() -> dict:
         "case_meta": {c: {"class": key[c]["class"], "holdout": key[c].get("holdout", False),
                           "title": (ROOT / m["dir"] / "title.txt").read_text(encoding="utf-8").strip(),
                           "defects": key[c]["defects"]} for c, m in cases["cases"].items()},
-        "providers": providers, "cells": cells, "metrics": metrics, "lift": lift, "holdout": holdout,
+        "providers": providers, "primary": primary, "cells": cells, "metrics": metrics, "lift": lift, "holdout": holdout,
         "agreement": {"pairs": len(pairs), "agree": sum(a == b for a, b in pairs), "kappa": cohen_kappa(pairs),
                       "adjudicated": len(grading.adjudications())},
         "denominators": {
             "providers_with_review": len(reviewed_providers), "providers_configured": len(providers),
             "cases_with_review": len(reviewed_cases),
-            "completed_pairs": sum(1 for p in providers for k, v in cells[p].items() if v["outcome"] and k.endswith("/r1")),
+            "completed_pairs": sum(1 for p in providers for k, v in cells[p].items() if v["outcome"] and k.endswith(primary[p])),
             "planned_pairs": len(plan) * len(providers), "repeats": len(repeats),
         },
     }
@@ -122,7 +124,7 @@ def build() -> dict:
 STATUS_GLYPH = {"caught": "✅ caught", "partial": "◐ partial", "missed": "❌ missed", "pass": "✅ pass",
                 "false-alarm": "⚠️ false alarm", "quota_stop": "⛔ quota", "error": "💥 error",
                 "timeout": "⌛ timeout", "unattempted": "· not run", "planned": "· not run",
-                "open": "… waiting", "reviewed": "graded?"}
+                "open": "… waiting", "reviewed": "graded?", "excluded": "🚫 excluded"}
 
 
 def render_markdown(model: dict) -> str:
@@ -138,7 +140,7 @@ def render_markdown(model: dict) -> str:
     for p in providers:
         row = []
         for col in plan:
-            cell = cells[p].get(f"{col}/r1")
+            cell = cells[p].get(f"{col}{model['primary'][p]}")
             if not cell:
                 row.append("· not run")
                 continue

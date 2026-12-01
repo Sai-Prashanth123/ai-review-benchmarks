@@ -30,7 +30,7 @@ def _dump(attempt: Attempt, name: str, payload) -> None:
 
 
 def fetch(provider: Provider, attempt: Attempt) -> dict:
-    repo, n = provider.repo, attempt.pr_number
+    repo, n = attempt.repo, attempt.pr_number  # the repo the PR was opened in, even if config moved
     checks = api(f"repos/{repo}/commits/{attempt.head_sha}/check-runs?per_page=100", paginate=True)
     runs = [run for page in checks for run in page.get("check_runs", [])] if checks else []
     return {
@@ -124,7 +124,7 @@ def is_frozen(attempt: Attempt) -> bool:
 
 
 def collect(provider: Provider, attempt: Attempt, final=False) -> Attempt:
-    if attempt.pr_number is None or (is_frozen(attempt) and not final):
+    if attempt.pr_number is None or attempt.status in ("excluded", "unattempted") or (is_frozen(attempt) and not final):
         return attempt
     raw = fetch(provider, attempt)
     for name, payload in raw.items():

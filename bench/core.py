@@ -37,6 +37,7 @@ class Provider:
     app_slugs: tuple[str, ...]      # GitHub App slugs for check runs
     trigger: str                    # "auto" | "comment:<text>" | "reviewer:<login>"
     settings: dict = field(default_factory=dict)
+    primary_repeat: int = 1         # which repeat is the scored observation (see DEVIATIONS.md)
 
     @property
     def owner(self) -> str:
@@ -53,6 +54,7 @@ def load_providers() -> dict[str, Provider]:
             app_slugs=tuple(data.get("app_slugs", [])),
             trigger=data.get("trigger", "auto"),
             settings=data.get("settings", {}),
+            primary_repeat=data.get("primary_repeat", 1),
         )
     return providers
 
@@ -94,7 +96,7 @@ class Attempt:
     branch: str
     base_sha: str
     head_sha: str
-    status: str = "planned"          # planned | open | reviewed | quota_stop | error | timeout | unattempted
+    status: str = "planned"          # planned | open | reviewed | quota_stop | error | timeout | unattempted | excluded
     pr_number: int | None = None
     pr_url: str | None = None
     opened_at: str | None = None
