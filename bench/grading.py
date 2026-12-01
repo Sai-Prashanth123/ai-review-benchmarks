@@ -28,6 +28,8 @@ def identity_terms() -> list[str]:
         terms.update(login.lower().replace("[bot]", "") for login in p.bot_logins)
         terms.update(slug.lower() for slug in p.app_slugs)
         terms.add(p.repo.split("/")[1].lower())
+    for a in load_attempts():  # repositories used by earlier runs, not just the current config
+        terms.add(a.repo.split("/")[1].lower())
     return sorted((t for t in terms if t), key=len, reverse=True)
 
 
@@ -37,6 +39,9 @@ def sanitize(text: str, terms: list[str]) -> str:
     text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)                     # markdown images
     text = re.sub(r"\[([^\]]*)\]\((https?://[^)]*)\)", r"\1 [link]", text)
     text = re.sub(r"https?://\S+", "[link]", text)
+    # usage, quota and billing lines identify a product's plan and wording; they are never review content
+    text = "\n".join(l for l in text.splitlines() if not re.search(
+        r"(limit details|included reviews|usage-based|receipt|waived|charged|credits?|billing|your plan|trial)", l, re.I))
     text = re.sub(r"@[\w-]+(\[bot\])?", "@[reviewer]", text)
     for term in terms:
         text = re.sub(re.escape(term), "[reviewer]", text, flags=re.I)
@@ -56,7 +61,9 @@ def blind(seed: int | None = None) -> list[Path]:
     for attempt in load_attempts():
         if attempt.status not in SCORED_STATUSES:
             continue
-        label = by_attempt.get(attempt.id) or secrets.token_hex(3)
+        label = by_attempt.get(attempt.id)
+        while label is None or (label in existing and existing[label] != attempt.id):
+            label = secrets.token_hex(3)  # never reuse a label that belongs to another attempt
         existing[label] = attempt.id
         events = json.loads((RAW / attempt.id / "scored_events.json").read_text(encoding="utf-8"))
         items = []

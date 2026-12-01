@@ -42,7 +42,7 @@ def fetch(provider: Provider, attempt: Attempt) -> dict:
     }
 
 
-def provider_events(provider: Provider, raw: dict) -> list[dict]:
+def provider_events(provider: Provider, raw: dict, pr_number: int | None = None) -> list[dict]:
     """Flatten the provider's own output into timestamped events with stable ids."""
     logins = {login.lower() for login in provider.bot_logins}
     slugs = {slug.lower() for slug in provider.app_slugs}
@@ -69,6 +69,9 @@ def provider_events(provider: Provider, raw: dict) -> list[dict]:
                            "updated_at": c.get("updated_at"), "body": c.get("body") or "", "url": c.get("html_url")})
     for run in raw["check_runs"]:
         app = (run.get("app") or {}).get("slug", "").lower()
+        linked = [p.get("number") for p in run.get("pull_requests") or []]
+        if pr_number is not None and linked and pr_number not in linked:
+            continue  # a check run on a shared commit that GitHub attributes to a different PR
         if app in slugs and run.get("completed_at"):
             out = run.get("output") or {}
             body = "\n\n".join(x for x in [out.get("title"), out.get("summary"), out.get("text")] if x)
@@ -124,12 +127,12 @@ def is_frozen(attempt: Attempt) -> bool:
 
 
 def collect(provider: Provider, attempt: Attempt, final=False) -> Attempt:
-    if attempt.pr_number is None or attempt.status in ("excluded", "unattempted") or (is_frozen(attempt) and not final):
-        return attempt
+    if attempt.pr_number is None or attempt.status in ("excluded", "unattempted") or is_frozen(attempt):
+        return attempt  # frozen means final: even --final never refetches a closed window
     raw = fetch(provider, attempt)
     for name, payload in raw.items():
         _dump(attempt, name, payload)
-    events = provider_events(provider, raw)
+    events = provider_events(provider, raw, attempt.pr_number)
     scored = scored_events(attempt, events)
     _dump(attempt, "scored_events", scored)
     attempt.event_ids = [e["id"] for e in scored]
