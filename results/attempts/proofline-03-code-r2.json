@@ -2,7 +2,7 @@
   "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
   "branch": "change-03-r2",
   "case": "03",
-  "collected_at": "2026-12-01T18:30:03Z",
+  "collected_at": "2026-12-01T18:33:06Z",
   "condition": "code",
   "event_ids": [
     "check_run:142840387497",

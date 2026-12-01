@@ -2,7 +2,7 @@
   "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
   "branch": "change-04-r3",
   "case": "04",
-  "collected_at": "2026-12-01T18:30:18Z",
+  "collected_at": "2026-12-01T18:33:21Z",
   "condition": "code",
   "event_ids": [
     "issue_comment:7320073048",
@@ -14,7 +14,9 @@
   "first_response_at": "2026-12-01T17:55:31Z",
   "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
   "id": "proofline-04-code-r3",
-  "notes": [],
+  "notes": [
+    "D4: provider reported the review incomplete but published findings first; scored on what was published"
+  ],
   "opened_at": "2026-12-01T17:53:44Z",
   "pr_number": 4,
   "pr_url": "https://github.com/Sai-Prashanth123/report-service-8/pull/4",

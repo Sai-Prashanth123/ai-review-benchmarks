@@ -2,7 +2,7 @@
   "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
   "branch": "change-09-r3",
   "case": "09",
-  "collected_at": "2026-12-01T18:31:47Z",
+  "collected_at": "2026-12-01T18:37:31Z",
   "condition": "code",
   "event_ids": [
     "issue_comment:7320304105",
@@ -19,9 +19,7 @@
   "first_response_at": "2026-12-01T18:02:29Z",
   "head_sha": "88320f2905678b209c982f4ea65e9cf1b1fa485d",
   "id": "proofline-09-code-r3",
-  "notes": [
-    "Proofline check run still in_progress 34 min after start when collected at 18:28 UTC; scored on output present then"
-  ],
+  "notes": [],
   "opened_at": "2026-12-01T17:54:16Z",
   "pr_number": 9,
   "pr_url": "https://github.com/Sai-Prashanth123/report-service-8/pull/9",

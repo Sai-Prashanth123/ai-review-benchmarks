@@ -2,7 +2,7 @@
   "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
   "branch": "change-04-ctx-r3",
   "case": "04",
-  "collected_at": "2026-12-01T18:30:29Z",
+  "collected_at": "2026-12-01T18:33:34Z",
   "condition": "snapshot",
   "event_ids": [
     "issue_comment:7320433802",
@@ -11,7 +11,9 @@
   "first_response_at": "2026-12-01T18:07:14Z",
   "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
   "id": "proofline-04-snapshot-r3",
-  "notes": [],
+  "notes": [
+    "reclassified reviewed -> error (D4: provider reported it could not finish the review)"
+  ],
   "opened_at": "2026-12-01T17:54:30Z",
   "pr_number": 11,
   "pr_url": "https://github.com/Sai-Prashanth123/report-service-8/pull/11",
@@ -26,6 +28,6 @@
   },
   "repeat": 3,
   "repo": "Sai-Prashanth123/report-service-8",
-  "status": "reviewed",
+  "status": "error",
   "triggered_at": "2026-12-01T17:54:30Z"
 }

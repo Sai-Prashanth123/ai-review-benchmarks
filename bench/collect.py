@@ -18,7 +18,7 @@ from .core import RAW, REVIEW_WINDOW_SECONDS, Attempt, Provider, api, now_iso, p
 QUOTA_PATTERN = re.compile(
     r"(quota|rate.?limit|limit (has been )?reached|out of (review )?credits|insufficient credits|"
     r"trial (has )?(expired|ended)|upgrade (your|to)|usage limit|billing)", re.I)
-ERROR_PATTERN = re.compile(r"(failed to review|review failed|encountered an error|something went wrong)", re.I)
+ERROR_PATTERN = re.compile(r"(failed to review|review failed|encountered an error|something went wrong|could not finish this review|review incomplete)", re.I)
 
 
 def _dump(attempt: Attempt, name: str, payload) -> None:
