@@ -1,0 +1,11 @@
+{
+  "PROTOCOL.md": "dfcf15a0220bea468aa7ca19a7bf5ceb9dc56b3f05c85963d0cbf1b1e8e4f8bb",
+  "answer-key.json": "70371377efbfce114d7532017b4e288c52950fe9cdc39ebd25d7b674ce907335",
+  "cases.json": "ecd633b4563eda3c8537e48b0b590482ff673c11fe485f4408dd9da05edcc632",
+  "holdout/09/change.patch": "e846e6ca6bce6ea40b75dea2f75c9ef374cc1b34465413c4901ea4b6ecaf27ee",
+  "holdout/09/title.txt": "5d9fa4a7a2251b7313f6bec8d25d6ce23b541de67e7d9f4a144780127c1f8c82",
+  "holdout/09/body.md": "43815a50d32cf2b6967b06b2e0f87ed335ace59fcc5e440f4e8ba4b8adb71a69",
+  "holdout/10/change.patch": "eb3bc91be713657366e7eb831221bd60e8be1ac755d0d33b037a221094a0e395",
+  "holdout/10/title.txt": "6a22b7ccd24b8d096ee9cdf51dfda28e26a7becfc54c444c84ffdca8421a8bf6",
+  "holdout/10/body.md": "f6f1f556180e938ec072e20d13ec0295eec55ac54c769ce7b5b85c6acbed3aeb"
+}

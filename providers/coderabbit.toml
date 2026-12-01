@@ -1,0 +1,15 @@
+name = "coderabbit"
+# Isolated run repository: only the base app and case branches, nothing from this harness.
+# The repo name is deliberately neutral so the reviewer is not told it is being benchmarked.
+repo = "Sai-Prashanth123/report-service-2"
+bot_logins = ["coderabbitai[bot]"]
+app_slugs = ["coderabbitai"]
+trigger = "auto"
+
+[settings]
+# Filled in at install time: plan, what was configurable, and what could not be controlled.
+plan = "TBD at install"
+installed_on = "only Sai-Prashanth123/report-service-2"
+learning_or_memory = "TBD"
+cross_repo_context = "TBD"
+custom_instructions = "none"
