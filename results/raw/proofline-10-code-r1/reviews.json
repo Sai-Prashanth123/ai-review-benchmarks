@@ -1,0 +1,44 @@
+[
+  {
+    "_links": {
+      "html": {
+        "href": "https://github.com/Sai-Prashanth123/report-service-1/pull/10#pullrequestreview-6136104724"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/Sai-Prashanth123/report-service-1/pulls/10"
+      }
+    },
+    "author_association": "NONE",
+    "body": "",
+    "commit_id": "2a3f4bad82587e25c0f4d8035c809c571e6cab53",
+    "copilot_code_review_effort": null,
+    "html_url": "https://github.com/Sai-Prashanth123/report-service-1/pull/10#pullrequestreview-6136104724",
+    "id": 6136104724,
+    "is_copilot_code_review": false,
+    "node_id": "PRR_kwDOWDDxDM8AAAABbb2HFA",
+    "pull_request_url": "https://api.github.com/repos/Sai-Prashanth123/report-service-1/pulls/10",
+    "state": "COMMENTED",
+    "submitted_at": "2026-12-01T17:05:50Z",
+    "user": {
+      "avatar_url": "https://avatars.githubusercontent.com/in/867647?v=4",
+      "events_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/events{/privacy}",
+      "followers_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/followers",
+      "following_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/following{/other_user}",
+      "gists_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/apps/greptile-apps",
+      "id": 165735046,
+      "login": "greptile-apps[bot]",
+      "node_id": "BOT_kgDOCeDqhg",
+      "organizations_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/orgs",
+      "received_events_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/received_events",
+      "repos_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/greptile-apps%5Bbot%5D/subscriptions",
+      "type": "Bot",
+      "url": "https://api.github.com/users/greptile-apps%5Bbot%5D",
+      "user_view_type": "public"
+    }
+  }
+]

@@ -2,22 +2,30 @@
   "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
   "branch": "change-10",
   "case": "10",
-  "collected_at": null,
+  "collected_at": "2026-12-01T17:41:19Z",
   "condition": "code",
   "event_ids": [],
   "first_response_at": null,
   "head_sha": "2a3f4bad82587e25c0f4d8035c809c571e6cab53",
   "id": "proofline-10-code-r1",
   "notes": [
-    "excluded (setup deviation D2): Proofline app was not active on report-service-1; no output; CodeRabbit and Greptile reviewed this PR instead (0 Proofline events)"
+    "unrecognized bot on PR: coderabbitai[bot]",
+    "unrecognized bot on PR: greptile-apps[bot]"
   ],
   "opened_at": "2026-12-01T17:04:07Z",
   "pr_number": 10,
   "pr_url": "https://github.com/Sai-Prashanth123/report-service-1/pull/10",
   "provider": "proofline",
-  "raw_sha256": {},
+  "raw_sha256": {
+    "check_runs": "c28cd6762ff214ff58b24b8330cdeee82c4d5a5a5f19da6cdcf242a07c4d0987",
+    "issue_comments": "7bbea45733739bfbb898888163e57bc53df32682cb0ebc58b9a6f60f6c64c9bd",
+    "pull": "db228afdefed8ed5928ad3c09ed55ac9891a8b15a230ba0c3f2f4f7fd92be25b",
+    "review_comments": "ce004c2dc987245f501b87444ab7adddd0d875a512519cca6f5c89850ac206e7",
+    "reviews": "178efe1698a0125cd4a1ff048184fa8d04f2a84ac056ceeb744b6ceadd8c1c45",
+    "scored_events": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
   "repeat": 1,
   "repo": "Sai-Prashanth123/report-service-1",
-  "status": "excluded",
+  "status": "open",
   "triggered_at": "2026-12-01T17:04:07Z"
 }
