@@ -9,8 +9,8 @@ Hi Proofline team,
 
 I'm applying for the Software Engineering Intern role. I chose the AI Review Benchmarks project.
 
-- **Pull request:** https://github.com/Sai-Prashanth123/ai-review-benchmarks/pull/2. The repository is private; I've given read access to [the GitHub account you use for applications].
-- **Walkthrough video (1:50):** [video link]
+- **Pull request:** https://github.com/Sai-Prashanth123/ai-review-benchmarks/pull/2 (public repository)
+- **Walkthrough video (1:50):** [Google Drive link, shared as "Anyone with the link can view"]
 - **GitHub username (the account I used to sign in to Proofline):** Sai-Prashanth123
 
 **What I built.** The harness runs AI reviewers on identical PRs, each in its own isolated repository.
