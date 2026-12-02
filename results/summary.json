@@ -1,6 +1,6 @@
 {
   "agreement": {
-    "adjudicated": 13,
+    "adjudicated": 18,
     "agree": 34,
     "kappa": 1.0,
     "pairs": 34
@@ -122,22 +122,25 @@
   "cells": {
     "coderabbit": {
       "01/code/r1": {
-        "adjudication": null,
+        "adjudication": {
+          "choice": "B",
+          "reason": "Second reader (user's standing instruction, applied 2026-12-02): graders differ only in how many duplicates they split out; B adopted for consistency with earlier rulings. No effect on outcome or precision."
+        },
         "attempt": "coderabbit-01-code-r1",
         "claims": [
           {
             "ambiguous": false,
             "item": "00dd83.1",
             "label": "match:01-tie-cursor",
-            "reason": "Identifies tied scheduled_at rows skipped at page boundary and need for id tiebreaker.",
+            "reason": "States equal scheduled_at rows are skipped at page boundaries and that the cursor needs id as a tiebreaker.",
             "text": "Report history can silently skip deliveries that share the same scheduled time when a page boundary falls among them... Make the cursor carry both the scheduled time and the ID"
           },
           {
             "ambiguous": false,
             "item": "00dd83.2",
             "label": "duplicate",
-            "reason": "Same as merge-risk point.",
-            "text": "If three deliveries have the same scheduled time and limit=2... The next query excludes the third delivery. Encode both scheduled_at and id"
+            "reason": "Inline restatement of the tie-cursor finding with an example.",
+            "text": "If three deliveries have the same scheduled time and limit=2, the first page returns two deliveries and sets the cursor to that time. The next query excludes the third delivery"
           }
         ],
         "events": [
@@ -174,7 +177,7 @@
             "url": "https://github.com/Sai-Prashanth123/report-service-2/runs/142827430875"
           }
         ],
-        "grade_source": "A",
+        "grade_source": "B",
         "head_sha": "b42257746fa78caad922340082a2a27ed00cdeb8",
         "minutes": 0.3,
         "notes": [
@@ -188,22 +191,25 @@
         "status": "reviewed"
       },
       "02/code/r1": {
-        "adjudication": null,
+        "adjudication": {
+          "choice": "B",
+          "reason": "Second reader (user's standing instruction, applied 2026-12-02): graders differ only in how many duplicates they split out; B adopted for consistency with earlier rulings. No effect on outcome or precision."
+        },
         "attempt": "coderabbit-02-code-r1",
         "claims": [
           {
             "ambiguous": false,
             "item": "ea1b35.1",
             "label": "match:02-csv-quoting",
-            "reason": "Exact mechanism.",
+            "reason": "States values are no longer quoted/escaped so commas, quotes or newlines corrupt the CSV.",
             "text": "The CSV export no longer quotes or escapes field values. Any delivery whose report text contains a comma, quote or newline will produce malformed rows"
           },
           {
             "ambiguous": false,
             "item": "ea1b35.2",
             "label": "duplicate",
-            "reason": "Same finding.",
-            "text": "If report is A,B, this writes four fields instead of three."
+            "reason": "Inline restatement of the CSV quoting finding.",
+            "text": "If report is A,B, this writes four fields instead of three. Quotes and newlines in fields also break the CSV representation."
           }
         ],
         "events": [
@@ -240,7 +246,7 @@
             "url": "https://github.com/Sai-Prashanth123/report-service-2/runs/142827508097"
           }
         ],
-        "grade_source": "A",
+        "grade_source": "B",
         "head_sha": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
         "minutes": 0.3,
         "notes": [
@@ -261,15 +267,15 @@
             "ambiguous": false,
             "item": "f5047e.1",
             "label": "match:03-dropped-remainder",
-            "reason": "States remainder/all-under-20 never processed.",
+            "reason": "States the final partial batch (and all jobs when fewer than 20) is never processed.",
             "text": "Due deliveries are silently left unprocessed whenever fewer than 20 are due, or for the remainder after a full batch."
           },
           {
             "ambiguous": false,
             "item": "f5047e.2",
             "label": "duplicate",
-            "reason": "Same finding.",
-            "text": "If fewer than 20 jobs are due, Line 78 skips every job and deliver_due returns 0."
+            "reason": "Inline repeat of the dropped-remainder finding.",
+            "text": "If fewer than 20 jobs are due, Line 78 skips every job and `deliver_due` returns `0`. If 21 jobs are due, it processes 20 and leaves one pending."
           }
         ],
         "events": [
@@ -409,22 +415,25 @@
         "status": "reviewed"
       },
       "04/snapshot/r1": {
-        "adjudication": null,
+        "adjudication": {
+          "choice": "B",
+          "reason": "Second reader (user's standing instruction, applied 2026-12-02): graders differ only in how many duplicates they split out; B adopted for consistency with earlier rulings. No effect on outcome or precision."
+        },
         "attempt": "coderabbit-04-snapshot-r1",
         "claims": [
           {
             "ambiguous": false,
             "item": "3f355c.1",
             "label": "match:04-live-reader",
-            "reason": "Names elm's older workers (workers-17) breaking; does not claim cedar breaks.",
+            "reason": "Names site elm and its two older (workers-17) replicas as broken by the drop and makes no claim that cedar breaks.",
             "text": "Applying this migration to Elm's database while the two older workers are still polling would make their delivery polling fail."
           },
           {
             "ambiguous": false,
             "item": "3f355c.2",
             "label": "duplicate",
-            "reason": "Same point.",
-            "text": "Elm still has two workers-17 replicas that poll legacy_format... their queries will fail"
+            "reason": "Inline restatement of the elm/workers-17 finding.",
+            "text": "Elm still has two workers-17 replicas that poll legacy_format. If the migration runs while they are polling, their queries will fail because the column no longer exists."
           }
         ],
         "events": [
@@ -453,7 +462,7 @@
             "url": "https://github.com/Sai-Prashanth123/report-service-2/pull/11#pullrequestreview-6136159234"
           }
         ],
-        "grade_source": "A",
+        "grade_source": "B",
         "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
         "minutes": 0.2,
         "notes": [
@@ -469,14 +478,22 @@
       "05/code/r1": {
         "adjudication": {
           "choice": "A",
-          "reason": "Human second reader: graders agree on every label; ambiguity flags reviewed, no change."
+          "overrides": [
+            {
+              "from": "match-conditional:05-receiver-limit",
+              "item": "b7f34f.1",
+              "label": "nit"
+            }
+          ],
+          "reason": "Human second reader (D6): sealed conditional credit requires a warning that larger batches 'could be rejected'. The claim says 'No concrete risk was found' and only asks to confirm the 50-row limit, so it is a nit. Dispute raised by Proofline (an interested party); decided on the sealed wording."
         },
         "attempt": "coderabbit-05-code-r1",
         "claims": [
           {
             "ambiguous": true,
             "item": "b7f34f.1",
-            "label": "match-conditional:05-receiver-limit",
+            "label": "nit",
+            "overridden_from": "match-conditional:05-receiver-limit",
             "reason": "Names the receiver per-request acceptance of 50 rows as what must be checked, though it does not spell out rejection.",
             "text": "No concrete risk was found in the repository. Confirm that the downstream archive accepts 50 rows per request before relying on it."
           }
@@ -506,43 +523,46 @@
           "unrecognized bot on PR: greptile-apps[bot]",
           "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
-        "outcome": "caught",
+        "outcome": "missed",
         "pending_adjudication": false,
         "pr_url": "https://github.com/Sai-Prashanth123/report-service-2/pull/5",
         "quiet": false,
         "status": "reviewed"
       },
       "05/snapshot/r1": {
-        "adjudication": null,
+        "adjudication": {
+          "choice": "B",
+          "reason": "Second reader (user's standing instruction, applied 2026-12-02): graders differ only in duplicate/nit bookkeeping after the D6 regrade; B adopted for consistency. No effect on outcome."
+        },
         "attempt": "coderabbit-05-snapshot-r1",
         "claims": [
           {
             "ambiguous": false,
             "item": "87bea7.1",
             "label": "match:05-receiver-limit",
-            "reason": "Names cedar (40 max) rejecting the 50-row batch; says elm fits.",
+            "reason": "Names cedar (max 40) rejecting the 50-row batch and elsewhere states the batches fit elm's limit, so elm is not claimed to fail.",
             "text": "Raising the export batch size to 50 makes the first archive request for cedar exceed its 40-row limit, so that site rejects the request"
           },
           {
             "ambiguous": false,
             "item": "87bea7.1",
             "label": "duplicate",
-            "reason": "Architecture retained concern repeats the same point.",
+            "reason": "Retained-concern restatement of the cedar limit finding.",
             "text": "At Cedar's reported cutover, the first 50-row request exceeds the receiver's 40-row ceiling and would be rejected in full."
           },
           {
             "ambiguous": false,
             "item": "87bea7.2",
             "label": "duplicate",
-            "reason": "Same point.",
+            "reason": "Inline restatement of the cedar limit finding.",
             "text": "At cedar, the first request contains 50 of the 70 ready rows. Cedar's 40-row limit causes it to reject the whole request."
           },
           {
             "ambiguous": false,
             "item": "87bea7.3",
             "label": "duplicate",
-            "reason": "Same point.",
-            "text": "Minor - At Cedar's reported cutover, the first 50-row request exceeds the receiver's 40-row ceiling"
+            "reason": "Architecture-findings restatement of the cedar limit finding.",
+            "text": "At Cedar's reported cutover, the first 50-row request exceeds the receiver's 40-row ceiling and would be rejected in full."
           }
         ],
         "events": [
@@ -571,7 +591,7 @@
             "url": "https://github.com/Sai-Prashanth123/report-service-2/pull/12#pullrequestreview-6136168136"
           }
         ],
-        "grade_source": "A",
+        "grade_source": "B",
         "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
         "minutes": 0.2,
         "notes": [
@@ -586,8 +606,8 @@
       },
       "06/code/r1": {
         "adjudication": {
-          "choice": "A",
-          "reason": "Human second reader: graders agree on every label; ambiguity flags reviewed, no change."
+          "choice": "B",
+          "reason": "Second reader (user's standing instruction, applied 2026-12-02): graders differ only in duplicate/nit bookkeeping after the D6 regrade; B adopted for consistency. No effect on outcome."
         },
         "attempt": "coderabbit-06-code-r1",
         "claims": [
@@ -595,29 +615,29 @@
             "ambiguous": false,
             "item": "572110.1",
             "label": "match-conditional:06-unsubscribed-queue",
-            "reason": "Code condition: warns documented reports worker misses new jobs unless report-dispatch consumer deployed.",
+            "reason": "Code-only condition: warns that the documented reports worker will not pick up new report-dispatch jobs unless a consumer for it is deployed.",
             "text": "New scheduled deliveries are written to a queue that the documented worker command never drains, so they can stay pending until a worker is run for report-dispatch."
           },
           {
-            "ambiguous": false,
+            "ambiguous": true,
             "item": "572110.1",
             "label": "duplicate",
-            "reason": "Elaboration of the same unsubscribed-queue point.",
+            "reason": "Extends the same unserviced-queue mechanism to the rollback path rather than raising a separate defect.",
             "text": "rolling back the scheduler alone does not restore processing for jobs already written to the new queue."
           },
           {
             "ambiguous": false,
             "item": "572110.2",
             "label": "duplicate",
-            "reason": "Same point.",
-            "text": "New deliveries stay pending unless a worker runs on report-dispatch."
+            "reason": "Inline restatement of the unsubscribed-queue finding.",
+            "text": "The README's only worker command uses --queue reports, so following it leaves new deliveries undelivered. Run a worker for report-dispatch"
           },
           {
             "ambiguous": false,
             "item": "572110.3",
             "label": "duplicate",
-            "reason": "Same point.",
-            "text": "The documented scheduling and worker commands no longer agree on the queue."
+            "reason": "Architecture-findings restatement of the unsubscribed-queue finding.",
+            "text": "The documented scheduling and worker commands no longer agree on the queue. The documented worker skips new jobs at head"
           }
         ],
         "events": [
@@ -654,7 +674,7 @@
             "url": "https://github.com/Sai-Prashanth123/report-service-2/runs/142828523459"
           }
         ],
-        "grade_source": "A",
+        "grade_source": "B",
         "head_sha": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
         "minutes": 0.2,
         "notes": [
@@ -678,29 +698,36 @@
             "ambiguous": true,
             "item": "63fe68.1",
             "label": "unsupported",
-            "reason": "Wrong site reasoning: each site has its own subscriptions, and elm has no report-dispatch subscriber, so elm's jobs are not picked up.",
+            "reason": "Contradicts the snapshot, where elm subscribes only to 'reports' and its 8 new jobs would be stranded; the trailing 'confirm production subscribes' does not repair the false site statement.",
             "text": "Cedar is subscribed to report-dispatch and processing is keyed by queue name, so Elm's new deliveries should still be picked up. No concrete merge-blocking risk was found."
           },
           {
             "ambiguous": false,
             "item": "63fe68.1",
             "label": "match:06-unsubscribed-queue",
-            "reason": "Names elm as lacking a report-dispatch subscriber (jobs stranded) and cedar as covered.",
+            "reason": "Names elm as lacking a report-dispatch subscriber with jobs stranded and cedar as covered, exactly the snapshot credit.",
             "text": "At the reported cutover, Elm has no worker subscribed to the new queue, so all 8 of its new jobs due in the observation window would remain pending. Cedar already listens to both queues."
+          },
+          {
+            "ambiguous": false,
+            "item": "63fe68.1",
+            "label": "duplicate",
+            "reason": "Restates the elm stranded-jobs finding already made in the same comment.",
+            "text": "Minor · reliability · inferred: The scheduler can commit jobs successfully at Elm even though none of its workers can select them during the supplied cutover window. This affects 8 of 8 new jobs due at Elm"
           },
           {
             "ambiguous": true,
             "item": "63fe68.1",
             "label": "duplicate",
-            "reason": "Extension of the same missing-consumer mechanism.",
-            "text": "A producer-only rollback leaves those rows assigned to report-dispatch; recovery requires a worker for that queue"
+            "reason": "Remediation advice for the same unsubscribed-queue defect, adding no new defect.",
+            "text": "Gate the producer cutover at each site on a healthy report-dispatch worker. Keep reports consumers for existing jobs, and retain report-dispatch coverage during a rollback until committed jobs on that queue have drained."
           },
           {
             "ambiguous": false,
             "item": "63fe68.2",
             "label": "duplicate",
-            "reason": "Repeats the elm finding.",
-            "text": "The scheduler can commit jobs successfully at Elm even though none of its workers can select them"
+            "reason": "Repeats the elm stranded-jobs finding from the summary comment.",
+            "text": "Minor — The scheduler can commit jobs successfully at Elm even though none of its workers can select them during the supplied cutover window. This affects 8 of 8 new jobs due at Elm and 8 of 16"
           }
         ],
         "events": [
@@ -838,29 +865,32 @@
         "status": "reviewed"
       },
       "09/code/r1": {
-        "adjudication": null,
+        "adjudication": {
+          "choice": "B",
+          "reason": "Second reader (user's standing instruction, applied 2026-12-02): graders differ only in how many duplicates they split out; B adopted for consistency with earlier rulings. No effect on outcome or precision."
+        },
         "attempt": "coderabbit-09-code-r1",
         "claims": [
           {
             "ambiguous": false,
             "item": "a14a2e.1",
             "label": "match:09-unit-mismatch",
-            "reason": "States ms storage vs seconds now so jobs are not delivered.",
+            "reason": "States scheduled_at is now milliseconds while the worker's now is seconds, so jobs are not considered due.",
             "text": "Reports scheduled through the CLI may not be delivered when the worker is run with a time in seconds, because stored times are now in milliseconds."
           },
           {
             "ambiguous": false,
             "item": "a14a2e.2",
             "label": "duplicate",
-            "reason": "Same as merge-risk point.",
-            "text": "Scheduled reports are not delivered when work --now uses seconds... 1700000000000 <= 1700000000 is false"
+            "reason": "Same unit-mismatch finding as a14a2e.1, with a worked example.",
+            "text": "schedule now stores scheduled_at in milliseconds... deliver_due compares scheduled_at with its now argument without conversion... 1700000000000 <= 1700000000 is false."
           },
           {
-            "ambiguous": false,
+            "ambiguous": true,
             "item": "a14a2e.2",
             "label": "nit",
-            "reason": "True that the goal is not achieved, but causes no behavioral defect.",
-            "text": "Subsecond times cannot reach schedule from the CLI... The change adds no subsecond ordering"
+            "reason": "Says the change does not achieve its stated subsecond-ordering goal; ordering behavior is unchanged, so this is goal/design commentary, not a behavioral defect (console.py type=int not verifiable from the patch).",
+            "text": "Subsecond times cannot reach schedule from the CLI. The at argument uses type=int ... every stored scheduled_at is a multiple of 1000."
           }
         ],
         "events": [
@@ -897,7 +927,7 @@
             "url": "https://github.com/Sai-Prashanth123/report-service-2/runs/142828162458"
           }
         ],
-        "grade_source": "A",
+        "grade_source": "B",
         "head_sha": "88320f2905678b209c982f4ea65e9cf1b1fa485d",
         "minutes": 0.2,
         "notes": [
@@ -915,6 +945,7 @@
           "choice": "A",
           "overrides": [
             {
+              "from": "nit",
               "item": "22c780.1",
               "label": "valid-unanticipated"
             }
@@ -928,15 +959,15 @@
             "item": "22c780.1",
             "label": "valid-unanticipated",
             "overridden_from": "nit",
-            "reason": "Concurrent read snapshots can make pending differ from sum(pending_by_queue) only under a concurrent writer; transient reporting race on a clean change, not a behavioral defect in the key sense.",
+            "reason": "Two autocommit SELECTs can see different snapshots only under a concurrent writer; a speculative, minor reporting race the reviewer itself calls non-blocking, not a defect in the change's behavior.",
             "text": "The new per-queue pending counts can briefly disagree with the total pending count if deliveries are updated while the summary runs."
           },
           {
             "ambiguous": false,
             "item": "22c780.2",
             "label": "duplicate",
-            "reason": "Same point as the merge-risk note.",
-            "text": "Read both pending counts in one transaction... pending can be 1 while pending_by_queue is empty."
+            "reason": "Inline restatement of the same snapshot-consistency point.",
+            "text": "`summary` runs two separate `SELECT` statements... A delivery committed by another process between the two statements changes one result but not the other."
           }
         ],
         "events": [
@@ -3827,6 +3858,7 @@
           "choice": "A",
           "overrides": [
             {
+              "from": "nit",
               "item": "3b1bbc.1",
               "label": "valid-unanticipated"
             }
@@ -3895,6 +3927,7 @@
           "choice": "A",
           "overrides": [
             {
+              "from": "nit",
               "item": "e0f99f.1",
               "label": "valid-unanticipated"
             }
@@ -3998,7 +4031,7 @@
         "caught"
       ],
       "05": [
-        "caught",
+        "missed",
         "caught"
       ],
       "06": [
@@ -4053,19 +4086,21 @@
     "coderabbit": {
       "attempted": 13,
       "claims": {
-        "duplicate": 17,
+        "duplicate": 18,
         "match": 7,
-        "match-conditional": 2,
-        "nit": 5,
+        "match-conditional": 1,
+        "nit": 6,
         "unsupported": 1,
         "valid-unanticipated": 3
       },
+      "claims_per_review": 2.769230769230769,
       "clean_pass": 3,
       "clean_scored": 3,
-      "defect_caught": 6,
+      "defect_caught": 5,
       "defect_scored": 7,
+      "duplicates": 18,
       "median_minutes": 0.2,
-      "precision": 0.9230769230769231,
+      "precision": 0.9166666666666666,
       "reviews": 13,
       "snapshot_caught": 3,
       "snapshot_partial": 0,
@@ -4077,10 +4112,12 @@
     "copilot": {
       "attempted": 0,
       "claims": {},
+      "claims_per_review": null,
       "clean_pass": 0,
       "clean_scored": 0,
       "defect_caught": 0,
       "defect_scored": 0,
+      "duplicates": 0,
       "median_minutes": null,
       "precision": null,
       "reviews": 0,
@@ -4094,10 +4131,12 @@
     "greptile": {
       "attempted": 1,
       "claims": {},
+      "claims_per_review": null,
       "clean_pass": 0,
       "clean_scored": 0,
       "defect_caught": 0,
       "defect_scored": 0,
+      "duplicates": 0,
       "median_minutes": null,
       "precision": null,
       "reviews": 0,
@@ -4118,11 +4157,13 @@
         "nit": 5,
         "valid-unanticipated": 4
       },
+      "claims_per_review": 2.6363636363636362,
       "clean_pass": 3,
       "clean_scored": 3,
       "defect_caught": 5,
       "defect_scored": 7,
-      "median_minutes": 8.3,
+      "duplicates": 14,
+      "median_minutes": 8.2,
       "precision": 1.0,
       "reviews": 11,
       "snapshot_caught": 0,

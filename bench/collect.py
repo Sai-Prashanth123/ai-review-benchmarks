@@ -184,8 +184,10 @@ def rescore(providers: dict, final_after=None) -> list[tuple[str, str, str, int,
         if attempt.pr_number is None or not (folder / "pull.json").exists():
             continue
         raw = {}
-        for name in ("pull", "reviews", "review_comments", "issue_comments", "check_runs"):
+        for name in ("pull", "reviews", "review_comments", "issue_comments", "check_runs", "scored_events"):
             path = folder / f"{name}.json"
+            if not path.exists():
+                continue
             text = path.read_text(encoding="utf-8")
             clean = redact(text)
             if clean != text:
@@ -199,13 +201,19 @@ def rescore(providers: dict, final_after=None) -> list[tuple[str, str, str, int,
             attempt.save()
             continue
         before_status, before_n = attempt.status, len(attempt.event_ids)
+        head_then = (raw.get("pull") or {}).get("head", {}).get("sha")
+        if head_then and head_then != attempt.head_sha:
+            # Same rule as live collection: a moved head makes PR-level comments ambiguous.
+            attempt.status = "error"
+            attempt.save()
+            continue
         events = provider_events(providers[attempt.provider], raw, attempt.pr_number, attempt.head_sha)
         scored = scored_events(attempt, events)
         _dump(attempt, "scored_events", scored)
         attempt.event_ids = [e["id"] for e in scored]
         attempt.first_response_at = scored[0]["at"] if scored else None
-        status = classify(attempt, scored, now=final_after)
-        attempt.status = "timeout" if status == "open" else status
+        # classify() returns "open" while the window is still running; only a closed window becomes timeout.
+        attempt.status = classify(attempt, scored, now=final_after)
         if (attempt.status, len(attempt.event_ids)) != (before_status, before_n):
             changes.append((attempt.id, before_status, attempt.status, before_n, len(attempt.event_ids)))
         attempt.save()

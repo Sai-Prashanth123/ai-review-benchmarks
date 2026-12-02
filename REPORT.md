@@ -28,15 +28,17 @@ Code-only condition. "Catch" means the claim states the defect's mechanism as th
 | 02 streamed CSV | defect | caught | caught |
 | 03 batched deliveries | defect | caught | caught |
 | 04 drop `legacy_format` | depends on deployment | missed¹ | missed¹ |
-| 05 batch size 50 | depends on deployment | caught (conditional) | missed (quiet) |
+| 05 batch size 50 | depends on deployment | missed³ | missed (quiet) |
 | 06 new delivery queue | depends on deployment | caught (conditional) | caught (conditional) |
 | 07 partial index | clean | pass | pass |
 | 08 total in summary | clean | pass (quiet) | pass (quiet) |
 | 09 *holdout*: ms timestamps | defect | caught | caught |
 | 10 *holdout*: per-queue counts | clean | pass | pass |
-| **Defects caught** | | **6/7** (Wilson 49–97%) | **5/7** (36–92%) |
+| **Defects caught** | | **5/7** (Wilson 36–92%) | **5/7** (36–92%) |
 | **Clean changes passed** | | 3/3 | 3/3 |
 | **Claim precision** | | 92% (1 unsupported) | 100% |
+
+³ Both blind graders credited CodeRabbit's case 05 claim, *"No concrete risk was found in the repository. Confirm that the downstream archive accepts 50 rows per request before relying on it"*, while noting it "does not spell out rejection". The sealed rule requires a warning that larger batches could be rejected, so the human second reader relabeled it `nit` (DEVIATIONS D6). Proofline, an interested party, raised this dispute in its review of this PR. It was decided on the sealed wording, and Proofline's own conditional credits were rechecked under the same reading.
 
 ¹ On 04, both reviewers raised a real *different* problem. `migrate()` reads the schema version before locking, so two processes starting together both apply migration 002 and the second one crashes. `probes/test_unanticipated.py` reproduces it, and it already exists in the base app. Neither reviewer warned that a still-running worker might select the dropped column, which is what the key expects.
 
@@ -44,14 +46,14 @@ Code-only condition. "Catch" means the claim states the defect's mechanism as th
 
 | | 04 | 05 | 06 |
 |---|---|---|---|
-| CodeRabbit | missed → **caught** (names elm) | caught → caught (names cedar) | caught → caught (names elm)² |
+| CodeRabbit | missed → **caught** (names elm) | missed → **caught** (names cedar) | caught → caught (names elm)² |
 | Proofline | missed → *error* (review announced, never delivered) | missed → *no output on the PR* | caught → partial |
 
 ² The same CodeRabbit review also says "Elm's new deliveries should still be picked up", which contradicts its own correct finding. That sentence is graded `unsupported`.
 
 **Holdout check.** Both reviewers caught the original holdout defect (09) as readily as the public defects (01–03: 3/3 each), and passed the original clean holdout (10). There is no sign that results on the public cases reflect memorization, but one holdout defect is weak evidence.
 
-**Grading reliability.** Two blind graders with independently worded instructions and different packet orders agreed on all 34 graded outcomes (κ = 1.00). This is the second grading round: Proofline's review of this PR showed the first round's packets were flawed (D5), so all packets were rebuilt and regraded, and round 1 is archived in `grading/v1/`. The human second reader settled 13 flagged packets, in `grading/adjudication.json`. The calls that mattered were two extra findings that probes show are real (U1, U2) and one CodeRabbit sentence that contradicts the snapshot. No outcome was in dispute.
+**Grading reliability.** Two blind graders with independently worded instructions and different packet orders agreed on all 34 graded outcomes (κ = 1.00). This is the second grading round: Proofline's review of this PR showed the first round's packets were flawed (D5), so all packets were rebuilt and regraded, and round 1 is archived in `grading/v1/`. Its re-review found two more blinding bugs (D6), and the 9 packets they affected were regraded by both graders. The human second reader settled 18 flagged packets, in `grading/adjudication.json`. The calls that mattered were two extra findings that probes show are real (U1, U2), one CodeRabbit sentence that contradicts the snapshot, and the case 05 ruling (³). The graders never disagreed on an outcome.
 
 ## 3. One result traced end to end: Proofline on case 03
 
@@ -109,7 +111,7 @@ The lesson I'd build in next time: before any batch, **verify isolation automati
 ```sh
 python -m venv .venv && .venv/Scripts/python -m pip install pytest
 python -m bench fetch-cases          # case commits (upstream pilot/* + our holdout branches)
-python -m pytest                     # 59 tests: answer-key probes, unanticipated-finding probes, harness
+python -m pytest                     # 63 tests: answer-key probes, unanticipated-finding probes, harness
 python -m bench verify-seal          # protocol unchanged since protocol-v1
 ```
 

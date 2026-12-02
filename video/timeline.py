@@ -43,3 +43,39 @@ for line, clips, title in SCENES:
     t += slot
 json.dump({"total": t, "scenes": timeline}, open(PUB / "timeline.json", "w"), indent=1)
 print(f"total {t:.1f}s, {len(timeline)} scenes")
+
+
+# ---- captions: word timings from ElevenLabs alignment, grouped into short readable phrases ----
+def phrases(line: int, offset: float, max_words: int = 7):
+    al = json.load(open(f"vo/line-{line:02d}.json"))
+    words, cur, start = [], "", None
+    for ch, s, e in zip(al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]):
+        if ch.isspace():
+            if cur:
+                words.append((cur, start, last))
+            cur, start = "", None
+            continue
+        if start is None:
+            start = s
+        cur += ch; last = e
+    if cur:
+        words.append((cur, start, last))
+    out, chunk = [], []
+    for w in words:
+        chunk.append(w)
+        if len(chunk) >= max_words or w[0][-1] in ".,:;?!":
+            out.append(chunk); chunk = []
+    if chunk:
+        out.append(chunk)
+    return [{"text": " ".join(x[0] for x in c).replace("O-I-D-C", "OIDC"), "start": offset + c[0][1], "end": offset + c[-1][2] + 0.25} for c in out]
+
+
+tl = json.load(open(PUB / "timeline.json"))
+caps = []
+for sc in tl["scenes"]:
+    caps += phrases(sc["line"], sc["start"])
+for a, b in zip(caps, caps[1:]):  # never overlap: a phrase ends when the next begins
+    a["end"] = min(a["end"], b["start"])
+tl["captions"] = caps
+json.dump(tl, open(PUB / "timeline.json", "w"), indent=1)
+print(f"{len(caps)} caption phrases")

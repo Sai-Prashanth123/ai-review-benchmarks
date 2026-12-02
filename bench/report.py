@@ -23,6 +23,14 @@ def _pct(k, n):
     return f"{k}/{n} ({lo:.0%}–{hi:.0%})"
 
 
+def _case_title(folder: str) -> str:
+    """Read a case title, refusing paths that resolve outside the repository."""
+    path = (ROOT / folder / "title.txt").resolve()
+    if ROOT.resolve() not in path.parents:
+        raise ValueError(f"case directory escapes the repository: {folder}")
+    return path.read_text(encoding="utf-8").strip()
+
+
 def build() -> dict:
     cases = load_cases()
     key = load_answer_key()["cases"]
@@ -46,7 +54,8 @@ def build() -> dict:
         ev_path = RAW / a.id / "scored_events.json"
         if ev_path.exists():
             events = json.loads(ev_path.read_text(encoding="utf-8"))
-        outcome = g["outcome"] if (g and a.status == "reviewed") else None
+        # provisional grades (second grader missing or a flagged call unsettled) are not scored
+        outcome = g["outcome"] if (g and a.status == "reviewed" and not g["pending_adjudication"]) else None
         if g and a.status == "reviewed" and not g["claims"]:
             quiet = True
         else:
@@ -83,7 +92,10 @@ def build() -> dict:
             "snapshot_partial": sum(v["outcome"] == "partial" for _, v in snap),
             "claims": dict(counts), "reviews": reviews,
             "precision": (good / (good + counts["unsupported"])) if (good + counts["unsupported"]) else None,
-            "median_minutes": median([v["minutes"] for v in row.values() if v["minutes"] is not None]),
+            # time to first response, over scored reviews only (failure notices are not reviews)
+            "median_minutes": median([v["minutes"] for v in row.values() if v["minutes"] is not None and v["outcome"]]),
+            "claims_per_review": (sum(counts.values()) / reviews) if reviews else None,
+            "duplicates": counts.get("duplicate", 0),
             "attempted": sum(v["status"] not in ("planned", "unattempted") for v in row.values()),  # PRs actually opened
             "status_counts": dict(Counter(v["status"] for v in row.values())),
         }
@@ -113,7 +125,7 @@ def build() -> dict:
     return {
         "plan": [f"{c}/{cond}" for c, cond in plan],
         "case_meta": {c: {"class": key[c]["class"], "holdout": key[c].get("holdout", False),
-                          "title": (ROOT / m["dir"] / "title.txt").read_text(encoding="utf-8").strip(),
+                          "title": _case_title(m["dir"]),
                           "defects": key[c]["defects"]} for c, m in cases["cases"].items()},
         "providers": providers, "primary": primary, "cells": cells, "metrics": metrics, "lift": lift, "holdout": holdout,
         "agreement": {"pairs": len(pairs), "agree": sum(a == b for a, b in pairs), "kappa": cohen_kappa(pairs),
@@ -154,15 +166,17 @@ def render_markdown(model: dict) -> str:
             text = STATUS_GLYPH.get(label, label)
             if cell["quiet"]:
                 text += " (quiet)"
-            row.append(f"[{text}]({cell['pr_url']})" if cell["pr_url"] else text)
+            url = cell["pr_url"] or ""
+            safe = url.startswith("https://github.com/") and not any(ch in url for ch in "()[] |")
+            row.append(f"[{text}]({url})" if safe else text)
         out.append(f"| {p} | " + " | ".join(row) + " |")
     out += ["", "Classes: " + ", ".join(f"{c}={v['class']}{' (holdout)' if v['holdout'] else ''}"
                                          for c, v in sorted(model["case_meta"].items())), "",
             "## Per-provider summary (each provider's primary run only; Wilson 95% intervals)", "",
             "Primary runs: " + ", ".join(f"{p} r{model['primary'][p][2:]}" for p in providers)
             + " (see protocol/DEVIATIONS.md for why some providers' primary run is a rerun).", "",
-            "| Provider | Defects caught, code-only (01–06, 09) | Clean changes passed (07, 08, 10) | Snapshot caught (04–06) | Claim precision | Unsupported claims | Nits | Median min to review | Statuses |",
-            "|---|---|---|---|---|---|---|---|---|"]
+            "| Provider | Defects caught, code-only (01–06, 09) | Clean changes passed (07, 08, 10) | Snapshot caught (04–06) | Claim precision | Unsupported claims | Nits | Duplicates | Claims per review | Median min to review | Statuses |",
+            "|---|---|---|---|---|---|---|---|---|---|---|"]
     for p in providers:
         x = m[p]
         prec = "–" if x["precision"] is None else f"{x['precision']:.0%}"
@@ -170,7 +184,8 @@ def render_markdown(model: dict) -> str:
         statuses = ", ".join(f"{k} {v}" for k, v in sorted(x["status_counts"].items()))
         snap = _pct(x["snapshot_caught"], x["snapshot_scored"]) + (f" + {x['snapshot_partial']} partial" if x["snapshot_partial"] else "")
         out.append(f"| {p} | {_pct(x['defect_caught'], x['defect_scored'])} | {_pct(x['clean_pass'], x['clean_scored'])} | "
-                   f"{snap} | {prec} | {x['claims'].get('unsupported', 0)} | {x['claims'].get('nit', 0)} | {med} | {statuses} |")
+                   f"{snap} | {prec} | {x['claims'].get('unsupported', 0)} | {x['claims'].get('nit', 0)} | {x['duplicates']} | "
+                   f"{'–' if x['claims_per_review'] is None else format(x['claims_per_review'], '.1f')} | {med} | {statuses} |")
     out += ["", "## Deployment-evidence lift (cases 04–06, same provider, code → snapshot)", "",
             "| Provider | 04 | 05 | 06 |", "|---|---|---|---|"]
     for p in providers:

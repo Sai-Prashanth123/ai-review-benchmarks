@@ -124,7 +124,7 @@ const provs = M.providers;
 let best = null;
 for (const p of provs) { const x = M.metrics[p]; if (x && x.defect_scored && (!best || x.defect_caught / x.defect_scored > best.r)) best = {p, r: x.defect_caught / x.defect_scored, k: x.defect_caught, n: x.defect_scored}; }
 let flips = 0;
-for (const p of provs) for (const [a, b] of Object.values(M.lift[p] || {})) if (a === "missed" && (b === "caught" || b === "partial")) flips++;
+for (const p of provs) for (const [a, b] of Object.values(M.lift[p] || {})) if (a === "missed" && b === "caught") flips++;  // a partial is not a catch
 if (best) {
   document.getElementById("finding").textContent = `${best.p} caught ${best.k} of ${best.n} code-only defects. The deployment snapshot turned ${flips} miss${flips === 1 ? "" : "es"} into a catch.`;
 }
@@ -163,7 +163,7 @@ function show(p, k) {
 }
 document.getElementById("matrix").addEventListener("click", e => { const b = e.target.closest(".cell"); if (b) { show(b.dataset.p, b.dataset.k); history.replaceState(null, "", "#" + b.dataset.p + "/" + b.dataset.k); } });
 const first = provs.find(p => M.cells[p] && Object.values(M.cells[p]).some(c => c.outcome));
-const fromHash = () => { const m = /^#([a-z]+)\/(\d\d)\/(code|snapshot)$/.exec(location.hash); if (m && M.cells[m[1]]) { show(m[1], m[2] + "/" + m[3]); document.getElementById("matrix").closest("section").scrollIntoView({block: "start"}); return true; } return false; };
+const fromHash = () => { const m = /^#([a-z0-9_.-]+)\/(\d\d)\/(code|snapshot)$/.exec(location.hash); if (m && M.cells[m[1]]) { show(m[1], m[2] + "/" + m[3]); document.getElementById("matrix").closest("section").scrollIntoView({block: "start"}); return true; } return false; };
 if (!fromHash() && first) { const k = M.plan.find(k => (M.cells[first][k + M.primary[first]] || {}).outcome); if (k) show(first, k); }
 window.addEventListener("hashchange", fromHash);
 

@@ -39,11 +39,14 @@ def _term_pattern(term: str) -> re.Pattern:
     return re.compile(r"(?<![\w-])" + re.escape(term) + r"(?![\w-])", re.I)
 
 
+# Lines that are product metadata, never review content. Deliberately narrow: this app has a `receipts`
+# table and case 09 is about milliseconds, so "receipt" or "ms" alone must NOT remove a line.
 NON_REVIEW_LINE = re.compile(
-    r"(limit details|included reviews|usage-based|receipt|waived|charged|credits?\b|billing|your plan|\btrial\b"
+    r"(limit details|included reviews|usage-based review|review receipt|waived:|charged \$|review credits?\b"
+    r"|billing|your plan|free trial|during trial"
     r"|\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b"          # run / review UUIDs
-    r"|\|\s*(completed|running|failed)\s*\|\s*\d"                                  # step-timing tables
-    r"|\b\d+m \d+s\b|\b\d+(\.\d+)?\s?ms\b|recorded elapsed|time taken)", re.I)
+    r"|^\s*\|.*\|\s*(completed|running|failed|skipped)\s*\|.*\|\s*$"              # step-timing table rows
+    r"|recorded elapsed|time taken)", re.I)
 
 
 def sanitize(text: str, terms: list[str]) -> str:
@@ -54,7 +57,8 @@ def sanitize(text: str, terms: list[str]) -> str:
     text = re.sub(r"https?://\S+", "[link]", text)
     # usage/billing lines, run ids and timing tables fingerprint a product; they are never review content
     text = "\n".join(l for l in text.splitlines() if not NON_REVIEW_LINE.search(l))
-    text = re.sub(r"@[\w-]+(\[bot\])?", "@[reviewer]", text)
+    # @mentions identify reviewers; "@reports.py" or "@migrations/002_x.sql" are file references and stay.
+    text = re.sub(r"@[\w-]+(\[bot\])?(?![\w./-])", "@[reviewer]", text)
     for term in terms:
         text = _term_pattern(term).sub("[reviewer]", text)
     text = re.sub(r"\n{3,}", "\n\n", text).strip()
@@ -167,6 +171,8 @@ def packet(label: str) -> dict:
 def outcomes_for(grader: str) -> dict[str, str]:
     out = {}
     for label, row in read_grades(grader).items():
+        if not (BLIND / f"{label}.json").exists():
+            continue  # the attempt is no longer scored; its grades stay on disk for audit
         p = packet(label)
         out[label] = outcome(p["case"], p["condition"], row.get("claims", []))
     return out
@@ -176,9 +182,12 @@ def disagreements() -> list[str]:
     a, b = read_grades("A"), read_grades("B")
     oa, ob = outcomes_for("A"), outcomes_for("B")
     flagged = []
-    for label in sorted(set(a) | set(b)):
+    for label in sorted(set(oa) | set(ob)):
         ambiguous = any(c.get("ambiguous") for g in (a, b) for c in g.get(label, {}).get("claims", []))
-        if oa.get(label) != ob.get(label) or ambiguous:
+        labels_a = sorted(c["label"] for c in a.get(label, {}).get("claims", []))
+        labels_b = sorted(c["label"] for c in b.get(label, {}).get("claims", []))
+        # Any difference in claim labels goes to the human, not only outcome differences.
+        if oa.get(label) != ob.get(label) or ambiguous or labels_a != labels_b:
             flagged.append(label)
     return flagged
 
@@ -220,17 +229,21 @@ def final_grades() -> dict[str, dict]:
     mapping = json.loads(MAP.read_text()) if MAP.exists() else {}
     a, b = read_grades("A"), read_grades("B")
     decided = adjudications()
-    pending = set(disagreements()) - set(decided) if b else set()
+    # Until both graders have scored a packet and every flagged call is settled, its outcome is provisional.
+    pending = (set(disagreements()) - set(decided)) | (set(a) - set(b))
     final = {}
     for label, attempt_id in mapping.items():
-        if label not in a:
+        if label not in a or not (BLIND / f"{label}.json").exists():
             continue
         source = decided.get(label, {}).get("choice", "A")
         row = (b if source == "B" else a)[label]
-        # The human second reader may relabel individual claims (with a reason) on top of the chosen grader.
-        overrides = {o["item"]: o["label"] for o in decided.get(label, {}).get("overrides", [])}
-        claims = [dict(c, label=overrides[c["item"]], overridden_from=c["label"]) if c.get("item") in overrides else c
-                  for c in row.get("claims", [])]
+        # The human second reader may relabel one claim (with a reason) on top of the chosen grader. An
+        # override names the item AND the label it replaces, so it never relabels other claims on that item.
+        overrides = {(o["item"], o.get("from")): o["label"] for o in decided.get(label, {}).get("overrides", [])}
+        claims = []
+        for c in row.get("claims", []):
+            key = (c.get("item"), c["label"]) if (c.get("item"), c["label"]) in overrides else (c.get("item"), None)
+            claims.append(dict(c, label=overrides[key], overridden_from=c["label"]) if key in overrides else c)
         p = packet(label)
         final[attempt_id] = {
             "label": label, "source": source, "claims": claims,
@@ -249,6 +262,10 @@ def grader_workspace(grader: str, dest: Path) -> Path:
     import shutil
     if dest.exists() and any(dest.iterdir()):
         raise RuntimeError(f"{dest} is not empty")
+    order = grader_order(grader)
+    leaks = leak_check([BLIND / f"{label}.json" for label in order])
+    if leaks:  # validate exactly what will be exported before creating anything, so a retry is clean
+        raise RuntimeError("identity leak, refusing to build grader workspace:\n" + "\n".join(leaks))
     dest.mkdir(parents=True, exist_ok=True)
     allowed = ["protocol/PROTOCOL.md", "protocol/answer-key.json", f"grading/GRADER_{grader}.md"]
     allowed += [str(p.relative_to(ROOT)).replace("\\", "/") for p in (ROOT / "cases").rglob("*") if p.is_file()]
@@ -256,10 +273,6 @@ def grader_workspace(grader: str, dest: Path) -> Path:
     for rel in allowed:
         (dest / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / rel, dest / rel)
-    order = grader_order(grader)
-    leaks = leak_check([BLIND / f"{label}.json" for label in order])
-    if leaks:  # validate exactly what is about to be exported, before copying anything
-        raise RuntimeError("identity leak, refusing to build grader workspace:\n" + "\n".join(leaks))
     (dest / "grading" / "blind").mkdir(parents=True, exist_ok=True)
     for label in order:
         shutil.copyfile(BLIND / f"{label}.json", dest / "grading" / "blind" / f"{label}.json")

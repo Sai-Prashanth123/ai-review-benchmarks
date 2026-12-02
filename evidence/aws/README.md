@@ -28,5 +28,9 @@ The same function was deployed from the CLI at two probe commits. Each is `main`
 
 Files: `live-case-03-verify.txt`, `live-case-03-invoke.json`, `live-case-09-verify.txt`, `live-case-09-invoke.json`.
 
+**Order of events (UTC, 2026-12-01).** Main deployed and verified at 16:56. The case 03 probe deploy and invoke ran at 16:58:07 and case 09 at 16:58:55 (file times of the saved responses). The teardown workflow run 46697729954 was created at 16:59:03, so the stack it removed was the last probe deployment. The probe deployments are covered by that teardown.
+
+**Which commit ran where.** CI smoke-tested the PR merge ref `1ac3cde`, and Lambda ran the merge commit `260f385`. These are different commits with the **same tree**: `git merge-tree --write-tree d5002ad 45abea5` gives `3797f09`, and `git rev-parse 260f385^{tree}` gives `3797f09`. Both are merges of the same two parents. The CLI invocation in step 7 is tied to the deployment by the `commit` field in its response (`260f385`) and by `CodeSha256` in `function.json`.
+
 ## Cleanup (2026-12-02)
 - After the screen recordings, the bootstrap stack `ai-review-bench-github` (the two IAM roles) was deleted and waited on with `stack-delete-complete` in `us-east-1`. Only after that was the GitHub OIDC provider removed. Before deleting it, we confirmed it carried this project's `Application=ai-review-benchmarks` tag. Verification: the stack "does not exist", the account has 0 OIDC providers, no `ai-review-bench` function exists, and no `/aws/lambda/ai-review-bench` log group exists. Nothing else in the account was touched. The repository variables `AWS_REGION`, `AWS_DEPLOY_ROLE_ARN` and `AWS_LAMBDA_ROLE_ARN` were removed. To redeploy, repeat the setup in `docs/github-aws.md`.

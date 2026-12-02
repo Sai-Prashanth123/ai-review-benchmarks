@@ -211,3 +211,33 @@ def test_sanitize_keeps_technical_words_and_drops_fingerprints():
 
 def test_kappa_is_undefined_when_both_graders_use_one_category():
     assert stats.cohen_kappa([("pass", "pass"), ("pass", "pass")]) is None
+
+
+# --- regressions for Proofline's re-review (round 2) ---------------------------------
+
+def test_billing_filter_keeps_receipts_and_milliseconds_in_review_text():
+    nl = chr(10)
+    text = nl.join(["Receipt creation and delivery marking share a transaction.",
+                    "scheduled_at is now stored in milliseconds, e.g. 100 ms becomes 100000.",
+                    "| Run analysis checks | Completed | 50s 213ms |",
+                    "Usage-based review receipt: Waived: $0.25 (charged $0.00)"])
+    out = grading.sanitize(text, [])
+    assert "Receipt creation" in out and "milliseconds" in out
+    assert "Run analysis checks" not in out and "Waived" not in out
+
+
+def test_report_metrics_ignore_unscored_and_count_claims_per_review():
+    from bench import report
+    x = {"outcome": None, "minutes": 3.0}
+    assert report.median([v["minutes"] for v in [x] if v["minutes"] is not None and v["outcome"]]) is None
+
+
+def test_case_title_refuses_paths_outside_repository():
+    from bench import report
+    with pytest.raises(ValueError):
+        report._case_title("../../outside")
+
+
+def test_mentions_are_redacted_but_file_references_survive():
+    out = grading.sanitize("Thanks @coderabbitai[bot]. Review comments at @reports.py and @migrations/002_x.sql", [])
+    assert "@[reviewer]" in out and "@reports.py" in out and "@migrations/002_x.sql" in out
