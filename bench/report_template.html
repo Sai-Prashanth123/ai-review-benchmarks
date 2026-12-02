@@ -126,7 +126,11 @@ for (const p of provs) { const x = M.metrics[p]; if (x && x.defect_scored && (!b
 let flips = 0;
 for (const p of provs) for (const [a, b] of Object.values(M.lift[p] || {})) if (a === "missed" && b === "caught") flips++;  // a partial is not a catch
 if (best) {
-  document.getElementById("finding").textContent = `${best.p} caught ${best.k} of ${best.n} code-only defects. The deployment snapshot turned ${flips} miss${flips === 1 ? "" : "es"} into a catch.`;
+  // name every reviewer tied for the best rate, so a tie never reads as a single winner
+  const tied = provs.filter(p => { const x = M.metrics[p]; return x && x.defect_scored && x.defect_caught / x.defect_scored === best.r; });
+  const who = tied.length === 1 ? tied[0] : tied.slice(0, -1).join(", ") + " and " + tied[tied.length - 1];
+  const each = tied.length === 1 ? "" : " each";
+  document.getElementById("finding").textContent = `${who}${each} caught ${best.k} of ${best.n} code-only defects. Deployment evidence turned ${flips} miss${flips === 1 ? "" : "es"} into ${flips === 1 ? "a catch" : "catches"}.`;
 }
 const figs = [
   [D.providers_with_review ?? 0, `reviewers with a scored review (of ${D.providers_configured ?? 0} set up)`],
