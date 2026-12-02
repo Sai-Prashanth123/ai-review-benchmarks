@@ -7,9 +7,10 @@ app_slugs = ["copilot-pull-request-reviewer"]
 trigger = "reviewer:@copilot"
 
 [settings]
-# Filled in at install time: plan, what was configurable, and what could not be controlled.
-plan = "TBD at install"
-installed_on = "only Sai-Prashanth123/report-service-4"
-learning_or_memory = "TBD"
-cross_repo_context = "TBD"
-custom_instructions = "none"
+# Recorded after the runs from what was observed; 'not verified' means we could not confirm the control.
+plan = "none: Copilot code review not available on the account"
+installed_on = "not installed"
+learning_or_memory = "n/a"
+cross_repo_context = "n/a"
+custom_instructions = "n/a"
+observed_bot = "n/a"

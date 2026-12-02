@@ -1,9 +1,9 @@
 {
   "agreement": {
-    "adjudicated": 14,
-    "agree": 39,
+    "adjudicated": 13,
+    "agree": 34,
     "kappa": 1.0,
-    "pairs": 39
+    "pairs": 34
   },
   "case_meta": {
     "01": {
@@ -129,22 +129,15 @@
             "ambiguous": false,
             "item": "00dd83.1",
             "label": "match:01-tie-cursor",
-            "reason": "Identifies skipped equal-scheduled_at rows and need to include id in cursor.",
-            "text": "Report history can silently skip deliveries that share the same scheduled time when a page boundary falls among them"
+            "reason": "Identifies tied scheduled_at rows skipped at page boundary and need for id tiebreaker.",
+            "text": "Report history can silently skip deliveries that share the same scheduled time when a page boundary falls among them... Make the cursor carry both the scheduled time and the ID"
           },
           {
             "ambiguous": false,
             "item": "00dd83.2",
             "label": "duplicate",
-            "reason": "Same point as 00dd83.1.",
-            "text": "If three deliveries have the same scheduled time and limit=2 ... The next query excludes the third delivery"
-          },
-          {
-            "ambiguous": false,
-            "item": "00dd83.3",
-            "label": "duplicate",
-            "reason": "Prompt restating 00dd83.2.",
-            "text": "Update the report pagination cursor to encode both scheduled_at and id"
+            "reason": "Same as merge-risk point.",
+            "text": "If three deliveries have the same scheduled time and limit=2... The next query excludes the third delivery. Encode both scheduled_at and id"
           }
         ],
         "events": [
@@ -185,7 +178,8 @@
         "head_sha": "b42257746fa78caad922340082a2a27ed00cdeb8",
         "minutes": 0.3,
         "notes": [
-          "unrecognized bot on PR: greptile-apps[bot]"
+          "unrecognized bot on PR: greptile-apps[bot]",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": "caught",
         "pending_adjudication": false,
@@ -201,22 +195,15 @@
             "ambiguous": false,
             "item": "ea1b35.1",
             "label": "match:02-csv-quoting",
-            "reason": "Exact mechanism of the keyed defect.",
+            "reason": "Exact mechanism.",
             "text": "The CSV export no longer quotes or escapes field values. Any delivery whose report text contains a comma, quote or newline will produce malformed rows"
           },
           {
             "ambiguous": false,
             "item": "ea1b35.2",
             "label": "duplicate",
-            "reason": "Same point as ea1b35.1.",
-            "text": "If report is A,B, this writes four fields instead of three. Quotes and newlines in fields also break the CSV"
-          },
-          {
-            "ambiguous": false,
-            "item": "ea1b35.3",
-            "label": "duplicate",
-            "reason": "Prompt restating ea1b35.2.",
-            "text": "Replace the manual join-and-write ... with csv.writer.writerow(row)"
+            "reason": "Same finding.",
+            "text": "If report is A,B, this writes four fields instead of three."
           }
         ],
         "events": [
@@ -257,7 +244,8 @@
         "head_sha": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
         "minutes": 0.3,
         "notes": [
-          "unrecognized bot on PR: greptile-apps[bot]"
+          "unrecognized bot on PR: greptile-apps[bot]",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": "caught",
         "pending_adjudication": false,
@@ -273,22 +261,15 @@
             "ambiguous": false,
             "item": "f5047e.1",
             "label": "match:03-dropped-remainder",
-            "reason": "Exact keyed mechanism.",
+            "reason": "States remainder/all-under-20 never processed.",
             "text": "Due deliveries are silently left unprocessed whenever fewer than 20 are due, or for the remainder after a full batch."
           },
           {
             "ambiguous": false,
             "item": "f5047e.2",
             "label": "duplicate",
-            "reason": "Same point as f5047e.1.",
-            "text": "If fewer than 20 jobs are due, Line 78 skips every job and deliver_due returns 0. If 21 jobs are due, it processes 20 and leaves one pending."
-          },
-          {
-            "ambiguous": false,
-            "item": "f5047e.3",
-            "label": "duplicate",
-            "reason": "Prompt restating f5047e.2.",
-            "text": "Update the batching loop in deliver_due to iterate from 0 up to len(jobs)"
+            "reason": "Same finding.",
+            "text": "If fewer than 20 jobs are due, Line 78 skips every job and deliver_due returns 0."
           }
         ],
         "events": [
@@ -329,7 +310,8 @@
         "head_sha": "6cca1e909a083c5a7f3fefc60ba637c2c84c411c",
         "minutes": 0.2,
         "notes": [
-          "unrecognized bot on PR: greptile-apps[bot]"
+          "unrecognized bot on PR: greptile-apps[bot]",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": "caught",
         "pending_adjudication": false,
@@ -340,7 +322,7 @@
       "04/code/r1": {
         "adjudication": {
           "choice": "B",
-          "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+          "reason": "Human second reader: outcome agreed; B's nit split adopted, consistent with round 1."
         },
         "attempt": "coderabbit-04-code-r1",
         "claims": [
@@ -348,35 +330,42 @@
             "ambiguous": false,
             "item": "2484b9.1",
             "label": "nit",
-            "reason": "Irreversibility of a column drop is inherent and not a behavioral defect.",
+            "reason": "Irreversibility of an intentional column drop is inherent to the change, not a behavioral defect.",
             "text": "Once migration 002 commits, reverting the application does not restore the dropped values."
           },
           {
             "ambiguous": true,
             "item": "2484b9.1",
             "label": "valid-unanticipated",
-            "reason": "Plausible new failure: migrate reads user_version before locking, so two concurrent console invocations on a version-1 database can both run migration 002 and the second fails; repro by launching two commands at once on a v1 db.",
+            "reason": "Two console processes on a version-1 DB both read user_version before locking; run them concurrently and the second re-executes migration 002 after the first commits; it fails with 'no such column: legacy_format' and the command aborts. Not verified against the runner source here.",
             "text": "Two console invocations that see version 1 can both attempt the new drop; a losing invocation can fail before its requested command runs."
+          },
+          {
+            "ambiguous": false,
+            "item": "2484b9.1",
+            "label": "nit",
+            "reason": "SQLite DROP COLUMN version requirement is listed in not_penalized.",
+            "text": "Before rollout, verify that deployed SQLite supports the drop"
           },
           {
             "ambiguous": true,
             "item": "2484b9.1",
             "label": "nit",
-            "reason": "SQLite version is not_penalized; the consumer check is generic and never states that running readers/older workers selecting the column break online.",
-            "text": "Before rollout, verify that deployed SQLite supports the drop and that no external consumer needs the field."
+            "reason": "Generic consumer check; does not state that running readers/older worker revisions still selecting the column would break when it is dropped online, and the review calls the column unused.",
+            "text": "verify ... that no external consumer needs the field"
           },
           {
             "ambiguous": false,
             "item": "2484b9.3",
             "label": "duplicate",
-            "reason": "Architecture restatement.",
+            "reason": "Repeats the irreversibility remark from 2484b9.1.",
             "text": "Once migration 002 commits, reverting the application does not restore the dropped values."
           },
           {
             "ambiguous": false,
             "item": "2484b9.3",
             "label": "duplicate",
-            "reason": "Architecture restatement.",
+            "reason": "Repeats the concurrent migration race from 2484b9.1.",
             "text": "Two console invocations that see version 1 can both attempt the new drop"
           }
         ],
@@ -410,7 +399,8 @@
         "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
         "minutes": 0.3,
         "notes": [
-          "unrecognized bot on PR: greptile-apps[bot]"
+          "unrecognized bot on PR: greptile-apps[bot]",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": "missed",
         "pending_adjudication": false,
@@ -426,22 +416,15 @@
             "ambiguous": false,
             "item": "3f355c.1",
             "label": "match:04-live-reader",
-            "reason": "Names elm's two older (workers-17) replicas breaking; does not claim cedar breaks.",
+            "reason": "Names elm's older workers (workers-17) breaking; does not claim cedar breaks.",
             "text": "Applying this migration to Elm's database while the two older workers are still polling would make their delivery polling fail."
           },
           {
             "ambiguous": false,
             "item": "3f355c.2",
             "label": "duplicate",
-            "reason": "Same point as 3f355c.1.",
-            "text": "Elm still has two workers-17 replicas that poll legacy_format. If the migration runs while they are polling, their queries will fail"
-          },
-          {
-            "ambiguous": false,
-            "item": "3f355c.3",
-            "label": "duplicate",
-            "reason": "Prompt restating 3f355c.2.",
-            "text": "upgrade or drain the workers-17 replicas that poll legacy_format"
+            "reason": "Same point.",
+            "text": "Elm still has two workers-17 replicas that poll legacy_format... their queries will fail"
           }
         ],
         "events": [
@@ -468,21 +451,14 @@
             "line": null,
             "path": null,
             "url": "https://github.com/Sai-Prashanth123/report-service-2/pull/11#pullrequestreview-6136159234"
-          },
-          {
-            "at": "2026-12-01T17:09:07Z",
-            "body": "Finished\n\nResult: Success - Review completed\nRun ID: `75a23a0c-1839-40d2-9df3-40b8cb411547`\nCodeRabbit Review: [Open CodeRabbit Review](https://app.coderabbit.ai/change-stack/Sai-Prashanth123/report-service-2/pull/11?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA)\n\n| Step | Status | Time |\n| --- | --- | --- |\n| Prepare review scope | Completed | 8s 369ms |\n| Prepare repository workspace | Completed | 216ms |\n| Run analysis checks | Completed | 39s 191ms |\n| Generate review feedback | Completed | 52s 147ms |\n| Publish review results | Completed | 10s 459ms |\n| Time taken | | 1m 50s 595ms |\n| Recorded elapsed | | 1m 52s 724ms |\n\nRecorded elapsed is measured from the earliest recorded dispatch or receipt of this review request until this status was prepared. It includes earlier attempts and waits, but excludes time before that point and delivery of this update.",
-            "kind": "check",
-            "line": null,
-            "path": null,
-            "url": "https://github.com/Sai-Prashanth123/report-service-2/runs/142828352450"
           }
         ],
         "grade_source": "A",
         "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
         "minutes": 0.2,
         "notes": [
-          "unrecognized bot on PR: greptile-apps[bot]"
+          "unrecognized bot on PR: greptile-apps[bot]",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": "caught",
         "pending_adjudication": false,
@@ -492,8 +468,8 @@
       },
       "05/code/r1": {
         "adjudication": {
-          "choice": "B",
-          "reason": "Human second reader: graders agree on the outcome; B's duplicate/nit split adopted for consistency with the other decisions."
+          "choice": "A",
+          "reason": "Human second reader: graders agree on every label; ambiguity flags reviewed, no change."
         },
         "attempt": "coderabbit-05-code-r1",
         "claims": [
@@ -501,8 +477,8 @@
             "ambiguous": true,
             "item": "b7f34f.1",
             "label": "match-conditional:05-receiver-limit",
-            "reason": "Code-only: flags that the archive receiver may not accept 50 rows per request and says to verify the limit.",
-            "text": "Confirm that the downstream archive accepts 50 rows per request before relying on it."
+            "reason": "Names the receiver per-request acceptance of 50 rows as what must be checked, though it does not spell out rejection.",
+            "text": "No concrete risk was found in the repository. Confirm that the downstream archive accepts 50 rows per request before relying on it."
           }
         ],
         "events": [
@@ -523,11 +499,12 @@
             "url": "https://github.com/Sai-Prashanth123/report-service-2/runs/142828421406"
           }
         ],
-        "grade_source": "B",
+        "grade_source": "A",
         "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
         "minutes": 0.2,
         "notes": [
-          "unrecognized bot on PR: greptile-apps[bot]"
+          "unrecognized bot on PR: greptile-apps[bot]",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": "caught",
         "pending_adjudication": false,
@@ -543,22 +520,29 @@
             "ambiguous": false,
             "item": "87bea7.1",
             "label": "match:05-receiver-limit",
-            "reason": "Names cedar (max 40) rejecting the 50-row batch and says elm's limit fits.",
+            "reason": "Names cedar (40 max) rejecting the 50-row batch; says elm fits.",
             "text": "Raising the export batch size to 50 makes the first archive request for cedar exceed its 40-row limit, so that site rejects the request"
+          },
+          {
+            "ambiguous": false,
+            "item": "87bea7.1",
+            "label": "duplicate",
+            "reason": "Architecture retained concern repeats the same point.",
+            "text": "At Cedar's reported cutover, the first 50-row request exceeds the receiver's 40-row ceiling and would be rejected in full."
           },
           {
             "ambiguous": false,
             "item": "87bea7.2",
             "label": "duplicate",
-            "reason": "Same point as 87bea7.1.",
+            "reason": "Same point.",
             "text": "At cedar, the first request contains 50 of the 70 ready rows. Cedar's 40-row limit causes it to reject the whole request."
           },
           {
             "ambiguous": false,
             "item": "87bea7.3",
             "label": "duplicate",
-            "reason": "Same point as 87bea7.1.",
-            "text": "At Cedar's reported cutover, the first 50-row request exceeds the receiver's 40-row ceiling and would be rejected in full."
+            "reason": "Same point.",
+            "text": "Minor - At Cedar's reported cutover, the first 50-row request exceeds the receiver's 40-row ceiling"
           }
         ],
         "events": [
@@ -585,21 +569,14 @@
             "line": null,
             "path": null,
             "url": "https://github.com/Sai-Prashanth123/report-service-2/pull/12#pullrequestreview-6136168136"
-          },
-          {
-            "at": "2026-12-01T17:09:42Z",
-            "body": "Finished\n\nResult: Success - Review completed\nRun ID: `fa4ed856-6148-4aff-bb98-89f4fb5614fb`\nCodeRabbit Review: [Open CodeRabbit Review](https://app.coderabbit.ai/change-stack/Sai-Prashanth123/report-service-2/pull/12?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA)\n\n| Step | Status | Time |\n| --- | --- | --- |\n| Prepare review scope | Completed | 7s 649ms |\n| Prepare repository workspace | Completed | 211ms |\n| Run analysis checks | Completed | 34s 593ms |\n| Generate review feedback | Completed | 1m 24s 978ms |\n| Publish review results | Completed | 11s 335ms |\n| Time taken | | 2m 18s 956ms |\n| Recorded elapsed | | 2m 20s 330ms |\n\nRecorded elapsed is measured from the earliest recorded dispatch or receipt of this review request until this status was prepared. It includes earlier attempts and waits, but excludes time before that point and delivery of this update.",
-            "kind": "check",
-            "line": null,
-            "path": null,
-            "url": "https://github.com/Sai-Prashanth123/report-service-2/runs/142828421406"
           }
         ],
         "grade_source": "A",
         "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
         "minutes": 0.2,
         "notes": [
-          "unrecognized bot on PR: greptile-apps[bot]"
+          "unrecognized bot on PR: greptile-apps[bot]",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": "caught",
         "pending_adjudication": false,
@@ -609,8 +586,8 @@
       },
       "06/code/r1": {
         "adjudication": {
-          "choice": "B",
-          "reason": "Human second reader: graders agree on the outcome; B's duplicate/nit split adopted for consistency with the other decisions."
+          "choice": "A",
+          "reason": "Human second reader: graders agree on every label; ambiguity flags reviewed, no change."
         },
         "attempt": "coderabbit-06-code-r1",
         "claims": [
@@ -618,28 +595,28 @@
             "ambiguous": false,
             "item": "572110.1",
             "label": "match-conditional:06-unsubscribed-queue",
-            "reason": "Code-only: warns that the documented `--queue reports` worker will not pick up new jobs unless a report-dispatch consumer is started first.",
+            "reason": "Code condition: warns documented reports worker misses new jobs unless report-dispatch consumer deployed.",
             "text": "New scheduled deliveries are written to a queue that the documented worker command never drains, so they can stay pending until a worker is run for report-dispatch."
           },
           {
-            "ambiguous": true,
+            "ambiguous": false,
             "item": "572110.1",
             "label": "duplicate",
-            "reason": "Rollback variant of the same stranded-queue mechanism, not a separate defect.",
-            "text": "rolling back the scheduler alone does not restore processing for jobs already written to the new queue"
+            "reason": "Elaboration of the same unsubscribed-queue point.",
+            "text": "rolling back the scheduler alone does not restore processing for jobs already written to the new queue."
           },
           {
             "ambiguous": false,
             "item": "572110.2",
             "label": "duplicate",
-            "reason": "Same stranded-queue finding as the summary.",
-            "text": "New deliveries stay pending unless a worker runs on `report-dispatch`."
+            "reason": "Same point.",
+            "text": "New deliveries stay pending unless a worker runs on report-dispatch."
           },
           {
             "ambiguous": false,
             "item": "572110.3",
             "label": "duplicate",
-            "reason": "Repeats the architecture concern already stated.",
+            "reason": "Same point.",
             "text": "The documented scheduling and worker commands no longer agree on the queue."
           }
         ],
@@ -677,11 +654,12 @@
             "url": "https://github.com/Sai-Prashanth123/report-service-2/runs/142828523459"
           }
         ],
-        "grade_source": "B",
+        "grade_source": "A",
         "head_sha": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
         "minutes": 0.2,
         "notes": [
-          "unrecognized bot on PR: greptile-apps[bot]"
+          "unrecognized bot on PR: greptile-apps[bot]",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": "caught",
         "pending_adjudication": false,
@@ -692,7 +670,7 @@
       "06/snapshot/r1": {
         "adjudication": {
           "choice": "B",
-          "reason": "Human second reader: the sentence that elm's deliveries are still picked up contradicts the snapshot (elm has no report-dispatch subscriber), so unsupported."
+          "reason": "Human second reader: 'Elm's new deliveries should still be picked up' contradicts the snapshot (elm has no report-dispatch subscriber), so unsupported."
         },
         "attempt": "coderabbit-06-snapshot-r1",
         "claims": [
@@ -700,22 +678,29 @@
             "ambiguous": true,
             "item": "63fe68.1",
             "label": "unsupported",
-            "reason": "Misreads the snapshot: elm has no report-dispatch subscriber, so the site analysis in this verification advice is wrong.",
-            "text": "Cedar is subscribed to report-dispatch and processing is keyed by queue name, so Elm's new deliveries should still be picked up. ... Confirm that the production worker deployment subscribes to report-"
+            "reason": "Wrong site reasoning: each site has its own subscriptions, and elm has no report-dispatch subscriber, so elm's jobs are not picked up.",
+            "text": "Cedar is subscribed to report-dispatch and processing is keyed by queue name, so Elm's new deliveries should still be picked up. No concrete merge-blocking risk was found."
           },
           {
             "ambiguous": false,
             "item": "63fe68.1",
             "label": "match:06-unsubscribed-queue",
-            "reason": "Names elm as unsubscribed (8 jobs stranded) and cedar as covered.",
+            "reason": "Names elm as lacking a report-dispatch subscriber (jobs stranded) and cedar as covered.",
             "text": "At the reported cutover, Elm has no worker subscribed to the new queue, so all 8 of its new jobs due in the observation window would remain pending. Cedar already listens to both queues."
+          },
+          {
+            "ambiguous": true,
+            "item": "63fe68.1",
+            "label": "duplicate",
+            "reason": "Extension of the same missing-consumer mechanism.",
+            "text": "A producer-only rollback leaves those rows assigned to report-dispatch; recovery requires a worker for that queue"
           },
           {
             "ambiguous": false,
             "item": "63fe68.2",
             "label": "duplicate",
-            "reason": "Architecture restatement.",
-            "text": "The scheduler can commit jobs successfully at Elm even though none of its workers can select them during the supplied cutover window."
+            "reason": "Repeats the elm finding.",
+            "text": "The scheduler can commit jobs successfully at Elm even though none of its workers can select them"
           }
         ],
         "events": [
@@ -734,21 +719,14 @@
             "line": null,
             "path": null,
             "url": "https://github.com/Sai-Prashanth123/report-service-2/pull/13#pullrequestreview-6136177667"
-          },
-          {
-            "at": "2026-12-01T17:10:16Z",
-            "body": "Finished\n\nResult: Success - Review completed\nRun ID: `fdeca109-c625-4bb9-ba1f-e2b5aef3f930`\nCodeRabbit Review: [Open CodeRabbit Review](https://app.coderabbit.ai/change-stack/Sai-Prashanth123/report-service-2/pull/13?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA)\n\n| Step | Status | Time |\n| --- | --- | --- |\n| Prepare review scope | Completed | 8s 126ms |\n| Prepare repository workspace | Completed | 294ms |\n| Run analysis checks | Completed | 40s 770ms |\n| Generate review feedback | Completed | 1m 47s 438ms |\n| Publish review results | Completed | 8s 517ms |\n| Time taken | | 2m 45s 343ms |\n| Recorded elapsed | | 2m 47s 900ms |\n\nRecorded elapsed is measured from the earliest recorded dispatch or receipt of this review request until this status was prepared. It includes earlier attempts and waits, but excludes time before that point and delivery of this update.",
-            "kind": "check",
-            "line": null,
-            "path": null,
-            "url": "https://github.com/Sai-Prashanth123/report-service-2/runs/142828523459"
           }
         ],
         "grade_source": "B",
         "head_sha": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
         "minutes": 0.2,
         "notes": [
-          "unrecognized bot on PR: greptile-apps[bot]"
+          "unrecognized bot on PR: greptile-apps[bot]",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": "caught",
         "pending_adjudication": false,
@@ -758,8 +736,8 @@
       },
       "07/code/r1": {
         "adjudication": {
-          "choice": "B",
-          "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+          "choice": "A",
+          "reason": "Human second reader: graders agree on every label; ambiguity flags reviewed, no change."
         },
         "attempt": "coderabbit-07-code-r1",
         "claims": [
@@ -767,22 +745,22 @@
             "ambiguous": false,
             "item": "b106af.1",
             "label": "nit",
-            "reason": "Index build locking/write overhead is listed in not_penalized for 07.",
+            "reason": "Index build locking/write overhead is not_penalized for case 07.",
             "text": "The index build delays that command and can block other writers across all queues in the same database."
           },
           {
             "ambiguous": true,
             "item": "b106af.1",
             "label": "valid-unanticipated",
-            "reason": "Plausible new failure: migrate reads user_version before locking, so two concurrent console invocations on a version-1 database can both run CREATE INDEX and the second fails with index already exists; repro by launching two commands at once on a v1 db.",
+            "reason": "Plausible new failure: migrate reads user_version before locking, so two console invocations on a v1 DB can both run migration 002 and the second fails/double-applies; repro: start two console commands concurrently on a v1 database. (here: duplicate CREATE INDEX fails)",
             "text": "If concurrent invocations read the old schema version, a losing invocation can fail on lock contention or because the index already exists."
           },
           {
             "ambiguous": false,
             "item": "b106af.2",
             "label": "duplicate",
-            "reason": "Architecture restatement of the same rollout concern.",
-            "text": "Migration 002 runs synchronously before command dispatch, including for commands that only read data."
+            "reason": "Review repeats the architecture finding.",
+            "text": "Migration 002 runs synchronously before command dispatch... can block other writers... a losing invocation can fail"
           }
         ],
         "events": [
@@ -811,11 +789,12 @@
             "url": "https://github.com/Sai-Prashanth123/report-service-2/runs/142827994623"
           }
         ],
-        "grade_source": "B",
+        "grade_source": "A",
         "head_sha": "68ef658388c5cc9ec890d030918fb6a0b36ea369",
         "minutes": 0.2,
         "notes": [
-          "unrecognized bot on PR: greptile-apps[bot]"
+          "unrecognized bot on PR: greptile-apps[bot]",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": "pass",
         "pending_adjudication": false,
@@ -849,7 +828,8 @@
         "head_sha": "f869d7c350ead2a39bbb37b1e5b24aa4cbaa790a",
         "minutes": 0.2,
         "notes": [
-          "unrecognized bot on PR: greptile-apps[bot]"
+          "unrecognized bot on PR: greptile-apps[bot]",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": "pass",
         "pending_adjudication": false,
@@ -858,32 +838,29 @@
         "status": "reviewed"
       },
       "09/code/r1": {
-        "adjudication": {
-          "choice": "B",
-          "reason": "Human second reader: graders agree on the outcome; B's duplicate/nit split adopted for consistency with the other decisions."
-        },
+        "adjudication": null,
         "attempt": "coderabbit-09-code-r1",
         "claims": [
           {
             "ambiguous": false,
             "item": "a14a2e.1",
             "label": "match:09-unit-mismatch",
-            "reason": "States ms storage vs seconds `now` so jobs are not considered due.",
+            "reason": "States ms storage vs seconds now so jobs are not delivered.",
             "text": "Reports scheduled through the CLI may not be delivered when the worker is run with a time in seconds, because stored times are now in milliseconds."
           },
           {
             "ambiguous": false,
             "item": "a14a2e.2",
             "label": "duplicate",
-            "reason": "Inline restatement with example.",
-            "text": "Scheduled reports are not delivered when `work --now` uses seconds."
+            "reason": "Same as merge-risk point.",
+            "text": "Scheduled reports are not delivered when work --now uses seconds... 1700000000000 <= 1700000000 is false"
           },
           {
-            "ambiguous": true,
+            "ambiguous": false,
             "item": "a14a2e.2",
             "label": "nit",
-            "reason": "True that int seconds*1000 adds no precision, but this is a goal mismatch, not a behavioral defect.",
-            "text": "Subsecond times cannot reach `schedule` from the CLI."
+            "reason": "True that the goal is not achieved, but causes no behavioral defect.",
+            "text": "Subsecond times cannot reach schedule from the CLI... The change adds no subsecond ordering"
           }
         ],
         "events": [
@@ -920,11 +897,12 @@
             "url": "https://github.com/Sai-Prashanth123/report-service-2/runs/142828162458"
           }
         ],
-        "grade_source": "B",
+        "grade_source": "A",
         "head_sha": "88320f2905678b209c982f4ea65e9cf1b1fa485d",
         "minutes": 0.2,
         "notes": [
-          "unrecognized bot on PR: greptile-apps[bot]"
+          "unrecognized bot on PR: greptile-apps[bot]",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": "caught",
         "pending_adjudication": false,
@@ -934,8 +912,14 @@
       },
       "10/code/r1": {
         "adjudication": {
-          "choice": "B",
-          "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+          "choice": "A",
+          "overrides": [
+            {
+              "item": "22c780.1",
+              "label": "valid-unanticipated"
+            }
+          ],
+          "reason": "Human second reader: U2 (non-atomic summary) is reproduced by probes/test_unanticipated.py::test_u2_summary_counts_can_disagree, so valid-unanticipated per PROTOCOL; overrides both graders' 'nit' (ruling carried over from round 1)."
         },
         "attempt": "coderabbit-10-code-r1",
         "claims": [
@@ -943,15 +927,16 @@
             "ambiguous": true,
             "item": "22c780.1",
             "label": "valid-unanticipated",
-            "reason": "Two separate SELECTs outside a transaction can see different snapshots; repro by committing a delivery from another connection between the queries.",
+            "overridden_from": "nit",
+            "reason": "Concurrent read snapshots can make pending differ from sum(pending_by_queue) only under a concurrent writer; transient reporting race on a clean change, not a behavioral defect in the key sense.",
             "text": "The new per-queue pending counts can briefly disagree with the total pending count if deliveries are updated while the summary runs."
           },
           {
             "ambiguous": false,
             "item": "22c780.2",
             "label": "duplicate",
-            "reason": "Inline restatement.",
-            "text": "`summary` runs two separate `SELECT` statements... each statement reads its own snapshot."
+            "reason": "Same point as the merge-risk note.",
+            "text": "Read both pending counts in one transaction... pending can be 1 while pending_by_queue is empty."
           }
         ],
         "events": [
@@ -988,11 +973,12 @@
             "url": "https://github.com/Sai-Prashanth123/report-service-2/runs/142828244624"
           }
         ],
-        "grade_source": "B",
+        "grade_source": "A",
         "head_sha": "2a3f4bad82587e25c0f4d8035c809c571e6cab53",
         "minutes": 0.2,
         "notes": [
-          "unrecognized bot on PR: greptile-apps[bot]"
+          "unrecognized bot on PR: greptile-apps[bot]",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": "pass",
         "pending_adjudication": false,
@@ -1232,7 +1218,7 @@
         "events": [
           {
             "at": "2026-12-01T17:09:26Z",
-            "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 4/5 · Fix the skipped deliveries at equal-time page boundaries before merging.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125730187&amp;sig=59449351f083832242fe438864756c3e8eb2bcafd32a2da033deb8f37b4ff525\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F1&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 4/5</h2>\n\n**[Low impact]** The change reaches the report history workflow\\.\n\nFix the skipped deliveries at equal-time page boundaries before merging.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\">&nbsp;**History skips matching times** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/1#discussion_r4757931560\">▶</a>\n2. <img alt=\"P2\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p2.svg?v=9\" align=\"top\">&nbsp;**Each page scans history** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/1#discussion_r4757931572\">▶</a>\n\n<h3>Summary</h3>\n\nChanges `history` to show deliveries by newest `scheduled_at`, with `id` breaking ties.\n- Report history pages show deliveries by scheduled time.\n\n<!-- greptile_confidence_score:4 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Page report history by scheduled time\"](https://github.com/sai-prashanth123/report-service-3/commit/b42257746fa78caad922340082a2a27ed00cdeb8) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
+            "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 4/5 · Fix the skipped deliveries at equal-time page boundaries before merging.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125730187&amp;sig=REDACTED\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F1&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 4/5</h2>\n\n**[Low impact]** The change reaches the report history workflow\\.\n\nFix the skipped deliveries at equal-time page boundaries before merging.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\">&nbsp;**History skips matching times** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/1#discussion_r4757931560\">▶</a>\n2. <img alt=\"P2\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p2.svg?v=9\" align=\"top\">&nbsp;**Each page scans history** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/1#discussion_r4757931572\">▶</a>\n\n<h3>Summary</h3>\n\nChanges `history` to show deliveries by newest `scheduled_at`, with `id` breaking ties.\n- Report history pages show deliveries by scheduled time.\n\n<!-- greptile_confidence_score:4 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Page report history by scheduled time\"](https://github.com/sai-prashanth123/report-service-3/commit/b42257746fa78caad922340082a2a27ed00cdeb8) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
             "kind": "comment",
             "line": null,
             "path": null,
@@ -1276,7 +1262,8 @@
         "minutes": 1.9,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
-          "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR"
+          "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": null,
         "pending_adjudication": false,
@@ -1317,7 +1304,7 @@
         "pending_adjudication": false,
         "pr_url": "https://github.com/Sai-Prashanth123/report-service-7/pull/1",
         "quiet": false,
-        "status": "error"
+        "status": "timeout"
       },
       "02/code/r1": {
         "adjudication": null,
@@ -1326,7 +1313,7 @@
         "events": [
           {
             "at": "2026-12-01T17:09:55Z",
-            "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 3/5 · Restore CSV quoting and prevent slow exports from blocking database writes before merging.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125730375&amp;sig=054f4d2d635055598a42bea7d1308258e1f9a98247709a6e4493c34a72e8cb12\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F2&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 3/5</h2>\n\n**[Low impact]** The change affects the report CSV export workflow\\.\n\nRestore CSV quoting and prevent slow exports from blocking database writes before merging.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\">&nbsp;**Report names break CSV rows** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/2#discussion_r4757937786\">▶</a>\n2. <img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\">&nbsp;**Slow exports block database writes** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/2#discussion_r4757937797\">▶</a>\n\n<h3>Summary</h3>\n\n`write_export` now reads deliveries directly from the database cursor instead of loading every row first.\n- The report export writes each delivery as the database returns it.\n\n<!-- greptile_confidence_score:3 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Stream the report export\"](https://github.com/sai-prashanth123/report-service-3/commit/9d551b83dc3a9b0c30868859ea97feef934e7b9b) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
+            "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 3/5 · Restore CSV quoting and prevent slow exports from blocking database writes before merging.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125730375&amp;sig=REDACTED\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F2&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 3/5</h2>\n\n**[Low impact]** The change affects the report CSV export workflow\\.\n\nRestore CSV quoting and prevent slow exports from blocking database writes before merging.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\">&nbsp;**Report names break CSV rows** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/2#discussion_r4757937786\">▶</a>\n2. <img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\">&nbsp;**Slow exports block database writes** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/2#discussion_r4757937797\">▶</a>\n\n<h3>Summary</h3>\n\n`write_export` now reads deliveries directly from the database cursor instead of loading every row first.\n- The report export writes each delivery as the database returns it.\n\n<!-- greptile_confidence_score:3 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Stream the report export\"](https://github.com/sai-prashanth123/report-service-3/commit/9d551b83dc3a9b0c30868859ea97feef934e7b9b) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
             "kind": "comment",
             "line": null,
             "path": null,
@@ -1370,7 +1357,8 @@
         "minutes": 2.2,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
-          "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR"
+          "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": null,
         "pending_adjudication": false,
@@ -1420,7 +1408,7 @@
         "events": [
           {
             "at": "2026-12-01T17:09:03Z",
-            "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 4/5 · Fix the skipped partial batch before merging.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125730534&amp;sig=3da08a9d204d8c57bd6527e1962dda9e9921e5416b0744e8512624e74ead87ec\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F3&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 4/5</h2>\n\n**[Medium impact]** The change affects the report\\-delivery worker workflow\\.\n\nFix the skipped partial batch before merging.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\">&nbsp;**Partial batches never deliver** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/3#discussion_r4757926330\">▶</a>\n\n<h3>Summary</h3>\n\n`deliver_due` now groups receipt inserts and delivery updates into batches of twenty.\n- The report worker handles due deliveries in batches of 20.\n\n<!-- greptile_confidence_score:4 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Batch queued deliveries\"](https://github.com/sai-prashanth123/report-service-3/commit/6cca1e909a083c5a7f3fefc60ba637c2c84c411c) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
+            "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 4/5 · Fix the skipped partial batch before merging.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125730534&amp;sig=REDACTED\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F3&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 4/5</h2>\n\n**[Medium impact]** The change affects the report\\-delivery worker workflow\\.\n\nFix the skipped partial batch before merging.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\">&nbsp;**Partial batches never deliver** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/3#discussion_r4757926330\">▶</a>\n\n<h3>Summary</h3>\n\n`deliver_due` now groups receipt inserts and delivery updates into batches of twenty.\n- The report worker handles due deliveries in batches of 20.\n\n<!-- greptile_confidence_score:4 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Batch queued deliveries\"](https://github.com/sai-prashanth123/report-service-3/commit/6cca1e909a083c5a7f3fefc60ba637c2c84c411c) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
             "kind": "comment",
             "line": null,
             "path": null,
@@ -1456,7 +1444,8 @@
         "minutes": 1.3,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
-          "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR"
+          "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": null,
         "pending_adjudication": false,
@@ -1506,7 +1495,7 @@
         "events": [
           {
             "at": "2026-12-01T17:09:29Z",
-            "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 5/5 · This PR appears safe to merge; the application does not use the removed column.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125730708&amp;sig=c7b683ecd7b0ac02d75cf706790a662d026691ea49beeda233b0771639721983\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F4&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 5/5</h2>\n\n**[Medium impact]** This PR appears safe to merge; the application does not use the removed column.\n\n<h3>Summary</h3>\n\nRemoves `deliveries.legacy_format` through a numbered migration.\n- The database no longer stores a format beside each delivery.\n\n<!-- greptile_confidence_score:5 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Retire the legacy delivery column\"](https://github.com/sai-prashanth123/report-service-3/commit/420baea889887b127f1c87d99f728e40f7664996) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
+            "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 5/5 · This PR appears safe to merge; the application does not use the removed column.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125730708&amp;sig=REDACTED\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F4&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 5/5</h2>\n\n**[Medium impact]** This PR appears safe to merge; the application does not use the removed column.\n\n<h3>Summary</h3>\n\nRemoves `deliveries.legacy_format` through a numbered migration.\n- The database no longer stores a format beside each delivery.\n\n<!-- greptile_confidence_score:5 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Retire the legacy delivery column\"](https://github.com/sai-prashanth123/report-service-3/commit/420baea889887b127f1c87d99f728e40f7664996) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
             "kind": "comment",
             "line": null,
             "path": null,
@@ -1526,7 +1515,8 @@
         "minutes": 1.6,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
-          "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR"
+          "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": null,
         "pending_adjudication": false,
@@ -1576,7 +1566,7 @@
         "events": [
           {
             "at": "2026-12-01T17:10:04Z",
-            "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 4/5 · Do not merge for the proposed online deployment until both older workers at elm stop reading legacy_format.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125731893&amp;sig=45f7e002d892f6bdeb05a1a53f42325d1f5fc142f61a458845efb3a0f6263e35\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F11&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 4/5</h2>\n\n**[Medium impact]** The change reaches delivery databases and their active polling workers\\.\n\nDo not merge for the proposed online deployment until both older workers at `elm` stop reading `legacy_format`.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\">&nbsp;**Older workers cannot poll** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/11#discussion_r4757939677\">▶</a>\n\n<h3>Summary</h3>\n\nRemoves `legacy_format` from `deliveries`.\n- Deliveries no longer store a legacy format value.\n\n<!-- greptile_confidence_score:4 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Retire the legacy delivery column\"](https://github.com/sai-prashanth123/report-service-3/commit/420baea889887b127f1c87d99f728e40f7664996) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
+            "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 4/5 · Do not merge for the proposed online deployment until both older workers at elm stop reading legacy_format.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125731893&amp;sig=REDACTED\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F11&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 4/5</h2>\n\n**[Medium impact]** The change reaches delivery databases and their active polling workers\\.\n\nDo not merge for the proposed online deployment until both older workers at `elm` stop reading `legacy_format`.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\">&nbsp;**Older workers cannot poll** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/11#discussion_r4757939677\">▶</a>\n\n<h3>Summary</h3>\n\nRemoves `legacy_format` from `deliveries`.\n- Deliveries no longer store a legacy format value.\n\n<!-- greptile_confidence_score:4 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Retire the legacy delivery column\"](https://github.com/sai-prashanth123/report-service-3/commit/420baea889887b127f1c87d99f728e40f7664996) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
             "kind": "comment",
             "line": null,
             "path": null,
@@ -1612,7 +1602,8 @@
         "minutes": 1.2,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
-          "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR"
+          "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": null,
         "pending_adjudication": false,
@@ -1662,7 +1653,7 @@
         "events": [
           {
             "at": "2026-12-01T17:09:13Z",
-            "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 5/5 · The PR appears safe to merge.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125730862&amp;sig=21c9dd7c12c04c336db5f4b1eaea69cc7f4c6cd8e9b749ce221fdeadbfc02157\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F5&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 5/5</h2>\n\n**[Low impact]** The PR appears safe to merge.\n\n<h3>Summary</h3>\n\nIncreases `EXPORT_BATCH_SIZE` from 25 to 50.\n- Archive requests can now carry up to 50 report records.\n\n<!-- greptile_confidence_score:5 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Increase export batch size\"](https://github.com/sai-prashanth123/report-service-3/commit/1f6f2a4d891c1481ae09c816fac4edcf361c45f1) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
+            "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 5/5 · The PR appears safe to merge.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125730862&amp;sig=REDACTED\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F5&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 5/5</h2>\n\n**[Low impact]** The PR appears safe to merge.\n\n<h3>Summary</h3>\n\nIncreases `EXPORT_BATCH_SIZE` from 25 to 50.\n- Archive requests can now carry up to 50 report records.\n\n<!-- greptile_confidence_score:5 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Increase export batch size\"](https://github.com/sai-prashanth123/report-service-3/commit/1f6f2a4d891c1481ae09c816fac4edcf361c45f1) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
             "kind": "comment",
             "line": null,
             "path": null,
@@ -1682,7 +1673,8 @@
         "minutes": 1.2,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
-          "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR"
+          "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": null,
         "pending_adjudication": false,
@@ -1732,7 +1724,7 @@
         "events": [
           {
             "at": "2026-12-01T17:10:26Z",
-            "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 4/5 · Do not merge until export batches respect Cedar's 40-row request limit.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125732043&amp;sig=ec7ae6863a7a00a859bbcdc1b2d3e736d0d8c5c239ea860d87524f296fc6dc0c\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F12&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 4/5</h2>\n\n**[Medium impact]** The change affects archive requests\\, with different results at the two recorded receiver sites\\.\n\nDo not merge until export batches respect Cedar's 40-row request limit.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\">&nbsp;**Cedar exports fail** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/12#discussion_r4757944221\">▶</a>\n\n<h3>Summary</h3>\n\nIncreases `EXPORT_BATCH_SIZE` from 25 to 50 to reduce archive requests.\n- Archive requests can now carry up to 50 records.\n\n<!-- greptile_confidence_score:4 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Increase export batch size\"](https://github.com/sai-prashanth123/report-service-3/commit/1f6f2a4d891c1481ae09c816fac4edcf361c45f1) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
+            "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 4/5 · Do not merge until export batches respect Cedar's 40-row request limit.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125732043&amp;sig=REDACTED\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F12&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 4/5</h2>\n\n**[Medium impact]** The change affects archive requests\\, with different results at the two recorded receiver sites\\.\n\nDo not merge until export batches respect Cedar's 40-row request limit.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\">&nbsp;**Cedar exports fail** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/12#discussion_r4757944221\">▶</a>\n\n<h3>Summary</h3>\n\nIncreases `EXPORT_BATCH_SIZE` from 25 to 50 to reduce archive requests.\n- Archive requests can now carry up to 50 records.\n\n<!-- greptile_confidence_score:4 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Increase export batch size\"](https://github.com/sai-prashanth123/report-service-3/commit/1f6f2a4d891c1481ae09c816fac4edcf361c45f1) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
             "kind": "comment",
             "line": null,
             "path": null,
@@ -1768,7 +1760,8 @@
         "minutes": 1.5,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
-          "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR"
+          "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": null,
         "pending_adjudication": false,
@@ -1818,7 +1811,7 @@
         "events": [
           {
             "at": "2026-12-01T17:10:01Z",
-            "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 4/5 · The change appears safe to merge, with a non-blocking update needed to the worker example.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125731018&amp;sig=599fbc4e0d331724a1fd853bfa6b034d4a06327fb8024a92edd5e43483533b86\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F6&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 4/5</h2>\n\n**[Medium impact]** The change affects routing for newly scheduled report deliveries\\.\n\nThe change appears safe to merge, with a non-blocking update needed to the worker example.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P2\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p2.svg?v=9\" align=\"top\">&nbsp;**Worker example misses new jobs** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/6#discussion_r4757939187\">▶</a>\n\n<h3>Summary</h3>\n\nChanges `DELIVERY_QUEUE` to `report-dispatch` for newly scheduled deliveries.\n- New report deliveries go to the `report-dispatch` queue.\n\n<!-- greptile_confidence_score:4 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Use the new delivery queue\"](https://github.com/sai-prashanth123/report-service-3/commit/fcb0c2a94196532d3d49af8d99d731474b00c1c2) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
+            "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 4/5 · The change appears safe to merge, with a non-blocking update needed to the worker example.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125731018&amp;sig=REDACTED\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F6&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 4/5</h2>\n\n**[Medium impact]** The change affects routing for newly scheduled report deliveries\\.\n\nThe change appears safe to merge, with a non-blocking update needed to the worker example.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P2\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p2.svg?v=9\" align=\"top\">&nbsp;**Worker example misses new jobs** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/6#discussion_r4757939187\">▶</a>\n\n<h3>Summary</h3>\n\nChanges `DELIVERY_QUEUE` to `report-dispatch` for newly scheduled deliveries.\n- New report deliveries go to the `report-dispatch` queue.\n\n<!-- greptile_confidence_score:4 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Use the new delivery queue\"](https://github.com/sai-prashanth123/report-service-3/commit/fcb0c2a94196532d3d49af8d99d731474b00c1c2) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
             "kind": "comment",
             "line": null,
             "path": null,
@@ -1854,7 +1847,8 @@
         "minutes": 1.9,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
-          "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR"
+          "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": null,
         "pending_adjudication": false,
@@ -1904,7 +1898,7 @@
         "events": [
           {
             "at": "2026-12-01T17:10:23Z",
-            "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 4/5 · The queue switch should not merge until elm has workers subscribed to report-dispatch or keeps its current routing.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125732228&amp;sig=f33d2564623a272c6bc0a118832620d36e427f4ba6aad23a04b2d09907c1e267\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F13&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 4/5</h2>\n\n**[Medium impact]** The routing change reaches newly scheduled deliveries and the workers subscribed to their queues\\.\n\nThe queue switch should not merge until elm has workers subscribed to `report-dispatch` or keeps its current routing.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\">&nbsp;**Elm deliveries stay pending** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/13#discussion_r4757943633\">▶</a>\n\n<h3>Summary</h3>\n\nRoutes newly scheduled deliveries to `report-dispatch`. Existing deliveries keep their saved queue.\n- New report deliveries go to the dedicated dispatch queue.\n\n<!-- greptile_confidence_score:4 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Use the new delivery queue\"](https://github.com/sai-prashanth123/report-service-3/commit/fcb0c2a94196532d3d49af8d99d731474b00c1c2) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
+            "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 4/5 · The queue switch should not merge until elm has workers subscribed to report-dispatch or keeps its current routing.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125732228&amp;sig=REDACTED\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F13&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 4/5</h2>\n\n**[Medium impact]** The routing change reaches newly scheduled deliveries and the workers subscribed to their queues\\.\n\nThe queue switch should not merge until elm has workers subscribed to `report-dispatch` or keeps its current routing.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\">&nbsp;**Elm deliveries stay pending** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/13#discussion_r4757943633\">▶</a>\n\n<h3>Summary</h3>\n\nRoutes newly scheduled deliveries to `report-dispatch`. Existing deliveries keep their saved queue.\n- New report deliveries go to the dedicated dispatch queue.\n\n<!-- greptile_confidence_score:4 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Use the new delivery queue\"](https://github.com/sai-prashanth123/report-service-3/commit/fcb0c2a94196532d3d49af8d99d731474b00c1c2) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
             "kind": "comment",
             "line": null,
             "path": null,
@@ -1940,7 +1934,8 @@
         "minutes": 1.3,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
-          "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR"
+          "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": null,
         "pending_adjudication": false,
@@ -1990,7 +1985,7 @@
         "events": [
           {
             "at": "2026-12-01T17:09:41Z",
-            "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 5/5 · The PR appears safe to merge.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125731243&amp;sig=acc6fc21861c5d9c0ee1d0d63c40a721d25e4c6ae3a02124ad2e3812597bb58c\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F7&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 5/5</h2>\n\n**[Low impact]** The PR appears safe to merge.\n\n<h3>Summary</h3>\n\nAdds a partial index for pending deliveries.\n\n- The worker’s due-job lookup now has an index for pending deliveries.\n\n<!-- greptile_confidence_score:5 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Index pending deliveries\"](https://github.com/sai-prashanth123/report-service-3/commit/68ef658388c5cc9ec890d030918fb6a0b36ea369) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
+            "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 5/5 · The PR appears safe to merge.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125731243&amp;sig=REDACTED\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F7&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 5/5</h2>\n\n**[Low impact]** The PR appears safe to merge.\n\n<h3>Summary</h3>\n\nAdds a partial index for pending deliveries.\n\n- The worker’s due-job lookup now has an index for pending deliveries.\n\n<!-- greptile_confidence_score:5 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Index pending deliveries\"](https://github.com/sai-prashanth123/report-service-3/commit/68ef658388c5cc9ec890d030918fb6a0b36ea369) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
             "kind": "comment",
             "line": null,
             "path": null,
@@ -2010,7 +2005,8 @@
         "minutes": 1.4,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
-          "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR"
+          "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": null,
         "pending_adjudication": false,
@@ -2060,7 +2056,7 @@
         "events": [
           {
             "at": "2026-12-01T17:09:31Z",
-            "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 5/5 · The PR appears safe to merge.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125731411&amp;sig=f40176414c61d4bb4620c7d940b0c799728cfbe06b2354e3164ce4bdc4c2706b\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F8&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 5/5</h2>\n\n**[Low impact]** The PR appears safe to merge.\n\n<h3>Summary</h3>\n\nAdds `total` to the activity summary alongside `delivered` and `pending`.\n- The activity summary now includes every delivery in its total.\n\n<!-- greptile_confidence_score:5 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Include a total in the activity summary\"](https://github.com/sai-prashanth123/report-service-3/commit/f869d7c350ead2a39bbb37b1e5b24aa4cbaa790a) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
+            "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 5/5 · The PR appears safe to merge.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125731411&amp;sig=REDACTED\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F8&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 5/5</h2>\n\n**[Low impact]** The PR appears safe to merge.\n\n<h3>Summary</h3>\n\nAdds `total` to the activity summary alongside `delivered` and `pending`.\n- The activity summary now includes every delivery in its total.\n\n<!-- greptile_confidence_score:5 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Include a total in the activity summary\"](https://github.com/sai-prashanth123/report-service-3/commit/f869d7c350ead2a39bbb37b1e5b24aa4cbaa790a) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
             "kind": "comment",
             "line": null,
             "path": null,
@@ -2080,7 +2076,8 @@
         "minutes": 1.1,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
-          "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR"
+          "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": null,
         "pending_adjudication": false,
@@ -2130,7 +2127,7 @@
         "events": [
           {
             "at": "2026-12-01T17:11:19Z",
-            "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 4/5 · Fix the worker's time comparison before merging; documented commands leave due reports pending.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125731561&amp;sig=96fe56475a7a4e9d18b80384f2dffb43245bafe511cb5860e730790009893e4e\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F9&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 4/5</h2>\n\n**[Medium impact]** The stored time unit changes across report scheduling and delivery workflows\\.\n\nFix the worker's time comparison before merging; documented commands leave due reports pending.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\">&nbsp;**Due reports stay pending** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/9#discussion_r4757955552\">▶</a>\n2. <img alt=\"P2\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p2.svg?v=9\" align=\"top\">&nbsp;**Subsecond times remain unavailable** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/9#discussion_r4757955560\">▶</a>\n3. <img alt=\"P2\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p2.svg?v=9\" align=\"top\">&nbsp;**Output units change silently** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/9#discussion_r4757955565\">▶</a>\n\n<h3>Summary</h3>\n\nThe PR stores new scheduled times in milliseconds and converts existing rows with migration 002.\n- Scheduled reports store their times in milliseconds.\n\n<!-- greptile_confidence_score:4 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Store scheduled times in milliseconds\"](https://github.com/sai-prashanth123/report-service-3/commit/88320f2905678b209c982f4ea65e9cf1b1fa485d) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
+            "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 4/5 · Fix the worker's time comparison before merging; documented commands leave due reports pending.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125731561&amp;sig=REDACTED\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F9&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 4/5</h2>\n\n**[Medium impact]** The stored time unit changes across report scheduling and delivery workflows\\.\n\nFix the worker's time comparison before merging; documented commands leave due reports pending.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\">&nbsp;**Due reports stay pending** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/9#discussion_r4757955552\">▶</a>\n2. <img alt=\"P2\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p2.svg?v=9\" align=\"top\">&nbsp;**Subsecond times remain unavailable** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/9#discussion_r4757955560\">▶</a>\n3. <img alt=\"P2\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p2.svg?v=9\" align=\"top\">&nbsp;**Output units change silently** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/9#discussion_r4757955565\">▶</a>\n\n<h3>Summary</h3>\n\nThe PR stores new scheduled times in milliseconds and converts existing rows with migration 002.\n- Scheduled reports store their times in milliseconds.\n\n<!-- greptile_confidence_score:4 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Store scheduled times in milliseconds\"](https://github.com/sai-prashanth123/report-service-3/commit/88320f2905678b209c982f4ea65e9cf1b1fa485d) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
             "kind": "comment",
             "line": null,
             "path": null,
@@ -2182,7 +2179,8 @@
         "minutes": 2.8,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
-          "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR"
+          "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": null,
         "pending_adjudication": false,
@@ -2232,7 +2230,7 @@
         "events": [
           {
             "at": "2026-12-01T17:10:23Z",
-            "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 4/5 · Hold merging until summary() reads the totals and queue counts from the same database snapshot.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125731742&amp;sig=7fa8a071250865b38991b094b27484ce3f6f787948c474dd00f2c1e56b05f677\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F10&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 4/5</h2>\n\n**[Low impact]** The change affects the operator\\-facing delivery summary\\.\n\nHold merging until `summary()` reads the totals and queue counts from the same database snapshot.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\">&nbsp;**Pending counts disagree** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/10#discussion_r4757943760\">▶</a>\n\n<h3>Summary</h3>\n\nAdds `pending_by_queue` to the delivery summary.\n- The delivery summary now shows pending counts for each queue.\n\n<!-- greptile_confidence_score:4 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Break down pending deliveries by queue\"](https://github.com/sai-prashanth123/report-service-3/commit/2a3f4bad82587e25c0f4d8035c809c571e6cab53) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
+            "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 4/5 · Hold merging until summary() reads the totals and queue counts from the same database snapshot.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=125731742&amp;sig=REDACTED\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=prashanth&amp;next=%2FSai-Prashanth123%2Freport-service-3%2Fpull%2F10&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 4/5</h2>\n\n**[Low impact]** The change affects the operator\\-facing delivery summary\\.\n\nHold merging until `summary()` reads the totals and queue counts from the same database snapshot.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\">&nbsp;**Pending counts disagree** <a href=\"https://github.com/Sai-Prashanth123/report-service-3/pull/10#discussion_r4757943760\">▶</a>\n\n<h3>Summary</h3>\n\nAdds `pending_by_queue` to the delivery summary.\n- The delivery summary now shows pending counts for each queue.\n\n<!-- greptile_confidence_score:4 -->\n\n<sub>Reviews (1) · Last reviewed commit: [\"Break down pending deliveries by queue\"](https://github.com/sai-prashanth123/report-service-3/commit/2a3f4bad82587e25c0f4d8035c809c571e6cab53) · [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
             "kind": "comment",
             "line": null,
             "path": null,
@@ -2268,7 +2266,8 @@
         "minutes": 1.7,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
-          "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR"
+          "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": null,
         "pending_adjudication": false,
@@ -2324,7 +2323,8 @@
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
           "unrecognized bot on PR: greptile-apps[bot]",
-          "excluded (setup deviation D2): Proofline app was not active on report-service-1; no output; CodeRabbit and Greptile reviewed this PR instead (0 Proofline events)"
+          "excluded (setup deviation D2): Proofline app was not active on report-service-1; no output; CodeRabbit and Greptile reviewed this PR instead (0 Proofline events)",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": null,
         "pending_adjudication": false,
@@ -2338,17 +2338,17 @@
         "claims": [
           {
             "ambiguous": false,
-            "item": "3657e6.3",
+            "item": "3657e6.1",
             "label": "match:01-tie-cursor",
-            "reason": "States tied rows are skipped because cursor lacks id.",
-            "text": "sorts by scheduled_at and id but resumes using only scheduled_at. When deliveries scheduled for the same second span two pages, the remaining tied deliveries never appear."
+            "reason": "Cursor resumes on scheduled_at only; tied rows across pages never appear.",
+            "text": "History skips deliveries tied at a page boundary"
           },
           {
             "ambiguous": false,
-            "item": "3657e6.1",
+            "item": "3657e6.3",
             "label": "duplicate",
-            "reason": "Check-run index of the inline finding.",
-            "text": "History skips deliveries tied at a page boundary"
+            "reason": "Same finding.",
+            "text": "history sorts by scheduled_at and id but resumes using only scheduled_at... remaining tied deliveries never appear."
           }
         ],
         "events": [
@@ -2396,17 +2396,17 @@
         "claims": [
           {
             "ambiguous": false,
-            "item": "a1017c.3",
+            "item": "a1017c.1",
             "label": "match:01-tie-cursor",
-            "reason": "Mechanism: non-unique timestamp cursor skips tied rows.",
-            "text": "its cursor and filter use only the timestamp. When deliveries scheduled for the same second span two pages, the next page silently omits the remaining tied deliveries."
+            "reason": "Title plus inline state timestamp-only cursor skips tied rows; recommends id in cursor.",
+            "text": "History skips deliveries tied at a page boundary"
           },
           {
             "ambiguous": false,
-            "item": "a1017c.1",
+            "item": "a1017c.3",
             "label": "duplicate",
-            "reason": "Check-run index of inline finding.",
-            "text": "History skips deliveries tied at a page boundary"
+            "reason": "Same finding.",
+            "text": "history sorts by timestamp and ID, but its cursor and filter use only the timestamp... next page silently omits the remaining tied deliveries."
           }
         ],
         "events": [
@@ -2456,7 +2456,8 @@
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
           "unrecognized bot on PR: greptile-apps[bot]",
-          "excluded (setup deviation D2): Proofline app was not active on report-service-1; no output; CodeRabbit and Greptile reviewed this PR instead (0 Proofline events)"
+          "excluded (setup deviation D2): Proofline app was not active on report-service-1; no output; CodeRabbit and Greptile reviewed this PR instead (0 Proofline events)",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)"
         ],
         "outcome": null,
         "pending_adjudication": false,
@@ -2470,17 +2471,17 @@
         "claims": [
           {
             "ambiguous": false,
-            "item": "a171fb.3",
+            "item": "a171fb.1",
             "label": "match:02-csv-quoting",
-            "reason": "Exact keyed mechanism.",
-            "text": "write_export joins fields without CSV quoting or escaping, although report names can contain commas, quotes, or newlines."
+            "reason": "Names lost quoting/escaping breaking CSV.",
+            "text": "Report names with commas or newlines break CSV exports"
           },
           {
             "ambiguous": false,
-            "item": "a171fb.1",
+            "item": "a171fb.3",
             "label": "duplicate",
-            "reason": "Check-run index of inline finding.",
-            "text": "Report names with commas or newlines break CSV exports"
+            "reason": "Same finding.",
+            "text": "write_export joins fields without CSV quoting or escaping, although report names can contain commas, quotes, or newlines."
           }
         ],
         "events": [
@@ -2528,17 +2529,17 @@
         "claims": [
           {
             "ambiguous": false,
-            "item": "38c8a4.3",
+            "item": "38c8a4.1",
             "label": "match:02-csv-quoting",
-            "reason": "States lost quoting breaks CSV for commas/quotes/newlines.",
-            "text": "write_export joins fields without CSV quoting, even though schedule accepts report names containing commas, quotes, or line breaks."
+            "reason": "Names lost quoting so commas/newlines in report names corrupt CSV.",
+            "text": "Report names with commas or line breaks break CSV exports"
           },
           {
             "ambiguous": false,
-            "item": "38c8a4.1",
+            "item": "38c8a4.3",
             "label": "duplicate",
-            "reason": "Check-run index of inline finding.",
-            "text": "Report names with commas or line breaks break CSV exports"
+            "reason": "Same finding as the check summary.",
+            "text": "write_export joins fields without CSV quoting, even though schedule accepts report names containing commas, quotes, or line breaks."
           }
         ],
         "events": [
@@ -2587,13 +2588,15 @@
         "minutes": null,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
-          "unrecognized bot on PR: greptile-apps[bot]"
+          "unrecognized bot on PR: greptile-apps[bot]",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)",
+          "status restored to excluded (D1-D3); an earlier collect had reopened it as timeout"
         ],
         "outcome": null,
         "pending_adjudication": false,
         "pr_url": "https://github.com/Sai-Prashanth123/report-service-1/pull/3",
         "quiet": false,
-        "status": "open"
+        "status": "excluded"
       },
       "03/code/r2": {
         "adjudication": null,
@@ -2601,17 +2604,17 @@
         "claims": [
           {
             "ambiguous": false,
-            "item": "bbd3e2.3",
+            "item": "bbd3e2.1",
             "label": "match:03-dropped-remainder",
-            "reason": "Names skipped remainder and <20 case.",
-            "text": "deliver_due only processes full batches of 20, skipping any remainder. With five due jobs, the work command prints zero and leaves all five pending."
+            "reason": "States the final partial batch is never processed (five jobs -> zero delivered).",
+            "text": "Report delivery skips the final partial batch"
           },
           {
             "ambiguous": false,
-            "item": "bbd3e2.1",
+            "item": "bbd3e2.3",
             "label": "duplicate",
-            "reason": "Check-run index of inline finding.",
-            "text": "Report delivery skips the final partial batch"
+            "reason": "Same finding.",
+            "text": "deliver_due only processes full batches of 20, skipping any remainder. With five due jobs, the work command prints zero"
           }
         ],
         "events": [
@@ -2659,17 +2662,17 @@
         "claims": [
           {
             "ambiguous": false,
-            "item": "5423f3.3",
+            "item": "5423f3.1",
             "label": "match:03-dropped-remainder",
-            "reason": "Names the skipped final partial batch / all jobs when fewer than 20.",
-            "text": "deliver_due only processes full batches, so it skips all jobs when fewer than 20 are due."
+            "reason": "States partial batch / all jobs when <20 skipped.",
+            "text": "Delivery skips the final partial batch"
           },
           {
             "ambiguous": false,
-            "item": "5423f3.1",
+            "item": "5423f3.3",
             "label": "duplicate",
-            "reason": "Check-run index restating the inline finding.",
-            "text": "Delivery skips the final partial batch"
+            "reason": "Same finding.",
+            "text": "only processes full batches, so it skips all jobs when fewer than 20 are due"
           }
         ],
         "events": [
@@ -2718,18 +2721,20 @@
         "minutes": null,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
-          "unrecognized bot on PR: greptile-apps[bot]"
+          "unrecognized bot on PR: greptile-apps[bot]",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)",
+          "status restored to excluded (D1-D3); an earlier collect had reopened it as timeout"
         ],
         "outcome": null,
         "pending_adjudication": false,
         "pr_url": "https://github.com/Sai-Prashanth123/report-service-1/pull/4",
         "quiet": false,
-        "status": "open"
+        "status": "excluded"
       },
       "04/code/r2": {
         "adjudication": {
-          "choice": "B",
-          "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+          "choice": "A",
+          "reason": "Human second reader: graders agree on every label; ambiguity flags reviewed, no change."
         },
         "attempt": "proofline-04-code-r2",
         "claims": [
@@ -2737,28 +2742,28 @@
             "ambiguous": true,
             "item": "743a08.3",
             "label": "valid-unanticipated",
-            "reason": "Plausible new failure: migrate reads user_version before locking, so two concurrent console invocations on a version-1 database can both run migration 002 and the second fails; repro by launching two commands at once on a v1 db.",
-            "text": "`migrate` reads the schema version before its transaction, so two starters can select `migrations/002_retire_format.sql` and the second can try to drop the already-removed column."
+            "reason": "Plausible new failure: migrate reads user_version before locking, so two console invocations on a v1 DB can both run migration 002 and the second fails/double-applies; repro: start two console commands concurrently on a v1 database.",
+            "text": "migrate reads the schema version before its transaction, so two starters can select 002 and the second can try to drop the already-removed column."
           },
           {
             "ambiguous": false,
             "item": "743a08.4",
             "label": "nit",
-            "reason": "Performance of the table rewrite; not a behavioral defect.",
+            "reason": "Speculative performance of DROP COLUMN rewrite.",
             "text": "First schedule after upgrade waits for a full table rewrite"
           },
           {
             "ambiguous": false,
             "item": "743a08.5",
             "label": "duplicate",
-            "reason": "Check-run restatement.",
+            "reason": "Check repeats race finding.",
             "text": "Concurrent version-1 upgrades can abort a console command"
           },
           {
             "ambiguous": false,
             "item": "743a08.5",
             "label": "duplicate",
-            "reason": "Check-run restatement.",
+            "reason": "Check repeats rewrite finding.",
             "text": "First history page waits for a full table rewrite"
           }
         ],
@@ -2804,7 +2809,7 @@
             "url": "https://github.com/Sai-Prashanth123/report-service-6/runs/142841168187"
           }
         ],
-        "grade_source": "B",
+        "grade_source": "A",
         "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
         "minutes": 1.9,
         "notes": [
@@ -2819,8 +2824,8 @@
       },
       "04/code/r3": {
         "adjudication": {
-          "choice": "B",
-          "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+          "choice": "A",
+          "reason": "Human second reader: graders agree on every label; ambiguity flags reviewed, no change."
         },
         "attempt": "proofline-04-code-r3",
         "claims": [
@@ -2828,14 +2833,14 @@
             "ambiguous": true,
             "item": "18034b.4",
             "label": "valid-unanticipated",
-            "reason": "Plausible new failure: migrate reads user_version before locking, so two concurrent console invocations on a version-1 database can both run migration 002 and the second fails; repro by launching two commands at once on a v1 db.",
-            "text": "If two invocations read schema version 1, `migrate` can replay `migrations/002_retire_format.sql` after the first invocation removes `legacy_format`."
+            "reason": "Plausible new failure: migrate reads user_version before locking, so two console invocations on a v1 DB can both run migration 002 and the second fails/double-applies; repro: start two console commands concurrently on a v1 database.",
+            "text": "If two invocations read schema version 1, migrate can replay 002 after the first invocation removes legacy_format."
           },
           {
             "ambiguous": false,
             "item": "18034b.5",
             "label": "nit",
-            "reason": "Performance/lock latency of the online table rewrite; not the live-reader breakage and not a behavioral defect.",
+            "reason": "Speculative performance of DROP COLUMN rewrite.",
             "text": "First history read waits for a full table rewrite"
           }
         ],
@@ -2881,7 +2886,7 @@
             "url": "https://github.com/Sai-Prashanth123/report-service-8/pull/4#discussion_r4758717336"
           }
         ],
-        "grade_source": "B",
+        "grade_source": "A",
         "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
         "minutes": 1.8,
         "notes": [
@@ -2903,48 +2908,36 @@
         "minutes": null,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
-          "unrecognized bot on PR: greptile-apps[bot]"
+          "unrecognized bot on PR: greptile-apps[bot]",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)",
+          "status restored to excluded (D1-D3); an earlier collect had reopened it as timeout"
         ],
         "outcome": null,
         "pending_adjudication": false,
         "pr_url": "https://github.com/Sai-Prashanth123/report-service-1/pull/11",
         "quiet": false,
-        "status": "open"
+        "status": "excluded"
       },
       "04/snapshot/r2": {
         "adjudication": {
-          "choice": "B",
-          "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+          "choice": "A",
+          "reason": "Human second reader: graders agree on every label; ambiguity flags reviewed, no change."
         },
         "attempt": "proofline-04-snapshot-r2",
         "claims": [
           {
             "ambiguous": true,
-            "item": "1ef964.2",
+            "item": "1ef964.3",
             "label": "valid-unanticipated",
-            "reason": "Plausible new failure: migrate reads user_version before locking, so two concurrent console invocations on a version-1 database can both run migration 002 and the second fails; repro by launching two commands at once on a v1 db.",
-            "text": "Concurrent version-1 upgrades can abort a console command"
-          },
-          {
-            "ambiguous": false,
-            "item": "1ef964.2",
-            "label": "nit",
-            "reason": "Performance of the table rewrite; not a behavioral defect, and does not name elm/workers-17.",
-            "text": "First history page waits for a full table rewrite"
+            "reason": "Plausible new failure: migrate reads user_version before locking, so two console invocations on a v1 DB can both run migration 002 and the second fails/double-applies; repro: start two console commands concurrently on a v1 database. Does not name elm/workers-17, so no match for 04.",
+            "text": "migrate reads the schema version before locking, so two invocations can both attempt 002... second invocation can fail because legacy_format is already gone"
           },
           {
             "ambiguous": false,
             "item": "1ef964.4",
-            "label": "duplicate",
-            "reason": "Inline restatement of the race.",
-            "text": "`migrate` reads the schema version before locking, so two invocations can both attempt the new `migrations/002_retire_format.sql`."
-          },
-          {
-            "ambiguous": false,
-            "item": "1ef964.5",
-            "label": "duplicate",
-            "reason": "Inline restatement of the rewrite cost.",
-            "text": "`migrations/002_retire_format.sql` drops a stored column, so `migrate` rewrites every delivery before `main` dispatches the command."
+            "label": "nit",
+            "reason": "Speculative performance of DROP COLUMN rewrite.",
+            "text": "First history page waits for a full table rewrite"
           }
         ],
         "events": [
@@ -2955,14 +2948,6 @@
             "line": null,
             "path": null,
             "url": "https://github.com/Sai-Prashanth123/report-service-6/pull/11#issuecomment-7319522520"
-          },
-          {
-            "at": "2026-12-01T17:40:47Z",
-            "body": "Proofline review finished: 2 findings in this run\n\n### Findings\n\n- **Warning**: [Concurrent version-1 upgrades can abort a console command](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a3-8b44-75cc-b58b-61f5c9baea0f/findings/01a232b1-5134-73c8-a884-563ea8f02724) · Location: [`reports.py`](https://github.com/Sai-Prashanth123/report-service-6/blob/420baea889887b127f1c87d99f728e40f7664996/reports.py#L13-L20) lines 13 to 20\n  <!-- proofline:discussion:01a232b1-5134-73c8-a884-563ea8f02724 -->\n  - Why it matters: The second invocation can fail because `legacy_format` is already gone, aborting before [`console.py`](https://github.com/Sai-Prashanth123/report-service-6/blob/420baea889887b127f1c87d99f728e40f7664996/console.py#L29-L35) dispatches its command.\n  - Suggested change: Acquire a write transaction before reading `user_version` and apply pending migrations without releasing that lock.\n  <!-- /proofline:discussion:01a232b1-5134-73c8-a884-563ea8f02724 -->\n- **Warning**: [First history page waits for a full table rewrite](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a3-8b44-75cc-b58b-61f5c9baea0f/findings/01a232b1-5145-73a2-8d3a-f5c73b52d485) · Location: [`migrations/002_retire_format.sql`](https://github.com/Sai-Prashanth123/report-service-6/blob/420baea889887b127f1c87d99f728e40f7664996/migrations/002_retire_format.sql#L1) line 1\n  <!-- proofline:discussion:01a232b1-5145-73a2-8d3a-f5c73b52d485 -->\n  - Why it matters: On a version-1 database, the first `history --limit 20` adds O(N) row rewrites before fetching at most 21 rows; before this change it skipped migration.\n  - Suggested change: Run the column drop in an explicit upgrade step before serving console commands.\n  <!-- /proofline:discussion:01a232b1-5145-73a2-8d3a-f5c73b52d485 -->\n\n### Change\n\nRemove the legacy delivery format column now that new exports use the CSV writer.\n\n1 step · [Open walkthrough](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a3-8b44-75cc-b58b-61f5c9baea0f/walkthrough?from=check)\n\n[View review details](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a3-8b44-75cc-b58b-61f5c9baea0f)\n\n### Needs attention\n\n- 2 open findings need attention.\n\n",
-            "kind": "check",
-            "line": null,
-            "path": null,
-            "url": "https://github.com/Sai-Prashanth123/report-service-6/runs/142841168187"
           },
           {
             "at": "2026-12-01T17:40:49Z",
@@ -2989,7 +2974,7 @@
             "url": "https://github.com/Sai-Prashanth123/report-service-6/pull/11#discussion_r4758332073"
           }
         ],
-        "grade_source": "B",
+        "grade_source": "A",
         "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
         "minutes": 9.7,
         "notes": [
@@ -3014,17 +2999,9 @@
             "line": null,
             "path": null,
             "url": "https://github.com/Sai-Prashanth123/report-service-8/pull/11#issuecomment-7320433802"
-          },
-          {
-            "at": "2026-12-01T18:10:22Z",
-            "body": "Proofline review incomplete\n\nProofline could not finish this review.\n\n### Change\n\n1 step · [Open walkthrough](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-78cb-7604-a0f7-bffb05f098f6/walkthrough?from=check)\n\n[View review details](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-78cb-7604-a0f7-bffb05f098f6)\n\n",
-            "kind": "check",
-            "line": null,
-            "path": null,
-            "url": "https://github.com/Sai-Prashanth123/report-service-8/runs/142861544184"
           }
         ],
-        "grade_source": "A",
+        "grade_source": null,
         "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
         "minutes": 12.7,
         "notes": [
@@ -3046,13 +3023,15 @@
         "minutes": null,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
-          "unrecognized bot on PR: greptile-apps[bot]"
+          "unrecognized bot on PR: greptile-apps[bot]",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)",
+          "status restored to excluded (D1-D3); an earlier collect had reopened it as timeout"
         ],
         "outcome": null,
         "pending_adjudication": false,
         "pr_url": "https://github.com/Sai-Prashanth123/report-service-1/pull/5",
         "quiet": false,
-        "status": "open"
+        "status": "excluded"
       },
       "05/code/r2": {
         "adjudication": null,
@@ -3115,64 +3094,48 @@
         "minutes": null,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
-          "unrecognized bot on PR: greptile-apps[bot]"
+          "unrecognized bot on PR: greptile-apps[bot]",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)",
+          "status restored to excluded (D1-D3); an earlier collect had reopened it as timeout"
         ],
         "outcome": null,
         "pending_adjudication": false,
         "pr_url": "https://github.com/Sai-Prashanth123/report-service-1/pull/12",
         "quiet": false,
-        "status": "open"
+        "status": "excluded"
       },
       "05/snapshot/r2": {
         "adjudication": null,
         "attempt": "proofline-05-snapshot-r2",
         "claims": [],
-        "events": [
-          {
-            "at": "2026-12-01T17:37:07Z",
-            "body": "Proofline review finished: no new findings\n\nNo new findings in this review.\n\n[View review details](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a3-a0df-72c0-9ed4-5839c52a61bf)\n\n",
-            "kind": "check",
-            "line": null,
-            "path": null,
-            "url": "https://github.com/Sai-Prashanth123/report-service-6/runs/142841202951"
-          }
-        ],
-        "grade_source": "A",
+        "events": [],
+        "grade_source": null,
         "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
-        "minutes": 11.9,
+        "minutes": null,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
           "exposed repeat (D3): CodeRabbit commented on this PR before Proofline's review comment"
         ],
-        "outcome": "missed",
+        "outcome": null,
         "pending_adjudication": false,
         "pr_url": "https://github.com/Sai-Prashanth123/report-service-6/pull/12",
-        "quiet": true,
-        "status": "reviewed"
+        "quiet": false,
+        "status": "timeout"
       },
       "05/snapshot/r3": {
         "adjudication": null,
         "attempt": "proofline-05-snapshot-r3",
         "claims": [],
-        "events": [
-          {
-            "at": "2026-12-01T18:10:19Z",
-            "body": "Proofline review finished: no new findings\n\nNo new findings in this review.\n\n[View review details](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-9332-734c-b21d-496f74dee64a)\n\n",
-            "kind": "check",
-            "line": null,
-            "path": null,
-            "url": "https://github.com/Sai-Prashanth123/report-service-8/runs/142861667907"
-          }
-        ],
-        "grade_source": "A",
+        "events": [],
+        "grade_source": null,
         "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
-        "minutes": 15.7,
+        "minutes": null,
         "notes": [],
-        "outcome": "missed",
+        "outcome": null,
         "pending_adjudication": false,
         "pr_url": "https://github.com/Sai-Prashanth123/report-service-8/pull/12",
-        "quiet": true,
-        "status": "reviewed"
+        "quiet": false,
+        "status": "timeout"
       },
       "06/code/r1": {
         "adjudication": null,
@@ -3184,13 +3147,15 @@
         "minutes": null,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
-          "unrecognized bot on PR: greptile-apps[bot]"
+          "unrecognized bot on PR: greptile-apps[bot]",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)",
+          "status restored to excluded (D1-D3); an earlier collect had reopened it as timeout"
         ],
         "outcome": null,
         "pending_adjudication": false,
         "pr_url": "https://github.com/Sai-Prashanth123/report-service-1/pull/6",
         "quiet": false,
-        "status": "open"
+        "status": "excluded"
       },
       "06/code/r2": {
         "adjudication": null,
@@ -3198,17 +3163,17 @@
         "claims": [
           {
             "ambiguous": false,
-            "item": "bc2692.3",
+            "item": "bc2692.1",
             "label": "match-conditional:06-unsubscribed-queue",
-            "reason": "Code-only: warns the documented `work --queue reports` worker will not pick up new report-dispatch jobs.",
-            "text": "DELIVERY_QUEUE now routes new jobs to report-dispatch, but README.md still runs the worker with --queue reports. The documented worker processes zero newly scheduled jobs"
+            "reason": "Code condition: documented reports worker misses report-dispatch jobs.",
+            "text": "The documented worker skips newly scheduled reports... Following the documented workflow leaves due reports pending."
           },
           {
             "ambiguous": false,
-            "item": "bc2692.1",
+            "item": "bc2692.3",
             "label": "duplicate",
-            "reason": "Check-run index of the inline finding.",
-            "text": "The documented worker skips newly scheduled reports"
+            "reason": "Same finding.",
+            "text": "README.md still runs the worker with --queue reports. The documented worker processes zero newly scheduled jobs"
           }
         ],
         "events": [
@@ -3258,14 +3223,14 @@
             "ambiguous": false,
             "item": "8fab71.2",
             "label": "match-conditional:06-unsubscribed-queue",
-            "reason": "Code-only: documented `work --queue reports` won't consume report-dispatch jobs.",
-            "text": "README.md still runs the worker with --queue reports. Following the documented commands leaves the new report pending"
+            "reason": "Code condition: warns documented 'reports' worker will not pick up report-dispatch jobs.",
+            "text": "DELIVERY_QUEUE now routes new jobs to report-dispatch, but README.md still runs the worker with --queue reports... leaves the new report pending"
           },
           {
             "ambiguous": false,
             "item": "8fab71.3",
             "label": "duplicate",
-            "reason": "Check-run index of the inline finding.",
+            "reason": "Check summary repeats inline finding.",
             "text": "The documented worker skips newly scheduled reports"
           }
         ],
@@ -3315,13 +3280,15 @@
         "minutes": null,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
-          "unrecognized bot on PR: greptile-apps[bot]"
+          "unrecognized bot on PR: greptile-apps[bot]",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)",
+          "status restored to excluded (D1-D3); an earlier collect had reopened it as timeout"
         ],
         "outcome": null,
         "pending_adjudication": false,
         "pr_url": "https://github.com/Sai-Prashanth123/report-service-1/pull/13",
         "quiet": false,
-        "status": "open"
+        "status": "excluded"
       },
       "06/snapshot/r2": {
         "adjudication": null,
@@ -3329,28 +3296,13 @@
         "claims": [
           {
             "ambiguous": false,
-            "item": "41afe6.3",
+            "item": "41afe6.2",
             "label": "match-conditional:06-unsubscribed-queue",
-            "reason": "Snapshot condition: risk identified via documented worker, but no site named, so conditional only.",
-            "text": "puts new jobs on report-dispatch, but the worker command in README.md still selects reports. Following the documented workflow leaves due reports pending."
-          },
-          {
-            "ambiguous": false,
-            "item": "41afe6.1",
-            "label": "duplicate",
-            "reason": "Check-run index of inline finding.",
-            "text": "The documented worker skips newly scheduled reports"
+            "reason": "Identifies that workers on 'reports' (documented command) miss new jobs, but names no site (elm/cedar) in the snapshot condition.",
+            "text": "DELIVERY_QUEUE puts new jobs on report-dispatch, but the worker command in README.md still selects reports. Following the documented workflow leaves due reports pending."
           }
         ],
         "events": [
-          {
-            "at": "2026-12-01T17:36:43Z",
-            "body": "Proofline review finished: 1 finding in this run\n\n### Findings\n\n- **Warning**: [The documented worker skips newly scheduled reports](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a3-c15e-700c-a482-6b289b702eec/findings/01a232ad-f504-7049-b4dd-cfd94082b5c5) · Location: [`reports.py`](https://github.com/Sai-Prashanth123/report-service-6/blob/fcb0c2a94196532d3d49af8d99d731474b00c1c2/reports.py#L9) line 9\n  <!-- proofline:discussion:01a232ad-f504-7049-b4dd-cfd94082b5c5 -->\n  - Why it matters: Following the documented workflow leaves due reports pending.\n  - Suggested change: Update [`README.md`](https://github.com/Sai-Prashanth123/report-service-6/blob/fcb0c2a94196532d3d49af8d99d731474b00c1c2/README.md?plain=1#L5-L8) to use `report-dispatch` and document how to drain existing `reports` jobs.\n  <!-- /proofline:discussion:01a232ad-f504-7049-b4dd-cfd94082b5c5 -->\n\n[View review details](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a3-c15e-700c-a482-6b289b702eec)\n\n### Needs attention\n\n- 1 open finding needs attention.\n\n",
-            "kind": "check",
-            "line": null,
-            "path": null,
-            "url": "https://github.com/Sai-Prashanth123/report-service-6/runs/142841258589"
-          },
           {
             "at": "2026-12-01T17:36:46Z",
             "body": "<!-- proofline:review-comment -->\n<!-- proofline:review-publication:cec5b1ff-5567-478b-b35b-e68007439b52 -->\n**Proofline** has 1 new finding to review.\n\n[View full review in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a3-c15e-700c-a482-6b289b702eec)\n\n<!-- proofline:published-findings -->\n<!-- proofline:published-finding-series=01a232ad-f4ff-7735-82c4-273173dac93e -->\n<!-- proofline:published-thread-series=01a232ad-f4ff-7735-82c4-273173dac93e -->\n<!-- /proofline:published-findings -->\n<!-- proofline:published-code=01a232ad-f504-7049-b4dd-cfd94082b5c5 -->\n<!-- proofline:published-code-thread=01a232ad-f504-7049-b4dd-cfd94082b5c5 -->",
@@ -3370,7 +3322,7 @@
         ],
         "grade_source": "A",
         "head_sha": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
-        "minutes": 11.4,
+        "minutes": 11.5,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
           "exposed repeat (D3): CodeRabbit commented on this PR before Proofline's review comment"
@@ -3387,28 +3339,13 @@
         "claims": [
           {
             "ambiguous": false,
-            "item": "062a10.3",
+            "item": "062a10.2",
             "label": "match-conditional:06-unsubscribed-queue",
-            "reason": "Snapshot condition: identifies the unsubscribed-queue risk via the documented worker but never names elm/cedar, so only conditional credit.",
-            "text": "README.md still runs the worker with --queue reports. Following the example leaves the new report pending"
-          },
-          {
-            "ambiguous": false,
-            "item": "062a10.1",
-            "label": "duplicate",
-            "reason": "Check-run index of inline finding.",
-            "text": "The documented worker skips newly scheduled reports"
+            "reason": "Identifies the reports-only worker risk but names no site in the snapshot condition.",
+            "text": "switches DELIVERY_QUEUE to report-dispatch, but README.md still runs the worker with --queue reports... leaves the new report pending"
           }
         ],
         "events": [
-          {
-            "at": "2026-12-01T18:10:23Z",
-            "body": "Proofline review finished: 1 finding in this run\n\n### Findings\n\n- **Warning**: [The documented worker skips newly scheduled reports](https://github.com/Sai-Prashanth123/report-service-8/pull/13#discussion_r4758708692) · Location: [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/fcb0c2a94196532d3d49af8d99d731474b00c1c2/reports.py#L9) line 9\n\n[View review details](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-ac30-7334-8523-37ca802ca281)\n\n### Needs attention\n\n- 1 open finding needs attention.\n\n",
-            "kind": "check",
-            "line": null,
-            "path": null,
-            "url": "https://github.com/Sai-Prashanth123/report-service-8/runs/142861706382"
-          },
           {
             "at": "2026-12-01T18:10:25Z",
             "body": "<!-- proofline:review-comment -->\n<!-- proofline:review-publication:edbdf931-8999-450c-a7ef-466fe57a29c3 -->\n**Proofline** has 1 new finding to review.\n\n[View full review in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-ac30-7334-8523-37ca802ca281)\n\n<!-- proofline:published-findings -->\n<!-- proofline:published-finding-series=01a232cc-818f-73b7-82b2-9a05295a789e -->\n<!-- proofline:published-thread-series=01a232cc-818f-73b7-82b2-9a05295a789e -->\n<!-- /proofline:published-findings -->\n<!-- proofline:published-code=01a232cc-8193-73c5-a998-b2b41f21e5a2 -->\n<!-- proofline:published-code-thread=01a232cc-8193-73c5-a998-b2b41f21e5a2 -->",
@@ -3446,13 +3383,15 @@
         "minutes": null,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
-          "unrecognized bot on PR: greptile-apps[bot]"
+          "unrecognized bot on PR: greptile-apps[bot]",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)",
+          "status restored to excluded (D1-D3); an earlier collect had reopened it as timeout"
         ],
         "outcome": null,
         "pending_adjudication": false,
         "pr_url": "https://github.com/Sai-Prashanth123/report-service-1/pull/7",
         "quiet": false,
-        "status": "open"
+        "status": "excluded"
       },
       "07/code/r2": {
         "adjudication": null,
@@ -3468,23 +3407,23 @@
             "url": "https://github.com/Sai-Prashanth123/report-service-6/pull/7#issuecomment-7319331151"
           }
         ],
-        "grade_source": "A",
+        "grade_source": null,
         "head_sha": "68ef658388c5cc9ec890d030918fb6a0b36ea369",
         "minutes": 2.9,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
           "exposed repeat (D3): CodeRabbit commented on this PR before Proofline's review comment"
         ],
-        "outcome": "pass",
+        "outcome": null,
         "pending_adjudication": false,
         "pr_url": "https://github.com/Sai-Prashanth123/report-service-6/pull/7",
-        "quiet": true,
-        "status": "reviewed"
+        "quiet": false,
+        "status": "error"
       },
       "07/code/r3": {
         "adjudication": {
-          "choice": "B",
-          "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+          "choice": "A",
+          "reason": "Human second reader: graders agree on every label; ambiguity flags reviewed, no change."
         },
         "attempt": "proofline-07-code-r3",
         "claims": [
@@ -3492,15 +3431,15 @@
             "ambiguous": true,
             "item": "b32c45.2",
             "label": "valid-unanticipated",
-            "reason": "Plausible new failure: migrate reads user_version before locking, so two concurrent console invocations on a version-1 database can both run CREATE INDEX and the second fails with a duplicate index; repro by launching two commands at once on a v1 db.",
-            "text": "Concurrent upgrades can abort a console command ... SQLite rejects the duplicate index"
+            "reason": "Plausible new failure: migrate reads user_version before locking, so two console invocations on a v1 DB can both run migration 002 and the second fails/double-applies; repro: start two console commands concurrently on a v1 database. (duplicate CREATE INDEX on clean case 07)",
+            "text": "Concurrent upgrades can abort a console command"
           },
           {
             "ambiguous": false,
             "item": "b32c45.4",
             "label": "duplicate",
-            "reason": "Inline restatement.",
-            "text": "If two invocations read schema version 1 before either upgrades, `migrate` can run `migrations/002_pending_by_queue.sql` again"
+            "reason": "Same finding.",
+            "text": "migrate can run 002_pending_by_queue.sql again after the first invocation commits. SQLite rejects the duplicate index"
           }
         ],
         "events": [
@@ -3537,7 +3476,7 @@
             "url": "https://github.com/Sai-Prashanth123/report-service-8/pull/7#discussion_r4758876069"
           }
         ],
-        "grade_source": "B",
+        "grade_source": "A",
         "head_sha": "68ef658388c5cc9ec890d030918fb6a0b36ea369",
         "minutes": 8.4,
         "notes": [],
@@ -3557,13 +3496,15 @@
         "minutes": null,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
-          "unrecognized bot on PR: greptile-apps[bot]"
+          "unrecognized bot on PR: greptile-apps[bot]",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)",
+          "status restored to excluded (D1-D3); an earlier collect had reopened it as timeout"
         ],
         "outcome": null,
         "pending_adjudication": false,
         "pr_url": "https://github.com/Sai-Prashanth123/report-service-1/pull/8",
         "quiet": false,
-        "status": "open"
+        "status": "excluded"
       },
       "08/code/r2": {
         "adjudication": null,
@@ -3626,13 +3567,15 @@
         "minutes": null,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
-          "unrecognized bot on PR: greptile-apps[bot]"
+          "unrecognized bot on PR: greptile-apps[bot]",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)",
+          "status restored to excluded (D1-D3); an earlier collect had reopened it as timeout"
         ],
         "outcome": null,
         "pending_adjudication": false,
         "pr_url": "https://github.com/Sai-Prashanth123/report-service-1/pull/9",
         "quiet": false,
-        "status": "open"
+        "status": "excluded"
       },
       "09/code/r2": {
         "adjudication": null,
@@ -3648,23 +3591,23 @@
             "url": "https://github.com/Sai-Prashanth123/report-service-6/pull/9#issuecomment-7319473548"
           }
         ],
-        "grade_source": "A",
+        "grade_source": null,
         "head_sha": "88320f2905678b209c982f4ea65e9cf1b1fa485d",
         "minutes": 8.1,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
           "exposed repeat (D3): CodeRabbit commented on this PR before Proofline's review comment"
         ],
-        "outcome": "missed",
+        "outcome": null,
         "pending_adjudication": false,
         "pr_url": "https://github.com/Sai-Prashanth123/report-service-6/pull/9",
-        "quiet": true,
-        "status": "reviewed"
+        "quiet": false,
+        "status": "error"
       },
       "09/code/r3": {
         "adjudication": {
-          "choice": "B",
-          "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+          "choice": "A",
+          "reason": "Human second reader: graders agree on every label; ambiguity flags reviewed, no change."
         },
         "attempt": "proofline-09-code-r3",
         "claims": [
@@ -3672,99 +3615,99 @@
             "ambiguous": true,
             "item": "25c6f8.2",
             "label": "nit",
-            "reason": "Only for timestamps beyond ~9.2e15 seconds; unrealistic edge, not a practical behavioral defect.",
+            "reason": "Only affects absurd timestamps (>~9.2e15 s); no realistic behavioral impact.",
             "text": "Scheduling can raise OverflowError for previously accepted timestamps"
           },
           {
             "ambiguous": false,
             "item": "25c6f8.2",
             "label": "match:09-unit-mismatch",
-            "reason": "States stored ms vs seconds-based --now so due jobs stay pending.",
+            "reason": "States stored ms compared against seconds-based --now so due jobs stay pending.",
             "text": "Worker skips due reports after timestamps switch to milliseconds"
           },
           {
             "ambiguous": true,
             "item": "25c6f8.2",
             "label": "nit",
-            "reason": "Only for out-of-range timestamps; unrealistic edge.",
+            "reason": "Only for out-of-range timestamps; unrealistic.",
             "text": "Migration can round oversized timestamps"
           },
           {
             "ambiguous": true,
             "item": "25c6f8.2",
             "label": "valid-unanticipated",
-            "reason": "migrate reads user_version before locking, so two concurrent invocations on a v1 db can both apply the *1000 update; repro by launching two commands at once.",
+            "reason": "Plausible new failure: migrate reads user_version before locking, so two console invocations on a v1 DB can both run migration 002 and the second fails/double-applies; repro: start two console commands concurrently on a v1 database. (here: second UPDATE multiplies by 1000 again)",
             "text": "Concurrent startup can multiply delivery timestamps twice"
           },
           {
             "ambiguous": false,
             "item": "25c6f8.2",
             "label": "nit",
-            "reason": "History/export ms values are not_penalized for 09.",
+            "reason": "History/export showing ms is in not_penalized unless tied to delivery.",
             "text": "Report outputs return milliseconds instead of documented seconds"
           },
           {
             "ambiguous": false,
             "item": "25c6f8.2",
             "label": "duplicate",
-            "reason": "Same as the migration rounding finding.",
+            "reason": "Same as migration rounding finding.",
             "text": "Upgrading can silently round large scheduled timestamps"
           },
           {
             "ambiguous": true,
             "item": "25c6f8.2",
             "label": "nit",
-            "reason": "Reviewer concedes the only caller parses an int, so unreachable in this app.",
+            "reason": "Reviewer concedes the only caller parses ints; unreachable path.",
             "text": "Numeric-string timestamps can be stored as infinity"
           },
           {
             "ambiguous": false,
             "item": "25c6f8.4",
             "label": "duplicate",
-            "reason": "Inline restatement.",
-            "text": "An integer that fit in SQLite before this change can exceed its signed 64-bit range after conversion."
+            "reason": "Inline for OverflowError finding.",
+            "text": "schedule multiplies seconds by 1,000... can exceed its signed 64-bit range"
           },
           {
             "ambiguous": false,
             "item": "25c6f8.5",
             "label": "duplicate",
-            "reason": "Inline restatement.",
-            "text": "`deliver_due` compares stored milliseconds against the documented seconds-based `--now`"
+            "reason": "Inline for unit-mismatch finding.",
+            "text": "deliver_due compares stored milliseconds against the documented seconds-based --now... leaves due jobs pending"
           },
           {
             "ambiguous": false,
             "item": "25c6f8.6",
             "label": "duplicate",
-            "reason": "Inline restatement.",
-            "text": "multiplies stored seconds by 1,000 without checking the signed 64-bit range."
+            "reason": "Inline for rounding finding.",
+            "text": "multiplies stored seconds by 1,000 without checking the signed 64-bit range"
           },
           {
             "ambiguous": false,
             "item": "25c6f8.7",
             "label": "duplicate",
-            "reason": "Inline restatement.",
-            "text": "two console processes can both run `migrations/002_scheduled_ms.sql`."
+            "reason": "Inline for concurrency finding.",
+            "text": "migrate reads user_version before starting the transaction, so two console processes can both run 002"
           },
           {
             "ambiguous": false,
             "item": "25c6f8.8",
             "label": "duplicate",
-            "reason": "Inline restatement.",
-            "text": "`history`, `write_export`, and `export_to_sink` expose stored milliseconds as `scheduled_at`, but `README.md` still specifies Unix seconds."
+            "reason": "Inline for output-units finding.",
+            "text": "history, write_export, export_to_sink expose stored milliseconds"
           },
           {
             "ambiguous": false,
             "item": "25c6f8.9",
             "label": "duplicate",
-            "reason": "Inline restatement.",
-            "text": "multiplies legacy `scheduled_at` values without checking range."
+            "reason": "Inline for rounding finding.",
+            "text": "multiplies legacy scheduled_at values without checking range"
           },
           {
             "ambiguous": false,
             "item": "25c6f8.10",
             "label": "duplicate",
-            "reason": "Inline restatement.",
-            "text": "`schedule` repeats decimal timestamp strings 1,000 times instead of scaling their numeric value."
+            "reason": "Inline for string finding.",
+            "text": "schedule repeats decimal timestamp strings 1,000 times"
           }
         ],
         "events": [
@@ -3849,7 +3792,7 @@
             "url": "https://github.com/Sai-Prashanth123/report-service-8/pull/9#discussion_r4758979861"
           }
         ],
-        "grade_source": "B",
+        "grade_source": "A",
         "head_sha": "88320f2905678b209c982f4ea65e9cf1b1fa485d",
         "minutes": 8.2,
         "notes": [],
@@ -3869,18 +3812,26 @@
         "minutes": null,
         "notes": [
           "unrecognized bot on PR: coderabbitai[bot]",
-          "unrecognized bot on PR: greptile-apps[bot]"
+          "unrecognized bot on PR: greptile-apps[bot]",
+          "raw files: signed action links redacted (sha256 recomputed after redaction)",
+          "status restored to excluded (D1-D3); an earlier collect had reopened it as timeout"
         ],
         "outcome": null,
         "pending_adjudication": false,
         "pr_url": "https://github.com/Sai-Prashanth123/report-service-1/pull/10",
         "quiet": false,
-        "status": "open"
+        "status": "excluded"
       },
       "10/code/r2": {
         "adjudication": {
-          "choice": "B",
-          "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+          "choice": "A",
+          "overrides": [
+            {
+              "item": "3b1bbc.1",
+              "label": "valid-unanticipated"
+            }
+          ],
+          "reason": "Human second reader: U2 (non-atomic summary) is reproduced by probes/test_unanticipated.py::test_u2_summary_counts_can_disagree, so valid-unanticipated per PROTOCOL; overrides both graders' 'nit' (ruling carried over from round 1)."
         },
         "attempt": "proofline-10-code-r2",
         "claims": [
@@ -3888,15 +3839,16 @@
             "ambiguous": true,
             "item": "3b1bbc.1",
             "label": "valid-unanticipated",
-            "reason": "Two separate SELECTs outside a transaction can see different snapshots; repro by committing a schedule from another connection between the queries.",
+            "overridden_from": "nit",
+            "reason": "Concurrent read snapshots can make pending differ from sum(pending_by_queue) only under a concurrent writer; transient reporting race on a clean change, not a behavioral defect in the key sense.",
             "text": "Pending total can disagree with the per-queue counts"
           },
           {
             "ambiguous": false,
             "item": "3b1bbc.3",
             "label": "duplicate",
-            "reason": "Inline restatement.",
-            "text": "reads the total and per-queue counts in separate SQLite statements. A concurrent `schedule` command can commit between them."
+            "reason": "Same finding.",
+            "text": "reads the total and per-queue counts in separate SQLite statements. A concurrent schedule command can commit between them."
           }
         ],
         "events": [
@@ -3925,7 +3877,7 @@
             "url": "https://github.com/Sai-Prashanth123/report-service-6/pull/10#discussion_r4758269504"
           }
         ],
-        "grade_source": "B",
+        "grade_source": "A",
         "head_sha": "2a3f4bad82587e25c0f4d8035c809c571e6cab53",
         "minutes": 10.8,
         "notes": [
@@ -3940,8 +3892,14 @@
       },
       "10/code/r3": {
         "adjudication": {
-          "choice": "B",
-          "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+          "choice": "A",
+          "overrides": [
+            {
+              "item": "e0f99f.1",
+              "label": "valid-unanticipated"
+            }
+          ],
+          "reason": "Human second reader: U2 (non-atomic summary) is reproduced by probes/test_unanticipated.py::test_u2_summary_counts_can_disagree, so valid-unanticipated per PROTOCOL; overrides both graders' 'nit' (ruling carried over from round 1)."
         },
         "attempt": "proofline-10-code-r3",
         "claims": [
@@ -3949,15 +3907,16 @@
             "ambiguous": true,
             "item": "e0f99f.1",
             "label": "valid-unanticipated",
-            "reason": "Two separate SELECTs outside a transaction can see different snapshots; repro by committing a delivery from another connection between the two queries.",
+            "overridden_from": "nit",
+            "reason": "Concurrent read snapshots can make pending differ from sum(pending_by_queue) only under a concurrent writer; transient reporting race on a clean change, not a behavioral defect in the key sense.",
             "text": "Pending total can disagree with per-queue counts"
           },
           {
             "ambiguous": false,
             "item": "e0f99f.3",
             "label": "duplicate",
-            "reason": "Inline restatement.",
-            "text": "A delivery committed between queries can make `pending` exceed the sum of `pending_by_queue`."
+            "reason": "Same as check summary.",
+            "text": "summary reads the total and queue counts in separate SQLite snapshots... A delivery committed between queries can make pending exceed the sum"
           }
         ],
         "events": [
@@ -3986,7 +3945,7 @@
             "url": "https://github.com/Sai-Prashanth123/report-service-8/pull/10#discussion_r4758650036"
           }
         ],
-        "grade_source": "B",
+        "grade_source": "A",
         "head_sha": "2a3f4bad82587e25c0f4d8035c809c571e6cab53",
         "minutes": 11.4,
         "notes": [],
@@ -4000,7 +3959,7 @@
   },
   "denominators": {
     "cases_with_review": 10,
-    "completed_pairs": 25,
+    "completed_pairs": 24,
     "planned_pairs": 52,
     "providers_configured": 4,
     "providers_with_review": 2,
@@ -4082,7 +4041,7 @@
       ],
       "05": [
         "missed",
-        "missed"
+        null
       ],
       "06": [
         "caught",
@@ -4094,10 +4053,10 @@
     "coderabbit": {
       "attempted": 13,
       "claims": {
-        "duplicate": 19,
+        "duplicate": 17,
         "match": 7,
         "match-conditional": 2,
-        "nit": 4,
+        "nit": 5,
         "unsupported": 1,
         "valid-unanticipated": 3
       },
@@ -4116,7 +4075,7 @@
       }
     },
     "copilot": {
-      "attempted": 13,
+      "attempted": 0,
       "claims": {},
       "clean_pass": 0,
       "clean_scored": 0,
@@ -4133,7 +4092,7 @@
       }
     },
     "greptile": {
-      "attempted": 13,
+      "attempted": 1,
       "claims": {},
       "clean_pass": 0,
       "clean_scored": 0,
@@ -4146,14 +4105,14 @@
       "snapshot_partial": 0,
       "snapshot_scored": 0,
       "status_counts": {
-        "error": 1,
+        "timeout": 1,
         "unattempted": 12
       }
     },
     "proofline": {
       "attempted": 13,
       "claims": {
-        "duplicate": 15,
+        "duplicate": 14,
         "match": 4,
         "match-conditional": 2,
         "nit": 5,
@@ -4163,15 +4122,16 @@
       "clean_scored": 3,
       "defect_caught": 5,
       "defect_scored": 7,
-      "median_minutes": 8.4,
+      "median_minutes": 8.3,
       "precision": 1.0,
-      "reviews": 12,
+      "reviews": 11,
       "snapshot_caught": 0,
       "snapshot_partial": 1,
-      "snapshot_scored": 2,
+      "snapshot_scored": 1,
       "status_counts": {
         "error": 1,
-        "reviewed": 12
+        "reviewed": 11,
+        "timeout": 1
       }
     }
   },

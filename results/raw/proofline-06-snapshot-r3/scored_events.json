@@ -1,13 +1,5 @@
 [
   {
-    "at": "2026-12-01T18:10:23Z",
-    "body": "Proofline review finished: 1 finding in this run\n\n### Findings\n\n- **Warning**: [The documented worker skips newly scheduled reports](https://github.com/Sai-Prashanth123/report-service-8/pull/13#discussion_r4758708692) · Location: [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/fcb0c2a94196532d3d49af8d99d731474b00c1c2/reports.py#L9) line 9\n\n[View review details](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-ac30-7334-8523-37ca802ca281)\n\n### Needs attention\n\n- 1 open finding needs attention.\n\n",
-    "conclusion": "success",
-    "id": "check_run:142861706382",
-    "kind": "check",
-    "url": "https://github.com/Sai-Prashanth123/report-service-8/runs/142861706382"
-  },
-  {
     "at": "2026-12-01T18:10:25Z",
     "body": "<!-- proofline:review-comment -->\n<!-- proofline:review-publication:edbdf931-8999-450c-a7ef-466fe57a29c3 -->\n**Proofline** has 1 new finding to review.\n\n[View full review in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-ac30-7334-8523-37ca802ca281)\n\n<!-- proofline:published-findings -->\n<!-- proofline:published-finding-series=01a232cc-818f-73b7-82b2-9a05295a789e -->\n<!-- proofline:published-thread-series=01a232cc-818f-73b7-82b2-9a05295a789e -->\n<!-- /proofline:published-findings -->\n<!-- proofline:published-code=01a232cc-8193-73c5-a998-b2b41f21e5a2 -->\n<!-- proofline:published-code-thread=01a232cc-8193-73c5-a998-b2b41f21e5a2 -->",
     "id": "review:6137187655",

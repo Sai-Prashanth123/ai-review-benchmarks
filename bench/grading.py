@@ -21,8 +21,10 @@ LABELS = ("match", "match-conditional", "valid-unanticipated", "duplicate", "nit
 # ---------------------------------------------------------------- blinding
 
 def identity_terms() -> list[str]:
-    terms = {"proofline", "coderabbit", "code rabbit", "greptile", "copilot", "github copilot",
-             "gemini", "qodo", "cursor", "bugbot", "sourcery", "ellipsis", "graphite", "diamond"}
+    """Names that identify a reviewer *in this benchmark*: its product name, bot logins, app slugs and
+    every run repository it used. Generic words are deliberately absent ("cursor" is a pagination term
+    in case 01, so redacting the Cursor product name would corrupt the evidence graders need)."""
+    terms = {"code rabbit", "github copilot"}
     for p in load_providers().values():
         terms.add(p.name.lower())
         terms.update(login.lower().replace("[bot]", "") for login in p.bot_logins)
@@ -33,18 +35,28 @@ def identity_terms() -> list[str]:
     return sorted((t for t in terms if t), key=len, reverse=True)
 
 
+def _term_pattern(term: str) -> re.Pattern:
+    return re.compile(r"(?<![\w-])" + re.escape(term) + r"(?![\w-])", re.I)
+
+
+NON_REVIEW_LINE = re.compile(
+    r"(limit details|included reviews|usage-based|receipt|waived|charged|credits?\b|billing|your plan|\btrial\b"
+    r"|\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b"          # run / review UUIDs
+    r"|\|\s*(completed|running|failed)\s*\|\s*\d"                                  # step-timing tables
+    r"|\b\d+m \d+s\b|\b\d+(\.\d+)?\s?ms\b|recorded elapsed|time taken)", re.I)
+
+
 def sanitize(text: str, terms: list[str]) -> str:
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)                  # hidden bot metadata
     text = re.sub(r"<img[^>]*>", "", text, flags=re.I)                   # logos and badges
     text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)                     # markdown images
     text = re.sub(r"\[([^\]]*)\]\((https?://[^)]*)\)", r"\1 [link]", text)
     text = re.sub(r"https?://\S+", "[link]", text)
-    # usage, quota and billing lines identify a product's plan and wording; they are never review content
-    text = "\n".join(l for l in text.splitlines() if not re.search(
-        r"(limit details|included reviews|usage-based|receipt|waived|charged|credits?|billing|your plan|trial)", l, re.I))
+    # usage/billing lines, run ids and timing tables fingerprint a product; they are never review content
+    text = "\n".join(l for l in text.splitlines() if not NON_REVIEW_LINE.search(l))
     text = re.sub(r"@[\w-]+(\[bot\])?", "@[reviewer]", text)
     for term in terms:
-        text = re.sub(re.escape(term), "[reviewer]", text, flags=re.I)
+        text = _term_pattern(term).sub("[reviewer]", text)
     text = re.sub(r"\n{3,}", "\n\n", text).strip()
     if len(text) > MAX_ITEM_CHARS:
         text = text[:MAX_ITEM_CHARS] + "\n[truncated by harness]"
@@ -52,18 +64,20 @@ def sanitize(text: str, terms: list[str]) -> str:
 
 
 def blind(seed: int | None = None) -> list[Path]:
-    """Write one anonymized packet per scored attempt; labels are random, order shuffled."""
+    """Write one anonymized packet per scored attempt. Known attempts keep their label; new labels are
+    unique, and reproducible when a seed is given."""
     terms = identity_terms()
     BLIND.mkdir(parents=True, exist_ok=True)
     existing = json.loads(MAP.read_text()) if MAP.exists() else {}
     by_attempt = {v: k for k, v in existing.items()}
+    rng = random.Random(seed) if seed is not None else None
     written = []
     for attempt in load_attempts():
         if attempt.status not in SCORED_STATUSES:
             continue
         label = by_attempt.get(attempt.id)
         while label is None or (label in existing and existing[label] != attempt.id):
-            label = secrets.token_hex(3)  # never reuse a label that belongs to another attempt
+            label = f"{rng.getrandbits(24):06x}" if rng else secrets.token_hex(3)
         existing[label] = attempt.id
         events = json.loads((RAW / attempt.id / "scored_events.json").read_text(encoding="utf-8"))
         items = []
@@ -79,17 +93,21 @@ def blind(seed: int | None = None) -> list[Path]:
         path = BLIND / f"{label}.json"
         path.write_text(json.dumps(packet, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         written.append(path)
+    scored = {a.id for a in load_attempts() if a.status in SCORED_STATUSES}
+    for label, aid in list(existing.items()):  # attempts no longer scored lose their packet
+        if aid not in scored:
+            (BLIND / f"{label}.json").unlink(missing_ok=True)
     MAP.write_text(json.dumps(dict(sorted(existing.items())), indent=2) + "\n")
     return written
 
 
-def leak_check() -> list[str]:
-    """Return any identity term still visible in a blinded packet."""
-    terms = identity_terms()
+def leak_check(paths=None) -> list[str]:
+    """Return any identity term still visible in the given (default: all) blinded packets."""
+    patterns = [(t, _term_pattern(t)) for t in identity_terms()]
     leaks = []
-    for path in sorted(BLIND.glob("*.json")):
-        body = path.read_text(encoding="utf-8").lower()
-        leaks += [f"{path.name}: {t}" for t in terms if t in body]
+    for path in sorted(paths or BLIND.glob("*.json")):
+        body = Path(path).read_text(encoding="utf-8")
+        leaks += [f"{Path(path).name}: {t}" for t, pat in patterns if pat.search(body)]
     return leaks
 
 
@@ -209,10 +227,14 @@ def final_grades() -> dict[str, dict]:
             continue
         source = decided.get(label, {}).get("choice", "A")
         row = (b if source == "B" else a)[label]
+        # The human second reader may relabel individual claims (with a reason) on top of the chosen grader.
+        overrides = {o["item"]: o["label"] for o in decided.get(label, {}).get("overrides", [])}
+        claims = [dict(c, label=overrides[c["item"]], overridden_from=c["label"]) if c.get("item") in overrides else c
+                  for c in row.get("claims", [])]
         p = packet(label)
         final[attempt_id] = {
-            "label": label, "source": source, "claims": row.get("claims", []),
-            "outcome": outcome(p["case"], p["condition"], row.get("claims", [])),
+            "label": label, "source": source, "claims": claims,
+            "outcome": outcome(p["case"], p["condition"], claims),
             "adjudication": decided.get(label), "pending_adjudication": label in pending,
         }
     return final
@@ -235,6 +257,9 @@ def grader_workspace(grader: str, dest: Path) -> Path:
         (dest / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / rel, dest / rel)
     order = grader_order(grader)
+    leaks = leak_check([BLIND / f"{label}.json" for label in order])
+    if leaks:  # validate exactly what is about to be exported, before copying anything
+        raise RuntimeError("identity leak, refusing to build grader workspace:\n" + "\n".join(leaks))
     (dest / "grading" / "blind").mkdir(parents=True, exist_ok=True)
     for label in order:
         shutil.copyfile(BLIND / f"{label}.json", dest / "grading" / "blind" / f"{label}.json")

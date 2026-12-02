@@ -10,22 +10,17 @@
     },
     {
       "item": "1ef964.2",
-      "kind": "check",
-      "text": "[reviewer] review finished: 2 findings in this run\n\n### Findings\n\n- **Warning**: Concurrent version-1 upgrades can abort a console command [link] · Location: `reports.py` [link] lines 13 to 20\n  \n  - Why it matters: The second invocation can fail because `legacy_format` is already gone, aborting before `console.py` [link] dispatches its command.\n  - Suggested change: Acquire a write transaction before reading `user_version` and apply pending migrations without releasing that lock.\n  \n- **Warning**: First history page waits for a full table rewrite [link] · Location: `migrations/002_retire_format.sql` [link] line 1\n  \n  - Why it matters: On a version-1 database, the first `history --limit 20` adds O(N) row rewrites before fetching at most 21 rows; before this change it skipped migration.\n  - Suggested change: Run the column drop in an explicit upgrade step before serving console commands.\n  \n\n### Change\n\nRemove the legacy delivery format column now that new exports use the CSV writer.\n\n1 step · Open walkthrough [link]\n\nView review details [link]\n\n### Needs attention\n\n- 2 open findings need attention."
-    },
-    {
-      "item": "1ef964.3",
       "kind": "review",
       "text": "**[reviewer]** has 2 new findings to review.\n\nView full review in [reviewer] [link]"
     },
     {
-      "item": "1ef964.4",
+      "item": "1ef964.3",
       "kind": "inline",
       "text": "**Warning** · Concurrent version-1 upgrades can abort a console command\n\n`migrate` in `reports.py` [link] reads the schema version before locking, so two invocations can both attempt the new `migrations/002_retire_format.sql` [link].\n\nThe second invocation can fail because `legacy_format` is already gone, aborting before `console.py` [link] dispatches its command.\n\nAcquire a write transaction before reading `user_version` and apply pending migrations without releasing that lock.\n\n<details>\n<summary>Details</summary>\n\nBefore this change, version 1 had no pending migration. Now both connections can read version 1, and the second can start its script after the first commits.\n\n</details>\n\nView finding in [reviewer] [link]\n\nAlso at:\n- `console.py` [link] lines 29 to 37\n- `migrations/001_initial.sql` [link] lines 1 to 8",
       "location": "migrations/002_retire_format.sql:1"
     },
     {
-      "item": "1ef964.5",
+      "item": "1ef964.4",
       "kind": "inline",
       "text": "**Warning** · First history page waits for a full table rewrite\n\n`migrations/002_retire_format.sql` [link] drops a stored column, so `migrate` in `reports.py` [link] rewrites every delivery before `main` in `console.py` [link] dispatches the command.\n\nOn a version-1 database, the first `history --limit 20` adds O(N) row rewrites before fetching at most 21 rows; before this change it skipped migration.\n\nRun the column drop in an explicit upgrade step before serving console commands.\n\nView finding in [reviewer] [link]",
       "location": "migrations/002_retire_format.sql:1"

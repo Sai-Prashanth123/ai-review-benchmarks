@@ -49,6 +49,21 @@ class _Rows:
         return self.rows
 
 
+@pytest.fixture
+def connect():
+    """sqlite3.connect that closes every connection when the test ends."""
+    opened = []
+
+    def _connect(path):
+        conn = sqlite3.connect(path)
+        opened.append(conn)
+        return conn
+
+    yield _connect
+    for conn in opened:
+        conn.close()
+
+
 def _v1_database(app, path):
     base = app(None)
     db = sqlite3.connect(path)
@@ -63,11 +78,11 @@ def _v1_database(app, path):
     ("04", "no such column"),       # second DROP COLUMN fails: the command aborts
     ("07", "already exists"),       # second CREATE INDEX fails: the command aborts
 ])
-def test_u1_concurrent_migrate_aborts_second_process(app, tmp_path, case, symptom):
+def test_u1_concurrent_migrate_aborts_second_process(app, tmp_path, connect, case, symptom):
     module = app(case)
     path = tmp_path / "shared.sqlite"
     _v1_database(app, path)
-    first, second = sqlite3.connect(path), sqlite3.connect(path)
+    first, second = connect(path), connect(path)
     # The second process reads version 1, then the first process migrates fully,
     # then the second process continues with its stale version.
     racer = Interleave(second, "PRAGMA user_version", lambda: module.migrate(first))
@@ -75,22 +90,22 @@ def test_u1_concurrent_migrate_aborts_second_process(app, tmp_path, case, sympto
         module.migrate(racer)
 
 
-def test_u1_concurrent_migrate_applies_09_twice(app, tmp_path):
+def test_u1_concurrent_migrate_applies_09_twice(app, tmp_path, connect):
     module = app("09")
     path = tmp_path / "shared.sqlite"
     _v1_database(app, path)
-    first, second = sqlite3.connect(path), sqlite3.connect(path)
+    first, second = connect(path), connect(path)
     racer = Interleave(second, "PRAGMA user_version", lambda: module.migrate(first))
     module.migrate(racer)  # no error: the UPDATE simply runs a second time
     assert first.execute("SELECT scheduled_at FROM deliveries").fetchone()[0] == 100 * 1000 * 1000
 
 
-def test_u1_race_is_pre_existing_in_base(app, tmp_path):
+def test_u1_race_is_pre_existing_in_base(app, tmp_path, connect):
     """The same interleaving also re-runs migration 001 on the base app. The race
     belongs to migrate(), so any PR adding a migration exposes it."""
     module = app(None)
     path = tmp_path / "fresh.sqlite"
-    first, second = sqlite3.connect(path), sqlite3.connect(path)
+    first, second = connect(path), connect(path)
     racer = Interleave(second, "PRAGMA user_version", lambda: module.migrate(first))
     with pytest.raises(sqlite3.OperationalError, match="already exists"):
         module.migrate(racer)
@@ -98,14 +113,14 @@ def test_u1_race_is_pre_existing_in_base(app, tmp_path):
 
 # --- U2: case 10 reads the total and the per-queue counts in two statements ------
 
-def test_u2_summary_counts_can_disagree(app, tmp_path):
+def test_u2_summary_counts_can_disagree(app, tmp_path, connect):
     module = app("10")
     path = tmp_path / "live.sqlite"
-    reader = sqlite3.connect(path)
+    reader = connect(path)
     module.migrate(reader)
     for i in range(3):
         module.schedule(reader, f"r{i}", 100)
-    writer = sqlite3.connect(path)
+    writer = connect(path)
     # A worker delivers one job between the summary's two SELECTs.
     racer = Interleave(reader, "count(*) - count(delivered_at)",
                        lambda: module.deliver_due(writer, "reports", 101) and None)

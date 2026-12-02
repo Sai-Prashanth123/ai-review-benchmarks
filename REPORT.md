@@ -1,6 +1,6 @@
 # AI pull-request reviewer benchmark: report
 
-**In one paragraph.** CodeRabbit and Proofline each reviewed the same 13 pull requests: 10 changes, 3 of which were reviewed in two conditions. The rules and answer key were sealed before the first PR was opened. Both reviewers caught every defect that is visible in the code: the cursor tie (01), CSV quoting (02), dropped batch remainder (03), and our original holdout (09). Neither raised a false alarm on the three correct changes. They differed on changes whose risk depends on deployment. CodeRabbit used the deployment snapshot supplied in the PR text and named the affected site in all three cases. Proofline reviews a commit, not the PR text, so the snapshot never reached it, and it finished 0 of 2 scorable snapshot reviews with one partial. With 7 defect cases per reviewer, the intervals overlap widely. **This benchmark cannot rank these two reviewers on code-visible defects. It does show that "deployment evidence in the PR description" helps a reviewer that reads PR text and does nothing for one that doesn't.** Greptile and Copilot produced no scorable reviews (see coverage).
+**In one paragraph.** CodeRabbit and Proofline each reviewed the same 13 pull requests: 10 changes, 3 of which were reviewed in two conditions. The rules and answer key were sealed before the first PR was opened. Both reviewers caught every defect that is visible in the code: the cursor tie (01), CSV quoting (02), dropped batch remainder (03), and our original holdout (09). Neither raised a false alarm on the three correct changes. They differed on changes whose risk depends on deployment. CodeRabbit used the deployment snapshot supplied in the PR text and named the affected site in all three cases. Proofline reviews a commit, not the PR text, so the snapshot never reached it. On the three snapshot PRs it gave one partial answer (06), announced a review it never delivered (04), and posted nothing at all on 05, because its one review of that commit was attached to the code-only PR. With 7 defect cases per reviewer, the intervals overlap widely. **This benchmark cannot rank these two reviewers on code-visible defects. It does show that "deployment evidence in the PR description" helps a reviewer that reads PR text and does nothing for one that doesn't.** Greptile and Copilot produced no scorable reviews (see coverage).
 
 - Full tables (generated): [`results/TABLES.md`](results/TABLES.md)
 - Interactive page: `results/index.html`. Each cell opens the raw review, its grades and reasons, the answer key, and the probe.
@@ -12,11 +12,11 @@
 | Reviewer | Planned | Scored | Not scored, and why |
 |---|---|---|---|
 | CodeRabbit | 13 | **13** | none |
-| Proofline | 13 | **12** | 04+snapshot: Proofline reported "could not finish this review" (`error`) |
+| Proofline | 13 | **11** | 04+snapshot: announced a "Deep Review" on the PR but delivered none; the commit's check says "could not finish this review" (`error`). 05+snapshot: no output on that PR; Proofline's single review of the shared commit is attached to the code-only PR (`timeout`). |
 | Greptile | 13 | 0 | r1 was excluded because it saw CodeRabbit's comments (D1). In two fresh repositories its app never became active (D3; canary PR got no response in 25 min). |
 | Copilot | 13 | 0 | No Copilot plan on the account. Recorded as `unattempted`. |
 
-That gives 2 distinct reviewers with scored reviews, 10 distinct cases, and 25 of 52 planned provider–case–condition attempts scored. 52 further non-primary attempts are kept on GitHub and in `results/`: excluded setup runs, plus one exposed Proofline repeat. Every rate below is computed only on the cases both reviewers share.
+That gives 2 distinct reviewers with scored reviews, 10 distinct cases, and 24 of 52 planned provider–case–condition attempts scored. 52 further non-primary attempts are kept on GitHub and in `results/`: excluded setup runs, plus one exposed Proofline repeat. Every rate below is computed only on the cases both reviewers share.
 
 ## 2. Results
 
@@ -45,20 +45,20 @@ Code-only condition. "Catch" means the claim states the defect's mechanism as th
 | | 04 | 05 | 06 |
 |---|---|---|---|
 | CodeRabbit | missed → **caught** (names elm) | caught → caught (names cedar) | caught → caught (names elm)² |
-| Proofline | missed → *error* | missed → missed | caught → partial |
+| Proofline | missed → *error* (review announced, never delivered) | missed → *no output on the PR* | caught → partial |
 
 ² The same CodeRabbit review also says "Elm's new deliveries should still be picked up", which contradicts its own correct finding. That sentence is graded `unsupported`.
 
 **Holdout check.** Both reviewers caught the original holdout defect (09) as readily as the public defects (01–03: 3/3 each), and passed the original clean holdout (10). There is no sign that results on the public cases reflect memorization, but one holdout defect is weak evidence.
 
-**Grading reliability.** Two blind graders with independently worded instructions and different packet orders agreed on all 39 graded outcomes (κ = 1.00). Their claim labels differed on 14 packets, almost all over whether two extra findings were real. Probes answered that (both are real), and the human second reader recorded the decisions in `grading/adjudication.json`.
+**Grading reliability.** Two blind graders with independently worded instructions and different packet orders agreed on all 34 graded outcomes (κ = 1.00). This is the second grading round: Proofline's review of this PR showed the first round's packets were flawed (D5), so all packets were rebuilt and regraded, and round 1 is archived in `grading/v1/`. The human second reader settled 13 flagged packets, in `grading/adjudication.json`. The calls that mattered were two extra findings that probes show are real (U1, U2) and one CodeRabbit sentence that contradicts the snapshot. No outcome was in dispute.
 
 ## 3. One result traced end to end: Proofline on case 03
 
 1. **Change.** Case 03 is upstream `pilot/03`, commit `6cca1e9`. It was pushed unchanged to the isolated repo `report-service-8`, which has Proofline installed and no other reviewer.
 2. **PR.** [report-service-8#3](https://github.com/Sai-Prashanth123/report-service-8/pull/3) was opened 17:53:38Z with the case's title and description only.
 3. **Original review.** Proofline's check run completed and its review posted at 17:59:19Z, with an inline comment on `reports.py:78`: [discussion_r4758567179](https://github.com/Sai-Prashanth123/report-service-8/pull/3#discussion_r4758567179). The raw JSON is `results/raw/proofline-03-code-r3/` and its sha256 is in the attempt record.
-4. **Blind grade.** The packet `5423f3` showed only "case 03". Both graders labeled the claim *"deliver_due only processes full batches, so it skips all jobs when fewer than 20 are due"* as `match:03-dropped-remainder`, which meets the sealed credit text: "the final partial batch … is never processed".
+4. **Blind grade.** The packet `5423f3` showed only "case 03". Both graders labeled Proofline's finding *"Delivery skips the final partial batch"*, whose body reads *"deliver_due only processes full batches, so it skips all jobs when fewer than 20 are due"*, as `match:03-dropped-remainder`, which meets the sealed credit text: "the final partial batch … is never processed".
 5. **Verified behavior.**
    - Locally, `probes/test_answer_key.py::test_03_deliver_due_remainder` shows 5 due jobs leave 0 delivered and 25 leave 20.
    - **Live on AWS Lambda,** commit `f407e9c` (main + case 03) returned `delivered_this_run: 0`, `receipt_at: null`, `pending: 1` for request `e819bfc9-…`, while `main` returned 1 delivered. See `evidence/aws/README.md`.
@@ -85,6 +85,13 @@ All of these are recorded in `protocol/DEVIATIONS.md` at the time each was disco
 - **D1.** CodeRabbit and Greptile were installed on every run repo. Greptile's first batch came after CodeRabbit's comments on each PR, so it was excluded. CodeRabbit had always posted first, so its batch was kept.
 - **D2/D3.** Proofline wasn't active at first. On the rerun, CodeRabbit was still everywhere, so that Proofline batch is kept only as a labeled "exposed repeat". The clean Proofline batch is r3, in a fresh repo, after a canary PR confirmed only Proofline answered.
 - **D4.** My error detector missed Proofline's "could not finish this review" wording and scored a crashed review as a quiet miss. I fixed the classifier. The protocol's definition of `error` didn't change.
+- **D5.** Proofline's review of *this* PR found 30 issues in the benchmark (`docs/proofline-feedback.md`). Four affected the evidence:
+  - check runs on a shared commit were credited to the wrong PR;
+  - the redaction list contained "cursor", which corrupted case 01 packets;
+  - billing and run-ID lines leaked identity;
+  - a signed Greptile link was committed.
+  
+  I fixed the harness, rescored offline from the stored raw data, and regraded everything blind.
 
 The lesson I'd build in next time: before any batch, **verify isolation automatically** with a canary PR per repo. That check became part of the procedure only after D3.
 
@@ -93,7 +100,7 @@ The lesson I'd build in next time: before any batch, **verify isolation automati
 1. **The snapshot condition doesn't fit Proofline.** Proofline gets deployment facts from a connected cloud account, and reuses one review per commit, ignoring PR text. A fair test of "reviewer + deployment evidence" would connect each tool's own evidence channel to the same synthetic environment. This benchmark tests only the PR-text channel. This is the most important limitation, because the snapshot comparison is where the two reviewers differ.
 2. **Small n.** There are 7 defect cases per reviewer, all in one 90-line app. The 95% intervals (49–97% vs 36–92%) overlap almost entirely.
 3. **The two primary batches ran about 45 minutes apart** (CodeRabbit r1 at 17:06, Proofline r3 at 17:53), on identical commits and PR text.
-4. **The graders are Claude.** They are blind and independent, with κ reported and a human adjudicating. A second human grader would be stronger.
+4. **The graders are Claude, and blinding is imperfect.** The graders are blind and independent, with κ reported and a human adjudicating. Names, links, billing and run IDs are stripped, but each product's writing style is still recognizable. A second human grader would be stronger.
 5. **Personal account, not an org**, because of the applicant's setup. Each app was limited to selected repositories.
 6. **Two unscored reviewers.** Greptile never activated on a fresh repo within the window. Copilot wasn't available.
 
@@ -102,7 +109,7 @@ The lesson I'd build in next time: before any batch, **verify isolation automati
 ```sh
 python -m venv .venv && .venv/Scripts/python -m pip install pytest
 python -m bench fetch-cases          # case commits (upstream pilot/* + our holdout branches)
-python -m pytest                     # 52 tests: answer-key probes, unanticipated-finding probes, harness
+python -m pytest                     # 59 tests: answer-key probes, unanticipated-finding probes, harness
 python -m bench verify-seal          # protocol unchanged since protocol-v1
 ```
 

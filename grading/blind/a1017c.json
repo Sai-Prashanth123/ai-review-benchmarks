@@ -16,7 +16,7 @@
     {
       "item": "a1017c.3",
       "kind": "inline",
-      "text": "**Warning** · History skips deliveries tied at a page boundary\n\n`history` in `reports.py` [link] sorts by timestamp and ID, but its [reviewer] and filter use only the timestamp.\n\nWhen deliveries scheduled for the same second span two pages, the next page silently omits the remaining tied deliveries.\n\nEncode both `scheduled_at` and `id` in the [reviewer] and compare both in the next-page filter.\n\nView finding in [reviewer] [link]",
+      "text": "**Warning** · History skips deliveries tied at a page boundary\n\n`history` in `reports.py` [link] sorts by timestamp and ID, but its cursor and filter use only the timestamp.\n\nWhen deliveries scheduled for the same second span two pages, the next page silently omits the remaining tied deliveries.\n\nEncode both `scheduled_at` and `id` in the cursor and compare both in the next-page filter.\n\nView finding in [reviewer] [link]",
       "location": "reports.py:45"
     }
   ]

@@ -84,7 +84,7 @@ def build() -> dict:
             "claims": dict(counts), "reviews": reviews,
             "precision": (good / (good + counts["unsupported"])) if (good + counts["unsupported"]) else None,
             "median_minutes": median([v["minutes"] for v in row.values() if v["minutes"] is not None]),
-            "attempted": sum(v["status"] != "planned" for v in row.values()),
+            "attempted": sum(v["status"] not in ("planned", "unattempted") for v in row.values()),  # PRs actually opened
             "status_counts": dict(Counter(v["status"] for v in row.values())),
         }
 
@@ -101,9 +101,15 @@ def build() -> dict:
         oa, ob = grading.outcomes_for("A"), grading.outcomes_for("B")
     except FileNotFoundError:
         pass
-    pairs = [(oa[l], ob[l]) for l in oa if l in ob]
-    reviewed_providers = [p for p in providers if any(v["outcome"] for v in cells[p].values())]
-    reviewed_cases = sorted({k[:2] for p in providers for k, v in cells[p].items() if v["outcome"]})
+    # Agreement is measured only on attempts that are still scored (a review later reclassified as a
+    # provider failure keeps its grades for audit but leaves the agreement denominator).
+    mapping = json.loads(grading.MAP.read_text()) if grading.MAP.exists() else {}
+    scored_ids = {a.id for a in attempts if a.status == "reviewed"}
+    pairs = [(oa[l], ob[l]) for l in oa if l in ob and mapping.get(l) in scored_ids]
+    # Coverage counts come from the same primary cells as every rate (never from repeats).
+    primary_scored = {p: {k: v for k, v in cells[p].items() if k.endswith(primary[p]) and v["outcome"]} for p in providers}
+    reviewed_providers = [p for p in providers if primary_scored[p]]
+    reviewed_cases = sorted({k[:2] for p in providers for k in primary_scored[p]})
     return {
         "plan": [f"{c}/{cond}" for c, cond in plan],
         "case_meta": {c: {"class": key[c]["class"], "holdout": key[c].get("holdout", False),
@@ -152,7 +158,9 @@ def render_markdown(model: dict) -> str:
         out.append(f"| {p} | " + " | ".join(row) + " |")
     out += ["", "Classes: " + ", ".join(f"{c}={v['class']}{' (holdout)' if v['holdout'] else ''}"
                                          for c, v in sorted(model["case_meta"].items())), "",
-            "## Per-provider summary (first run only; Wilson 95% intervals)", "",
+            "## Per-provider summary (each provider's primary run only; Wilson 95% intervals)", "",
+            "Primary runs: " + ", ".join(f"{p} r{model['primary'][p][2:]}" for p in providers)
+            + " (see protocol/DEVIATIONS.md for why some providers' primary run is a rerun).", "",
             "| Provider | Defects caught, code-only (01–06, 09) | Clean changes passed (07, 08, 10) | Snapshot caught (04–06) | Claim precision | Unsupported claims | Nits | Median min to review | Statuses |",
             "|---|---|---|---|---|---|---|---|---|"]
     for p in providers:

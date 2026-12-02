@@ -7,9 +7,10 @@ app_slugs = ["coderabbitai"]
 trigger = "auto"
 
 [settings]
-# Filled in at install time: plan, what was configurable, and what could not be controlled.
-plan = "TBD at install"
-installed_on = "only Sai-Prashanth123/report-service-2"
-learning_or_memory = "TBD"
-cross_repo_context = "TBD"
+# Recorded after the runs from what was observed; 'not verified' means we could not confirm the control.
+plan = "trial (exact tier not recorded). Its own receipt says the review 'exceeded your plan's limits and used usage-based reviews ... charged $0.00' (results/raw/coderabbit-*/issue_comments.json)"
+installed_on = "intended: only report-service-2. Observed: installed on all repositories during r1 (DEVIATIONS D1, D3); restricted to report-service-2 before Proofline r3"
+learning_or_memory = "not verified: defaults left in place; no .coderabbit.yaml in the run repo"
+cross_repo_context = "not verified; app had access to every report-service-* repo during r1"
 custom_instructions = "none"
+observed_bot = "coderabbitai[bot]; posts a summary comment, a review with inline comments, and a check run"

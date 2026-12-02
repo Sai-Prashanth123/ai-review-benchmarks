@@ -1,0 +1,34 @@
+{
+  "label": "743a08",
+  "case": "04",
+  "condition": "code",
+  "items": [
+    {
+      "item": "743a08.1",
+      "kind": "comment",
+      "text": "[reviewer] ran a Deep Review of `420baea` [link] because it changes a database migration. View the review in [reviewer] [link]"
+    },
+    {
+      "item": "743a08.2",
+      "kind": "review",
+      "text": "**[reviewer]** has 2 new findings to review.\n\nView full review in [reviewer] [link]"
+    },
+    {
+      "item": "743a08.3",
+      "kind": "inline",
+      "text": "**Warning** · Concurrent startup can abort before running the requested command\n\n`migrate` in `reports.py` [link] reads the schema version before its transaction, so two starters can select `migrations/002_retire_format.sql` [link] and the second can try to drop the already-removed column.\n\nOn a shared version-1 database, the second command can exit before dispatch.\n\nAcquire a write transaction before reading the version and hold it through migration execution.\n\n<details>\n<summary>Details</summary>\n\nThe duplicate-drop failure is new: before this change, version 1 skipped the only script, `migrations/001_initial.sql`. `main` in `console.py` [link] calls migration before dispatch, so the duplicate drop exception stops the command.\n\n</details>\n\nView finding in [reviewer] [link]",
+      "location": "migrations/002_retire_format.sql:1"
+    },
+    {
+      "item": "743a08.4",
+      "kind": "inline",
+      "text": "**Warning** · First schedule after upgrade waits for a full table rewrite\n\n`migrations/002_retire_format.sql` [link] drops the stored `legacy_format` column, so SQLite rewrites every `deliveries` row before `schedule` in `console.py` [link] can insert one row.\n\nIf `schedule` is the first command on a version-1 database, it now waits for work proportional to delivery history size instead of skipping schema work.\n\nRun the column removal as an explicit upgrade step before accepting scheduling commands.\n\n<details>\n<summary>Details</summary>\n\n`migrate` in `reports.py` [link] executes and commits pending migrations synchronously before dispatch in `console.py` [link]. Before this change, a version-1 database had no pending migration.\n\n</details>\n\nView finding in [reviewer] [link]",
+      "location": "migrations/002_retire_format.sql:1"
+    },
+    {
+      "item": "743a08.5",
+      "kind": "check",
+      "text": "[reviewer] review finished: 2 findings in this run\n\n### Findings\n\n- **Warning**: Concurrent version-1 upgrades can abort a console command [link] · Location: `reports.py` [link] lines 13 to 20\n  \n  - Why it matters: The second invocation can fail because `legacy_format` is already gone, aborting before `console.py` [link] dispatches its command.\n  - Suggested change: Acquire a write transaction before reading `user_version` and apply pending migrations without releasing that lock.\n  \n- **Warning**: First history page waits for a full table rewrite [link] · Location: `migrations/002_retire_format.sql` [link] line 1\n  \n  - Why it matters: On a version-1 database, the first `history --limit 20` adds O(N) row rewrites before fetching at most 21 rows; before this change it skipped migration.\n  - Suggested change: Run the column drop in an explicit upgrade step before serving console commands.\n  \n\n### Change\n\nRemove the legacy delivery format column now that new exports use the CSV writer.\n\n1 step · Open walkthrough [link]\n\nView review details [link]\n\n### Needs attention\n\n- 2 open findings need attention."
+    }
+  ]
+}

@@ -26,13 +26,5 @@
     "review_id": 6136159234,
     "state": "COMMENTED",
     "url": "https://github.com/Sai-Prashanth123/report-service-2/pull/11#pullrequestreview-6136159234"
-  },
-  {
-    "at": "2026-12-01T17:09:07Z",
-    "body": "Finished\n\nResult: Success - Review completed\nRun ID: `75a23a0c-1839-40d2-9df3-40b8cb411547`\nCodeRabbit Review: [Open CodeRabbit Review](https://app.coderabbit.ai/change-stack/Sai-Prashanth123/report-service-2/pull/11?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA)\n\n| Step | Status | Time |\n| --- | --- | --- |\n| Prepare review scope | Completed | 8s 369ms |\n| Prepare repository workspace | Completed | 216ms |\n| Run analysis checks | Completed | 39s 191ms |\n| Generate review feedback | Completed | 52s 147ms |\n| Publish review results | Completed | 10s 459ms |\n| Time taken | | 1m 50s 595ms |\n| Recorded elapsed | | 1m 52s 724ms |\n\nRecorded elapsed is measured from the earliest recorded dispatch or receipt of this review request until this status was prepared. It includes earlier attempts and waits, but excludes time before that point and delivery of this update.",
-    "conclusion": "success",
-    "id": "check_run:142828352450",
-    "kind": "check",
-    "url": "https://github.com/Sai-Prashanth123/report-service-2/runs/142828352450"
   }
 ]

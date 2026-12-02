@@ -1,0 +1,34 @@
+{
+  "label": "18034b",
+  "case": "04",
+  "condition": "code",
+  "items": [
+    {
+      "item": "18034b.1",
+      "kind": "comment",
+      "text": "[reviewer] ran a Deep Review of `420baea` [link] because it changes a database migration. View the review in [reviewer] [link]"
+    },
+    {
+      "item": "18034b.2",
+      "kind": "check",
+      "text": "[reviewer] review incomplete\n\n[reviewer] could not finish this review.\n\n### Change\n\n1 step · Open walkthrough [link]\n\nView review details [link]"
+    },
+    {
+      "item": "18034b.3",
+      "kind": "review",
+      "text": "**[reviewer]** has 2 new findings to review.\n\nView full review in [reviewer] [link]"
+    },
+    {
+      "item": "18034b.4",
+      "kind": "inline",
+      "text": "**Warning** · Concurrent upgrades can abort a console command\n\nIf two invocations read schema version 1, `migrate` in `reports.py` [link] can replay `migrations/002_retire_format.sql` [link] after the first invocation removes `legacy_format`.\n\nThe second invocation fails before `console.py` [link] dispatches its command.\n\nAcquire a write transaction before reading `user_version` and hold it through migration execution.\n\n<details>\n<summary>Details</summary>\n\nBefore this change, the race required a database below version 1: both invocations could attempt the non-idempotent `CREATE TABLE deliveries` in `migrations/001_initial.sql` [link]. Version-1 databases had no pending migration.\n\n</details>\n\nView finding in [reviewer] [link]\n\nAlso at:\n- `console.py` [link] lines 29 to 35",
+      "location": "migrations/002_retire_format.sql:1"
+    },
+    {
+      "item": "18034b.5",
+      "kind": "inline",
+      "text": "**Warning** · First history read waits for a full table rewrite\n\n`main` in `console.py` [link] runs `migrations/002_retire_format.sql` [link] before dispatching `history`, rewriting every `deliveries` row on a version-1 database.\n\nEven `history --limit 1` waits for work proportional to table size instead of doing no migration row I/O.\n\nRun the column drop in an explicit upgrade step outside read-only commands.\n\n<details>\n<summary>Details</summary>\n\n`migrate` in `reports.py` [link] runs pending SQL synchronously in a transaction. Before this change, version 1 had no pending migration. The new drop adds a table scan and rewrite, while `history` in `reports.py` [link] fetches at most two rows for a one-row page.\n\n</details>\n\nView finding in [reviewer] [link]",
+      "location": "migrations/002_retire_format.sql:1"
+    }
+  ]
+}

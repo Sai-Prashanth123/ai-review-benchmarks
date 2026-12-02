@@ -1,0 +1,193 @@
+sample	UNKNOWN STEP	﻿2026-12-01T16:59:08.7932498Z Current runner version: '2.338.2'
+sample	UNKNOWN STEP	2026-12-01T16:59:08.7971970Z ##[group]Runner Image Provisioner
+sample	UNKNOWN STEP	2026-12-01T16:59:08.7974195Z Hosted Compute Agent
+sample	UNKNOWN STEP	2026-12-01T16:59:08.7975290Z Version: 20261111.635
+sample	UNKNOWN STEP	2026-12-01T16:59:08.7976516Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+sample	UNKNOWN STEP	2026-12-01T16:59:08.7977820Z Build Date: 2026-11-11T01:49:01Z
+sample	UNKNOWN STEP	2026-12-01T16:59:08.7979124Z Worker ID: {abe82b5e-2a01-4282-a494-fd7e461cf688}
+sample	UNKNOWN STEP	2026-12-01T16:59:08.7980407Z Region: eastus
+sample	UNKNOWN STEP	2026-12-01T16:59:08.7981426Z Cloud: Azure
+sample	UNKNOWN STEP	2026-12-01T16:59:08.7982489Z ##[endgroup]
+sample	UNKNOWN STEP	2026-12-01T16:59:08.7985219Z ##[group]Operating System
+sample	UNKNOWN STEP	2026-12-01T16:59:08.7986386Z Ubuntu
+sample	UNKNOWN STEP	2026-12-01T16:59:08.7987417Z 26.04.1
+sample	UNKNOWN STEP	2026-12-01T16:59:08.7988271Z LTS
+sample	UNKNOWN STEP	2026-12-01T16:59:08.7989296Z ##[endgroup]
+sample	UNKNOWN STEP	2026-12-01T16:59:08.7990288Z ##[group]Runner Image
+sample	UNKNOWN STEP	2026-12-01T16:59:08.7991429Z Image: ubuntu-26.04
+sample	UNKNOWN STEP	2026-12-01T16:59:08.7992477Z Version: 20261122.9.1
+sample	UNKNOWN STEP	2026-12-01T16:59:08.7995670Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+sample	UNKNOWN STEP	2026-12-01T16:59:08.7998521Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+sample	UNKNOWN STEP	2026-12-01T16:59:08.8000407Z ##[endgroup]
+sample	UNKNOWN STEP	2026-12-01T16:59:08.8002411Z ##[group]GITHUB_TOKEN Permissions
+sample	UNKNOWN STEP	2026-12-01T16:59:08.8005836Z Contents: read
+sample	UNKNOWN STEP	2026-12-01T16:59:08.8006816Z Metadata: read
+sample	UNKNOWN STEP	2026-12-01T16:59:08.8007938Z ##[endgroup]
+sample	UNKNOWN STEP	2026-12-01T16:59:08.8011203Z Secret source: Actions
+sample	UNKNOWN STEP	2026-12-01T16:59:08.8013110Z Cache mode: write
+sample	UNKNOWN STEP	2026-12-01T16:59:08.8014973Z Prepare workflow directory
+sample	UNKNOWN STEP	2026-12-01T16:59:08.8821042Z Prepare all required actions
+sample	UNKNOWN STEP	2026-12-01T16:59:08.8901044Z Getting action download info
+sample	UNKNOWN STEP	2026-12-01T16:59:09.2077824Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+sample	UNKNOWN STEP	2026-12-01T16:59:09.3162518Z Download action repository 'aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd' (SHA:e1253824e5c10ff9df46874f81ed3ec929e19cfd)
+sample	UNKNOWN STEP	2026-12-01T16:59:09.5445003Z Complete job name: sample
+sample	UNKNOWN STEP	2026-12-01T16:59:09.6428016Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+sample	UNKNOWN STEP	2026-12-01T16:59:09.6429479Z with:
+sample	UNKNOWN STEP	2026-12-01T16:59:09.6429966Z   persist-credentials: false
+sample	UNKNOWN STEP	2026-12-01T16:59:09.6430587Z   repository: Sai-Prashanth123/ai-review-benchmarks
+sample	UNKNOWN STEP	2026-12-01T16:59:09.6435289Z   token: ***
+sample	UNKNOWN STEP	2026-12-01T16:59:09.6435748Z   ssh-strict: true
+sample	UNKNOWN STEP	2026-12-01T16:59:09.6436192Z   ssh-user: git
+sample	UNKNOWN STEP	2026-12-01T16:59:09.6436613Z   clean: true
+sample	UNKNOWN STEP	2026-12-01T16:59:09.6437070Z   sparse-checkout-cone-mode: true
+sample	UNKNOWN STEP	2026-12-01T16:59:09.6437610Z   fetch-depth: 1
+sample	UNKNOWN STEP	2026-12-01T16:59:09.6438046Z   fetch-tags: false
+sample	UNKNOWN STEP	2026-12-01T16:59:09.6438492Z   show-progress: true
+sample	UNKNOWN STEP	2026-12-01T16:59:09.6438942Z   lfs: false
+sample	UNKNOWN STEP	2026-12-01T16:59:09.6439354Z   submodules: false
+sample	UNKNOWN STEP	2026-12-01T16:59:09.6439803Z   set-safe-directory: true
+sample	UNKNOWN STEP	2026-12-01T16:59:09.6440337Z   allow-unsafe-pr-checkout: false
+sample	UNKNOWN STEP	2026-12-01T16:59:09.6441246Z env:
+sample	UNKNOWN STEP	2026-12-01T16:59:09.6441680Z   AWS_REGION: us-east-1
+sample	UNKNOWN STEP	2026-12-01T16:59:09.6442518Z   RUNTIME_ROLE: arn:aws:iam::146183084568:role/ai-review-bench-github-RuntimeRole-LD23ZwKP30c1
+sample	UNKNOWN STEP	2026-12-01T16:59:09.6443560Z   STACK: ai-review-bench
+sample	UNKNOWN STEP	2026-12-01T16:59:09.6444033Z ##[endgroup]
+sample	UNKNOWN STEP	2026-12-01T16:59:09.9710060Z Syncing repository: Sai-Prashanth123/ai-review-benchmarks
+sample	UNKNOWN STEP	2026-12-01T16:59:09.9713296Z ##[group]Getting Git version info
+sample	UNKNOWN STEP	2026-12-01T16:59:09.9714973Z Working directory is '/home/runner/work/ai-review-benchmarks/ai-review-benchmarks'
+sample	UNKNOWN STEP	2026-12-01T16:59:09.9716778Z [command]/usr/bin/git version
+sample	UNKNOWN STEP	2026-12-01T16:59:09.9785228Z git version 2.56.1
+sample	UNKNOWN STEP	2026-12-01T16:59:09.9847297Z ##[endgroup]
+sample	UNKNOWN STEP	2026-12-01T16:59:09.9857023Z Temporarily overriding HOME='/home/runner/work/_temp/7fb03f74-5214-43bb-9faf-ba9b30ae7842' before making global git config changes
+sample	UNKNOWN STEP	2026-12-01T16:59:09.9859524Z Adding repository directory to the temporary git global config as a safe directory
+sample	UNKNOWN STEP	2026-12-01T16:59:09.9862208Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ai-review-benchmarks/ai-review-benchmarks
+sample	UNKNOWN STEP	2026-12-01T16:59:09.9945624Z Deleting the contents of '/home/runner/work/ai-review-benchmarks/ai-review-benchmarks'
+sample	UNKNOWN STEP	2026-12-01T16:59:09.9965120Z ##[group]Determining repository object format
+sample	UNKNOWN STEP	2026-12-01T16:59:09.9976236Z ##[endgroup]
+sample	UNKNOWN STEP	2026-12-01T16:59:09.9984939Z ##[group]Initializing the repository
+sample	UNKNOWN STEP	2026-12-01T16:59:09.9986696Z [command]/usr/bin/git init /home/runner/work/ai-review-benchmarks/ai-review-benchmarks
+sample	UNKNOWN STEP	2026-12-01T16:59:10.0119743Z hint: Using 'master' as the name for the initial branch. This default branch name
+sample	UNKNOWN STEP	2026-12-01T16:59:10.0121583Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+sample	UNKNOWN STEP	2026-12-01T16:59:10.0124154Z hint: to use in all of your new repositories, which will suppress this warning,
+sample	UNKNOWN STEP	2026-12-01T16:59:10.0125823Z hint: call:
+sample	UNKNOWN STEP	2026-12-01T16:59:10.0126909Z hint:
+sample	UNKNOWN STEP	2026-12-01T16:59:10.0127867Z hint: 	git config --global init.defaultBranch <name>
+sample	UNKNOWN STEP	2026-12-01T16:59:10.0128963Z hint:
+sample	UNKNOWN STEP	2026-12-01T16:59:10.0130206Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+sample	UNKNOWN STEP	2026-12-01T16:59:10.0154357Z hint: 'development'. The just-created branch can be renamed via this command:
+sample	UNKNOWN STEP	2026-12-01T16:59:10.0156134Z hint:
+sample	UNKNOWN STEP	2026-12-01T16:59:10.0157037Z hint: 	git branch -m <name>
+sample	UNKNOWN STEP	2026-12-01T16:59:10.0157996Z hint:
+sample	UNKNOWN STEP	2026-12-01T16:59:10.0159133Z hint: Disable this message with "git config set advice.defaultBranchName false"
+sample	UNKNOWN STEP	2026-12-01T16:59:10.0161356Z Initialized empty Git repository in /home/runner/work/ai-review-benchmarks/ai-review-benchmarks/.git/
+sample	UNKNOWN STEP	2026-12-01T16:59:10.0166127Z [command]/usr/bin/git remote add origin https://github.com/Sai-Prashanth123/ai-review-benchmarks
+sample	UNKNOWN STEP	2026-12-01T16:59:10.0333623Z ##[endgroup]
+sample	UNKNOWN STEP	2026-12-01T16:59:10.0334964Z ##[group]Disabling automatic garbage collection
+sample	UNKNOWN STEP	2026-12-01T16:59:10.0336048Z [command]/usr/bin/git config --local gc.auto 0
+sample	UNKNOWN STEP	2026-12-01T16:59:10.0338218Z ##[endgroup]
+sample	UNKNOWN STEP	2026-12-01T16:59:10.0339530Z ##[group]Setting up auth
+sample	UNKNOWN STEP	2026-12-01T16:59:10.0340376Z Removing SSH command configuration
+sample	UNKNOWN STEP	2026-12-01T16:59:10.0342000Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+sample	UNKNOWN STEP	2026-12-01T16:59:10.0384905Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+sample	UNKNOWN STEP	2026-12-01T16:59:10.1104316Z Removing HTTP extra header
+sample	UNKNOWN STEP	2026-12-01T16:59:10.1105877Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+sample	UNKNOWN STEP	2026-12-01T16:59:10.1110370Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+sample	UNKNOWN STEP	2026-12-01T16:59:10.1555231Z Removing includeIf entries pointing to credentials config files
+sample	UNKNOWN STEP	2026-12-01T16:59:10.1561354Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+sample	UNKNOWN STEP	2026-12-01T16:59:10.1604669Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+sample	UNKNOWN STEP	2026-12-01T16:59:10.1920855Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-b9e584dd-12f6-4d6e-ab4a-9b10a1c88cae.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+sample	UNKNOWN STEP	2026-12-01T16:59:10.1973087Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/ai-review-benchmarks/ai-review-benchmarks/.git.path /home/runner/work/_temp/git-credentials-b9e584dd-12f6-4d6e-ab4a-9b10a1c88cae.config
+sample	UNKNOWN STEP	2026-12-01T16:59:10.2016032Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/ai-review-benchmarks/ai-review-benchmarks/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-b9e584dd-12f6-4d6e-ab4a-9b10a1c88cae.config
+sample	UNKNOWN STEP	2026-12-01T16:59:10.2068318Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-b9e584dd-12f6-4d6e-ab4a-9b10a1c88cae.config
+sample	UNKNOWN STEP	2026-12-01T16:59:10.2107959Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-b9e584dd-12f6-4d6e-ab4a-9b10a1c88cae.config
+sample	UNKNOWN STEP	2026-12-01T16:59:10.2146261Z ##[endgroup]
+sample	UNKNOWN STEP	2026-12-01T16:59:10.2148292Z ##[group]Fetching the repository
+sample	UNKNOWN STEP	2026-12-01T16:59:10.2158956Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +260f385d255a3f34359c89130174cb06826caf29:refs/remotes/origin/main
+sample	UNKNOWN STEP	2026-12-01T16:59:10.4692393Z From https://github.com/Sai-Prashanth123/ai-review-benchmarks
+sample	UNKNOWN STEP	2026-12-01T16:59:10.4696115Z  * [new ref]         260f385d255a3f34359c89130174cb06826caf29 -> origin/main
+sample	UNKNOWN STEP	2026-12-01T16:59:10.4706334Z [command]/usr/bin/git branch --list --remote origin/main
+sample	UNKNOWN STEP	2026-12-01T16:59:10.4740617Z   origin/main
+sample	UNKNOWN STEP	2026-12-01T16:59:10.4752726Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+sample	UNKNOWN STEP	2026-12-01T16:59:10.4783000Z 260f385d255a3f34359c89130174cb06826caf29
+sample	UNKNOWN STEP	2026-12-01T16:59:10.4794486Z ##[endgroup]
+sample	UNKNOWN STEP	2026-12-01T16:59:10.4797071Z ##[group]Determining the checkout info
+sample	UNKNOWN STEP	2026-12-01T16:59:10.4800068Z ##[endgroup]
+sample	UNKNOWN STEP	2026-12-01T16:59:10.4802004Z [command]/usr/bin/git sparse-checkout disable
+sample	UNKNOWN STEP	2026-12-01T16:59:10.4864111Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+sample	UNKNOWN STEP	2026-12-01T16:59:10.4905211Z ##[group]Checking out the ref
+sample	UNKNOWN STEP	2026-12-01T16:59:10.4908363Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+sample	UNKNOWN STEP	2026-12-01T16:59:10.5009540Z Switched to a new branch 'main'
+sample	UNKNOWN STEP	2026-12-01T16:59:10.5015510Z branch 'main' set up to track 'origin/main'.
+sample	UNKNOWN STEP	2026-12-01T16:59:10.5029929Z ##[endgroup]
+sample	UNKNOWN STEP	2026-12-01T16:59:10.5080151Z [command]/usr/bin/git log -1 --format=%H
+sample	UNKNOWN STEP	2026-12-01T16:59:10.5114795Z 260f385d255a3f34359c89130174cb06826caf29
+sample	UNKNOWN STEP	2026-12-01T16:59:10.5130399Z ##[group]Removing auth
+sample	UNKNOWN STEP	2026-12-01T16:59:10.5132769Z Removing SSH command configuration
+sample	UNKNOWN STEP	2026-12-01T16:59:10.5136982Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+sample	UNKNOWN STEP	2026-12-01T16:59:10.5180887Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+sample	UNKNOWN STEP	2026-12-01T16:59:10.5497297Z Removing HTTP extra header
+sample	UNKNOWN STEP	2026-12-01T16:59:10.5501772Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+sample	UNKNOWN STEP	2026-12-01T16:59:10.5546149Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+sample	UNKNOWN STEP	2026-12-01T16:59:10.5860080Z Removing includeIf entries pointing to credentials config files
+sample	UNKNOWN STEP	2026-12-01T16:59:10.5869116Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+sample	UNKNOWN STEP	2026-12-01T16:59:10.5901507Z includeif.gitdir:/home/runner/work/ai-review-benchmarks/ai-review-benchmarks/.git.path
+sample	UNKNOWN STEP	2026-12-01T16:59:10.5906164Z includeif.gitdir:/home/runner/work/ai-review-benchmarks/ai-review-benchmarks/.git/worktrees/*.path
+sample	UNKNOWN STEP	2026-12-01T16:59:10.5910523Z includeif.gitdir:/github/workspace/.git.path
+sample	UNKNOWN STEP	2026-12-01T16:59:10.5913944Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+sample	UNKNOWN STEP	2026-12-01T16:59:10.5922705Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/ai-review-benchmarks/ai-review-benchmarks/.git.path
+sample	UNKNOWN STEP	2026-12-01T16:59:10.5950954Z /home/runner/work/_temp/git-credentials-b9e584dd-12f6-4d6e-ab4a-9b10a1c88cae.config
+sample	UNKNOWN STEP	2026-12-01T16:59:10.5981964Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/ai-review-benchmarks/ai-review-benchmarks/.git.path /home/runner/work/_temp/git-credentials-b9e584dd-12f6-4d6e-ab4a-9b10a1c88cae.config
+sample	UNKNOWN STEP	2026-12-01T16:59:10.6043588Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/ai-review-benchmarks/ai-review-benchmarks/.git/worktrees/*.path
+sample	UNKNOWN STEP	2026-12-01T16:59:10.6056884Z /home/runner/work/_temp/git-credentials-b9e584dd-12f6-4d6e-ab4a-9b10a1c88cae.config
+sample	UNKNOWN STEP	2026-12-01T16:59:10.6080617Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/ai-review-benchmarks/ai-review-benchmarks/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-b9e584dd-12f6-4d6e-ab4a-9b10a1c88cae.config
+sample	UNKNOWN STEP	2026-12-01T16:59:10.6129740Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+sample	UNKNOWN STEP	2026-12-01T16:59:10.6165777Z /github/runner_temp/git-credentials-b9e584dd-12f6-4d6e-ab4a-9b10a1c88cae.config
+sample	UNKNOWN STEP	2026-12-01T16:59:10.6180342Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-b9e584dd-12f6-4d6e-ab4a-9b10a1c88cae.config
+sample	UNKNOWN STEP	2026-12-01T16:59:10.6220813Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+sample	UNKNOWN STEP	2026-12-01T16:59:10.6249931Z /github/runner_temp/git-credentials-b9e584dd-12f6-4d6e-ab4a-9b10a1c88cae.config
+sample	UNKNOWN STEP	2026-12-01T16:59:10.6263407Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-b9e584dd-12f6-4d6e-ab4a-9b10a1c88cae.config
+sample	UNKNOWN STEP	2026-12-01T16:59:10.6306433Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+sample	UNKNOWN STEP	2026-12-01T16:59:10.6634156Z Removing credentials config '/home/runner/work/_temp/git-credentials-b9e584dd-12f6-4d6e-ab4a-9b10a1c88cae.config'
+sample	UNKNOWN STEP	2026-12-01T16:59:10.6646543Z ##[endgroup]
+sample	UNKNOWN STEP	2026-12-01T16:59:10.7220435Z ##[group]Run aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd
+sample	UNKNOWN STEP	2026-12-01T16:59:10.7222324Z with:
+sample	UNKNOWN STEP	2026-12-01T16:59:10.7224035Z   role-to-assume: arn:aws:iam::146183084568:role/ai-review-bench-github-DeploymentRole-I4fp2dLSfYBI
+sample	UNKNOWN STEP	2026-12-01T16:59:10.7225960Z   aws-region: us-east-1
+sample	UNKNOWN STEP	2026-12-01T16:59:10.7226884Z   audience: sts.amazonaws.com
+sample	UNKNOWN STEP	2026-12-01T16:59:10.7227833Z env:
+sample	UNKNOWN STEP	2026-12-01T16:59:10.7228575Z   AWS_REGION: us-east-1
+sample	UNKNOWN STEP	2026-12-01T16:59:10.7230180Z   RUNTIME_ROLE: arn:aws:iam::146183084568:role/ai-review-bench-github-RuntimeRole-LD23ZwKP30c1
+sample	UNKNOWN STEP	2026-12-01T16:59:10.7232011Z   STACK: ai-review-bench
+sample	UNKNOWN STEP	2026-12-01T16:59:10.7232927Z ##[endgroup]
+sample	UNKNOWN STEP	2026-12-01T16:59:11.0023955Z Assuming role with OIDC
+sample	UNKNOWN STEP	2026-12-01T16:59:11.1298215Z Authenticated as assumedRoleId AROASECJQ3IMASSLLS226:GitHubActions
+sample	UNKNOWN STEP	2026-12-01T16:59:11.1814647Z ##[group]Run python3 aws/deploy.py delete --stack "$STACK" --region "$AWS_REGION"
+sample	UNKNOWN STEP	2026-12-01T16:59:11.1815710Z ^[[36;1mpython3 aws/deploy.py delete --stack "$STACK" --region "$AWS_REGION"^[[0m
+sample	UNKNOWN STEP	2026-12-01T16:59:11.1854547Z shell: /usr/bin/bash -e {0}
+sample	UNKNOWN STEP	2026-12-01T16:59:11.1855089Z env:
+sample	UNKNOWN STEP	2026-12-01T16:59:11.1855533Z   AWS_REGION: us-east-1
+sample	UNKNOWN STEP	2026-12-01T16:59:11.1856238Z   RUNTIME_ROLE: arn:aws:iam::146183084568:role/ai-review-bench-github-RuntimeRole-LD23ZwKP30c1
+sample	UNKNOWN STEP	2026-12-01T16:59:11.1857000Z   STACK: ai-review-bench
+sample	UNKNOWN STEP	2026-12-01T16:59:11.1857497Z   AWS_DEFAULT_REGION: us-east-1
+sample	UNKNOWN STEP	2026-12-01T16:59:11.1858385Z   AWS_ACCESS_KEY_ID: ***
+sample	UNKNOWN STEP	2026-12-01T16:59:11.1859002Z   AWS_SECRET_ACCESS_KEY: ***
+sample	UNKNOWN STEP	2026-12-01T16:59:11.1865589Z   AWS_SESSION_TOKEN: ***
+sample	UNKNOWN STEP	2026-12-01T16:59:11.1866099Z ##[endgroup]
+sample	UNKNOWN STEP	2026-12-01T16:59:44.2864740Z Removed ai-review-bench from us-east-1.
+sample	UNKNOWN STEP	2026-12-01T16:59:44.3153622Z Post job cleanup.
+sample	UNKNOWN STEP	2026-12-01T16:59:44.4197389Z Post job cleanup.
+sample	UNKNOWN STEP	2026-12-01T16:59:44.5362948Z [command]/usr/bin/git version
+sample	UNKNOWN STEP	2026-12-01T16:59:44.5444236Z git version 2.56.1
+sample	UNKNOWN STEP	2026-12-01T16:59:44.5544469Z Temporarily overriding HOME='/home/runner/work/_temp/674aaeb6-a9e8-45b8-8f8d-15dde7f08e08' before making global git config changes
+sample	UNKNOWN STEP	2026-12-01T16:59:44.5564225Z Adding repository directory to the temporary git global config as a safe directory
+sample	UNKNOWN STEP	2026-12-01T16:59:44.5577336Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ai-review-benchmarks/ai-review-benchmarks
+sample	UNKNOWN STEP	2026-12-01T16:59:44.5625397Z Removing SSH command configuration
+sample	UNKNOWN STEP	2026-12-01T16:59:44.5638767Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+sample	UNKNOWN STEP	2026-12-01T16:59:44.5641618Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+sample	UNKNOWN STEP	2026-12-01T16:59:44.6243947Z Removing HTTP extra header
+sample	UNKNOWN STEP	2026-12-01T16:59:44.6245248Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+sample	UNKNOWN STEP	2026-12-01T16:59:44.6365391Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+sample	UNKNOWN STEP	2026-12-01T16:59:44.7185138Z Removing includeIf entries pointing to credentials config files
+sample	UNKNOWN STEP	2026-12-01T16:59:44.7204190Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+sample	UNKNOWN STEP	2026-12-01T16:59:44.7226826Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+sample	UNKNOWN STEP	2026-12-01T16:59:44.7736624Z Cleaning up orphan processes

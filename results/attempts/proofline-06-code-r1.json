@@ -10,7 +10,9 @@
   "id": "proofline-06-code-r1",
   "notes": [
     "unrecognized bot on PR: coderabbitai[bot]",
-    "unrecognized bot on PR: greptile-apps[bot]"
+    "unrecognized bot on PR: greptile-apps[bot]",
+    "raw files: signed action links redacted (sha256 recomputed after redaction)",
+    "status restored to excluded (D1-D3); an earlier collect had reopened it as timeout"
   ],
   "opened_at": "2026-12-01T17:02:25Z",
   "pr_number": 6,
@@ -18,7 +20,7 @@
   "provider": "proofline",
   "raw_sha256": {
     "check_runs": "3d362a16791209ae0e2c248c8a3f9437ab5be841f630d09efdffc44d24becae8",
-    "issue_comments": "fb45da103b01335c0f05cf23b85970c20296c76ad1d214dd832ca92e246b7e28",
+    "issue_comments": "698c280e456bd52753da73d03dd803eea4fdacffbbeec0ab6eea34e2c7c95845",
     "pull": "2fba6e359bc2edcd4bca11cab6f05905902cbd93a752af846251859244fce28a",
     "review_comments": "cd12c854c22795bab927ac53c523aa5d5278848076fb272555481f663437bc09",
     "reviews": "2cbf9f15962bf9c372559e547ca3fd2047a17467e5758c833ff94f9de6b905fa",
@@ -26,6 +28,6 @@
   },
   "repeat": 1,
   "repo": "Sai-Prashanth123/report-service-1",
-  "status": "open",
+  "status": "excluded",
   "triggered_at": "2026-12-01T17:02:25Z"
 }

@@ -26,7 +26,7 @@ def cohen_kappa(pairs: list[tuple[str, str]]) -> float | None:
     ca, cb = Counter(a for a, _ in pairs), Counter(b for _, b in pairs)
     expected = sum(ca[k] * cb[k] for k in set(ca) | set(cb)) / (n * n)
     if expected == 1:
-        return 1.0 if observed == 1 else None
+        return None  # both graders used one category: chance-corrected agreement is undefined
     return (observed - expected) / (1 - expected)
 
 

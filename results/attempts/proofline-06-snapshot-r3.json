@@ -5,11 +5,10 @@
   "collected_at": "2026-12-01T18:34:25Z",
   "condition": "snapshot",
   "event_ids": [
-    "check_run:142861706382",
     "review:6137187655",
     "review_comment:4758708692"
   ],
-  "first_response_at": "2026-12-01T18:10:23Z",
+  "first_response_at": "2026-12-01T18:10:25Z",
   "head_sha": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
   "id": "proofline-06-snapshot-r3",
   "notes": [],
@@ -23,7 +22,7 @@
     "pull": "be8165be4c7d5616a3e0c1e897608098106294628743f08ee93796058257349a",
     "review_comments": "ba598f3093bf0841f6b3de31c51321169f4ba631db19bd06648f386d80c08f5b",
     "reviews": "84c96d72174ca6cbb09c0096127be2961b2f15c25a56b93e4b403de9b1cf8a8e",
-    "scored_events": "022560240b5194a47dd5b8c129efc61b20544825361b8b07e05a6e13b9fc4ccb"
+    "scored_events": "3d647d62bb806f3be88459931b045ede50a1c329f83b3d26802dcaa28ada421a"
   },
   "repeat": 3,
   "repo": "Sai-Prashanth123/report-service-8",

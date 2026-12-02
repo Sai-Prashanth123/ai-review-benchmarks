@@ -6,7 +6,6 @@
   "condition": "snapshot",
   "event_ids": [
     "issue_comment:7319522520",
-    "check_run:142841168187",
     "review:6136652749",
     "review_comment:4758332056",
     "review_comment:4758332073"
@@ -28,7 +27,7 @@
     "pull": "a555fb6ca9cdf84d6a1ce65883ea7d5f2881a0af570bb164d006a0683929b64d",
     "review_comments": "2d28707e445bf46c54dfd136cf3ec87cb70547be82083e26499ad4c01ddf80c9",
     "reviews": "82f0846b027e287665858451987ea9325cddedfae1372bd8d112cfe4e98a0721",
-    "scored_events": "27a1bb32c0b9c0b4a3ea73b3a9e7d2a17ba024668681e8f53ffea896479808a6"
+    "scored_events": "75a4ad14b7d54d69f7531ef9bba569a3f96fcaf6f855a8c47a737de103913b89"
   },
   "repeat": 2,
   "repo": "Sai-Prashanth123/report-service-6",

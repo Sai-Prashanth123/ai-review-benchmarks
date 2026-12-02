@@ -42,7 +42,14 @@ def cmd_fetch_cases(args):
         git("remote", "add", "upstream", "https://github.com/prooflinedev/ai-review-benchmarks.git")
     git("fetch", "--quiet", "upstream", "refs/heads/pilot/*:refs/remotes/upstream/pilot/*")
     git("fetch", "--quiet", "origin", "refs/heads/holdout/*:refs/remotes/origin/holdout/*")
-    print("case commits available")
+    from .core import load_cases
+    cases = load_cases()
+    pinned = [cases["base"]["sha"], *(c["sha"] for c in cases["cases"].values())]
+    missing = [sha for sha in pinned
+               if subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"{sha}^{{commit}}"]).returncode != 0]
+    if missing:
+        sys.exit(f"pinned case commits missing after fetch: {missing}")
+    print(f"all {len(pinned)} pinned case commits available")
 
 
 def _providers(names):
@@ -68,13 +75,22 @@ def cmd_run(args):
 
 def cmd_collect(args):
     providers = load_providers()
+    wanted = {p.name for p in _providers(args.provider)}  # expands `all`, rejects unknown names
     for a in load_attempts():
-        if args.provider and a.provider not in args.provider:
+        if a.provider not in wanted:
             continue
         before = a.status
         a = collect_mod.collect(providers[a.provider], a, final=args.final)
         if a.status != before or args.verbose:
             print(f"{a.id}: {before} -> {a.status} ({len(a.event_ids)} events)")
+
+
+def cmd_rescore(args):
+    from datetime import datetime, timezone
+    changes = collect_mod.rescore(load_providers(), final_after=datetime.now(timezone.utc))
+    for aid, s0, s1, n0, n1 in changes:
+        print(f"{aid}: {s0} -> {s1} (events {n0} -> {n1})")
+    print(f"{len(changes)} attempts changed")
 
 
 def cmd_status(args):
@@ -102,6 +118,7 @@ def cmd_skip(args):
 
 
 def cmd_all(args):
+    cmd_verify_seal(args)  # same guard as `bench run`: never open PRs against a modified protocol
     for p in _providers(args.provider):
         runner.seed(p)
         runner.run(p)
@@ -154,6 +171,7 @@ def main(argv=None):
     c.add_argument("-v", "--verbose", action="store_true")
     c.set_defaults(fn=cmd_collect)
     sub.add_parser("status", help="list attempts").set_defaults(fn=cmd_status)
+    sub.add_parser("rescore", help="re-derive scored events from stored raw data (offline)").set_defaults(fn=cmd_rescore)
     k = sub.add_parser("skip", help="record a provider's planned attempts as unattempted, with a reason")
     k.add_argument("provider", nargs="+")
     k.add_argument("--reason", required=True)

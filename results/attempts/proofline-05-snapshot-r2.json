@@ -4,10 +4,8 @@
   "case": "05",
   "collected_at": "2026-12-01T18:33:56Z",
   "condition": "snapshot",
-  "event_ids": [
-    "check_run:142841202951"
-  ],
-  "first_response_at": "2026-12-01T17:37:07Z",
+  "event_ids": [],
+  "first_response_at": null,
   "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
   "id": "proofline-05-snapshot-r2",
   "notes": [
@@ -24,10 +22,10 @@
     "pull": "119ab6b0a32005174d001e66d0a1d41e5a06bdd102fb55f51eee9ec9b53fe715",
     "review_comments": "34c2ac6ffe9468e6fe14ca5a4039564477ed022559895aace1c2e75ce70db077",
     "reviews": "a018752aec7b0985c19230772eb713e5e097ab33eff15ff188302277371bf29c",
-    "scored_events": "ea6638a35b6ba6ae70e9e6cebd3f7aa05b9105d4f8ce99db14f85ba1b6489e2f"
+    "scored_events": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
   },
   "repeat": 2,
   "repo": "Sai-Prashanth123/report-service-6",
-  "status": "reviewed",
+  "status": "timeout",
   "triggered_at": "2026-12-01T17:25:11Z"
 }

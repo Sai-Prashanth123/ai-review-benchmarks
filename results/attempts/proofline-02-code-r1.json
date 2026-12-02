@@ -11,7 +11,8 @@
   "notes": [
     "unrecognized bot on PR: coderabbitai[bot]",
     "unrecognized bot on PR: greptile-apps[bot]",
-    "excluded (setup deviation D2): Proofline app was not active on report-service-1; no output; CodeRabbit and Greptile reviewed this PR instead (0 Proofline events)"
+    "excluded (setup deviation D2): Proofline app was not active on report-service-1; no output; CodeRabbit and Greptile reviewed this PR instead (0 Proofline events)",
+    "raw files: signed action links redacted (sha256 recomputed after redaction)"
   ],
   "opened_at": "2026-12-01T17:01:05Z",
   "pr_number": 2,
@@ -19,7 +20,7 @@
   "provider": "proofline",
   "raw_sha256": {
     "check_runs": "620d8c7a7bd3c225aa133a157bc08bf4b77294c9a036814b058ff50d21f692be",
-    "issue_comments": "cd6964575bfe0264b67fac4561d30d6e4b99440ddfd06b16277382172644b360",
+    "issue_comments": "6483e618645c2b41f3715823f68181be6515ea875c9ace0796fc55082f65126e",
     "pull": "4ef743cd9df15aabc802c3df9ad3a1fde1f284afe14660395df39924b7281f36",
     "review_comments": "7ab5d4172acb86d06b313125a4031b786646765579146ae58b99ba35cd1717bf",
     "reviews": "cc52786bc6bc64ef56169c6d3037fae0688cef8a934acd2068f66637e482d63c",

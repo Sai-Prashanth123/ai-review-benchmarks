@@ -15,7 +15,8 @@
   "id": "greptile-06-code-r1",
   "notes": [
     "unrecognized bot on PR: coderabbitai[bot]",
-    "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR"
+    "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR",
+    "raw files: signed action links redacted (sha256 recomputed after redaction)"
   ],
   "opened_at": "2026-12-01T17:08:08Z",
   "pr_number": 6,
@@ -23,7 +24,7 @@
   "provider": "greptile",
   "raw_sha256": {
     "check_runs": "9ed5cf2152f2d9bd8a1456a5810ea9d9a6965742a3674445a50c1a80ca4ac6d7",
-    "issue_comments": "5f86e3fe0077bc8cfea09503e54e698abb9bc9a4c816959ad5787679cb072f40",
+    "issue_comments": "498c10bf9abb4349840d470fbc616ed458e92625e49481415e79ee0e8d397103",
     "pull": "7ddc137802c081947aeb595c72da7bcecb372bd1451ae35c9cb6d809bb5c8eb9",
     "review_comments": "f125714e1e269accd4a14532d032b3e5b28f27beff6ab7c72fb7050c28f7a6d0",
     "reviews": "641fa62be789766502a42be06da804a0f12a683bbb76dd026e36543e39ab67ea",

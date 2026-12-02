@@ -101,12 +101,19 @@ def run(provider: Provider, cases_filter=None, condition_filter=None, repeat: in
             id=aid, provider=provider.name, case=case, condition=condition, repeat=repeat,
             repo=provider.repo, branch=branch_name(case, condition, repeat),
             base_sha=base, head_sha=cases["cases"][case]["sha"])
+        if attempt.repo != provider.repo:
+            # The provider was moved to a new repository after this attempt ran. Resuming would pair the
+            # saved PR number with the wrong repository; a rerun belongs under a new repeat number.
+            raise RuntimeError(f"{aid} ran in {attempt.repo}, provider now uses {provider.repo}; use --repeat N")
         if dry_run:
             print(f"[dry-run] {aid}: {attempt.status} pr={attempt.pr_number}")
             continue
         if attempt.pr_number is None:
-            if remote_branch_sha(provider, attempt.branch) is None:
+            remote = remote_branch_sha(provider, attempt.branch)
+            if remote is None:
                 push_ref(provider, attempt.head_sha, attempt.branch)
+            elif remote != attempt.head_sha:  # never open a PR for a stale branch
+                raise RuntimeError(f"{aid}: remote {attempt.branch} is {remote}, expected {attempt.head_sha}")
             existing = find_pr(provider, attempt.branch)  # recovers a PR opened before a crash
             if existing is None:
                 title, body = pr_body(case, condition)

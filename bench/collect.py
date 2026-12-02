@@ -13,18 +13,27 @@ import json
 import re
 from datetime import datetime, timezone
 
-from .core import RAW, REVIEW_WINDOW_SECONDS, Attempt, Provider, api, now_iso, parse_ts
+from .core import RAW, REVIEW_WINDOW_SECONDS, Attempt, Provider, api, load_attempts, now_iso, parse_ts
 
 QUOTA_PATTERN = re.compile(
     r"(quota|rate.?limit|limit (has been )?reached|out of (review )?credits|insufficient credits|"
     r"trial (has )?(expired|ended)|upgrade (your|to)|usage limit|billing)", re.I)
+STATUS_NOTICE = re.compile(r"(deep-review-announcement|ran a Deep Review of)", re.I)
 ERROR_PATTERN = re.compile(r"(failed to review|review failed|encountered an error|something went wrong|could not finish this review|review incomplete)", re.I)
+
+
+# Signed action links (e.g. a reviewer's one-click "retrigger" URL) are credentials, not evidence.
+SIGNED = re.compile(r"((?:[?&]|&amp;)(?:sig|signature|token|hmac)=)[^&\s\"')\\]+", re.I)
+
+
+def redact(text: str) -> str:
+    return SIGNED.sub(r"\1REDACTED", text)
 
 
 def _dump(attempt: Attempt, name: str, payload) -> None:
     folder = RAW / attempt.id
     folder.mkdir(parents=True, exist_ok=True)
-    data = json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+    data = redact(json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False)) + "\n"
     (folder / f"{name}.json").write_text(data, encoding="utf-8")
     attempt.raw_sha256[name] = hashlib.sha256(data.encode("utf-8")).hexdigest()
 
@@ -42,7 +51,8 @@ def fetch(provider: Provider, attempt: Attempt) -> dict:
     }
 
 
-def provider_events(provider: Provider, raw: dict, pr_number: int | None = None) -> list[dict]:
+def provider_events(provider: Provider, raw: dict, pr_number: int | None = None,
+                    head_sha: str | None = None) -> list[dict]:
     """Flatten the provider's own output into timestamped events with stable ids."""
     logins = {login.lower() for login in provider.bot_logins}
     slugs = {slug.lower() for slug in provider.app_slugs}
@@ -52,11 +62,15 @@ def provider_events(provider: Provider, raw: dict, pr_number: int | None = None)
 
     events = []
     for r in raw["reviews"]:
+        if head_sha and r.get("commit_id") and r["commit_id"] != head_sha:
+            continue  # a review of a different revision
         if mine(r.get("user")) and r.get("submitted_at"):
             events.append({"id": f"review:{r['id']}", "kind": "review", "at": r["submitted_at"],
                            "body": r.get("body") or "", "url": r.get("html_url"), "review_id": r["id"],
                            "state": r.get("state")})
     for c in raw["review_comments"]:
+        if head_sha and (c.get("original_commit_id") or c.get("commit_id")) not in (None, head_sha):
+            continue
         if mine(c.get("user")):
             events.append({"id": f"review_comment:{c['id']}", "kind": "inline", "at": c["created_at"],
                            "body": c.get("body") or "", "url": c.get("html_url"), "path": c.get("path"),
@@ -111,6 +125,8 @@ def classify(attempt: Attempt, events: list[dict], now: datetime | None = None) 
             return "quota_stop"
         if ERROR_PATTERN.search(text) and not any(e["kind"] == "inline" for e in events):
             return "error"
+        if all(STATUS_NOTICE.search(e["body"]) for e in events):
+            return "error"  # the provider announced a review on this PR but delivered nothing
         return "reviewed"
     start = parse_ts(attempt.triggered_at or attempt.opened_at)
     if (now - start).total_seconds() > REVIEW_WINDOW_SECONDS:
@@ -132,7 +148,15 @@ def collect(provider: Provider, attempt: Attempt, final=False) -> Attempt:
     raw = fetch(provider, attempt)
     for name, payload in raw.items():
         _dump(attempt, name, payload)
-    events = provider_events(provider, raw, attempt.pr_number)
+    head_now = (raw.get("pull") or {}).get("head", {}).get("sha")
+    if head_now and head_now != attempt.head_sha:
+        note = f"PR head moved to {head_now}; PR-level comments are ambiguous, attempt invalid"
+        if note not in attempt.notes:
+            attempt.notes.append(note)
+        attempt.status = "error"
+        attempt.collected_at = now_iso(); attempt.save()
+        return attempt
+    events = provider_events(provider, raw, attempt.pr_number, attempt.head_sha)
     scored = scored_events(attempt, events)
     _dump(attempt, "scored_events", scored)
     attempt.event_ids = [e["id"] for e in scored]
@@ -146,3 +170,43 @@ def collect(provider: Provider, attempt: Attempt, final=False) -> Attempt:
     attempt.collected_at = now_iso()
     attempt.save()
     return attempt
+
+
+def rescore(providers: dict, final_after=None) -> list[tuple[str, str, str, int, int]]:
+    """Re-derive scored events and status for every collected attempt from the raw files already on disk.
+
+    No network calls: this is how a fix to attribution rules is applied to frozen evidence. Raw files
+    are rewritten only to redact signed links; their new sha256 is recorded with a note.
+    """
+    changes = []
+    for attempt in load_attempts():
+        folder = RAW / attempt.id
+        if attempt.pr_number is None or not (folder / "pull.json").exists():
+            continue
+        raw = {}
+        for name in ("pull", "reviews", "review_comments", "issue_comments", "check_runs"):
+            path = folder / f"{name}.json"
+            text = path.read_text(encoding="utf-8")
+            clean = redact(text)
+            if clean != text:
+                path.write_text(clean, encoding="utf-8")
+                attempt.raw_sha256[name] = hashlib.sha256(clean.encode("utf-8")).hexdigest()
+                note = "raw files: signed action links redacted (sha256 recomputed after redaction)"
+                if note not in attempt.notes:
+                    attempt.notes.append(note)
+            raw[name] = json.loads(clean)
+        if attempt.status in ("excluded", "unattempted"):
+            attempt.save()
+            continue
+        before_status, before_n = attempt.status, len(attempt.event_ids)
+        events = provider_events(providers[attempt.provider], raw, attempt.pr_number, attempt.head_sha)
+        scored = scored_events(attempt, events)
+        _dump(attempt, "scored_events", scored)
+        attempt.event_ids = [e["id"] for e in scored]
+        attempt.first_response_at = scored[0]["at"] if scored else None
+        status = classify(attempt, scored, now=final_after)
+        attempt.status = "timeout" if status == "open" else status
+        if (attempt.status, len(attempt.event_ids)) != (before_status, before_n):
+            changes.append((attempt.id, before_status, attempt.status, before_n, len(attempt.event_ids)))
+        attempt.save()
+    return changes

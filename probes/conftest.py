@@ -33,7 +33,7 @@ def load_app(tmp_path, case=None):
     """Materialize reports.py + migrations at the case (or base) commit and import it."""
     sha = CASES["base"]["sha"] if case is None else CASES["cases"][case]["sha"]
     _ensure_commit(sha)
-    app = tmp_path / f"app_{case or 'base'}"
+    app = tmp_path / f"app_{case or 'base'}_{uuid.uuid4().hex[:8]}"  # unique: a test may load a case twice
     (app / "migrations").mkdir(parents=True)
     (app / "reports.py").write_text(_git("show", f"{sha}:reports.py"), encoding="utf-8")
     for path in _git("ls-tree", "-r", "--name-only", sha, "migrations/").split():

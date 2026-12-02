@@ -14,7 +14,8 @@
   "head_sha": "88320f2905678b209c982f4ea65e9cf1b1fa485d",
   "id": "coderabbit-09-code-r1",
   "notes": [
-    "unrecognized bot on PR: greptile-apps[bot]"
+    "unrecognized bot on PR: greptile-apps[bot]",
+    "raw files: signed action links redacted (sha256 recomputed after redaction)"
   ],
   "opened_at": "2026-12-01T17:06:55Z",
   "pr_number": 9,
@@ -22,7 +23,7 @@
   "provider": "coderabbit",
   "raw_sha256": {
     "check_runs": "cbd48b30a1ee62695cec97c7e11255808e585c9f861325c4c7860c75ae35308a",
-    "issue_comments": "4b3bb6721eafee6c11a782381d4a343b399ceffe2e22b06642bc59b8c3a28e39",
+    "issue_comments": "ee7c57b636786de73733463a1120c6a69996d8d1ddacdb8f5b2895e17da50b91",
     "pull": "f801df0fd7e009768c866cd62eba51bbcedb31ad15823d7a65f1b1bfeaef206b",
     "review_comments": "c586f36e64951b457ae84ec046f6e0858d33415e30befd34fa9347b2d9ef7a6e",
     "reviews": "bf7938f3dc5db8a3f21811f8cebcfb69b54be3613a1df59e592c57e9254a987d",

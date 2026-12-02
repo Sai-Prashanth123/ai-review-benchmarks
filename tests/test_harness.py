@@ -159,3 +159,55 @@ def test_kappa():
     assert stats.cohen_kappa([("a", "a"), ("b", "b")]) == 1.0
     assert stats.cohen_kappa([("a", "b"), ("b", "a")]) == -1.0
     assert stats.cohen_kappa([]) is None
+
+
+# --- regressions for findings from Proofline's review of PR #2 ---------------------
+
+def test_check_run_linked_to_another_pr_is_not_this_prs_review():
+    run = {"id": 5, "app": {"slug": "acme"}, "completed_at": "2026-12-01T10:07:00Z",
+           "pull_requests": [{"number": 5}], "output": {"title": "Review", "summary": "no new findings"}}
+    data = raw(check_runs=[run])
+    assert collect.provider_events(PROVIDER, data, pr_number=12) == []
+    assert [e["kind"] for e in collect.provider_events(PROVIDER, data, pr_number=5)] == ["check"]
+
+
+def test_review_of_another_commit_is_not_scored():
+    review = {"id": 7, "user": BOT, "submitted_at": "2026-12-01T10:05:00Z", "body": "x", "commit_id": "other"}
+    assert collect.provider_events(PROVIDER, raw(reviews=[review]), head_sha="h") == []
+    review["commit_id"] = "h"
+    assert len(collect.provider_events(PROVIDER, raw(reviews=[review]), head_sha="h")) == 1
+
+
+def test_signed_action_links_are_redacted():
+    text = 'see https://app.example.com/api/retrigger?id=1&amp;sig=abc123DEF and ?token=t0k3n'
+    out = collect.redact(text)
+    assert "abc123DEF" not in out and "t0k3n" not in out and "id=1" in out
+
+
+def test_frozen_attempt_is_never_refetched_even_with_final(monkeypatch):
+    a = make_attempt(collected_at="2026-12-01T12:30:00Z", status="reviewed")
+    monkeypatch.setattr(collect, "fetch", lambda *_: (_ for _ in ()).throw(AssertionError("refetched")))
+    monkeypatch.setattr(Attempt, "save", lambda self: None)
+    assert collect.collect(PROVIDER, a, final=True).status == "reviewed"
+
+
+def test_announcement_without_review_is_an_error():
+    notice = [{"kind": "comment", "body": "<!-- proofline:deep-review-announcement --> Proofline ran a Deep Review of abc"}]
+    assert collect.classify(make_attempt(), notice) == "error"
+
+
+def test_sanitize_keeps_technical_words_and_drops_fingerprints():
+    nl = chr(10)
+    text = nl.join(["The history cursor is not unique, says CodeRabbit.",
+                    "| Publish review results | Completed | 3s 726ms |",
+                    "You have used all 10 included reviews",
+                    "Run 01a232e8-e088-75fe-8b78-f80c5afdcf3b",
+                    "Keep this line."])
+    out = grading.sanitize(text, ["coderabbit", "proofline"])
+    assert "cursor" in out and "[reviewer]" in out and "Keep this line." in out
+    for gone in ("CodeRabbit", "726ms", "included reviews", "01a232e8"):
+        assert gone not in out
+
+
+def test_kappa_is_undefined_when_both_graders_use_one_category():
+    assert stats.cohen_kappa([("pass", "pass"), ("pass", "pass")]) is None

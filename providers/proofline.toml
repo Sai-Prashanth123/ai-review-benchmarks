@@ -10,9 +10,10 @@ app_slugs = ["proofline", "proofline-sh", "prooflinedev"]
 trigger = "auto"
 
 [settings]
-# Filled in at install time: plan, what was configurable, and what could not be controlled.
-plan = "TBD at install"
-installed_on = "only Sai-Prashanth123/report-service-8"
-learning_or_memory = "TBD"
-cross_repo_context = "TBD"
+# Recorded after the runs from what was observed; 'not verified' means we could not confirm the control.
+plan = "free first month of hosted review (proofline.sh/free-code-review); GitHub App 'ProoflineDev'"
+installed_on = "r3: only report-service-8 (verified with a canary PR: no other bot answered). Later also ai-review-benchmarks, for the submission PR"
+learning_or_memory = "not exposed in settings that we saw; not verified"
+cross_repo_context = "no cloud account connected, so no deployment evidence was available to Proofline"
 custom_instructions = "none"
+observed_bot = "prooflinedev[bot] / app slug prooflinedev; one review per commit, reused across PRs that share a head commit (DEVIATIONS D4)"

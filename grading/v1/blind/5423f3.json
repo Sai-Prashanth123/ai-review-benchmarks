@@ -1,0 +1,23 @@
+{
+  "label": "5423f3",
+  "case": "03",
+  "condition": "code",
+  "items": [
+    {
+      "item": "5423f3.1",
+      "kind": "check",
+      "text": "[reviewer] review finished: 1 finding in this run\n\n### Findings\n\n- **Warning**: Delivery skips the final partial batch [link] · Location: `reports.py` [link] lines 68 to 89\n\n### Change\n\n1 step · Open walkthrough [link]\n\nView review details [link]\n\n### Needs attention\n\n- 1 open finding needs attention."
+    },
+    {
+      "item": "5423f3.2",
+      "kind": "review",
+      "text": "**[reviewer]** has 1 new finding to review.\n\nView full review in [reviewer] [link]"
+    },
+    {
+      "item": "5423f3.3",
+      "kind": "inline",
+      "text": "**Warning** · Delivery skips the final partial batch\n\n`deliver_due` in `reports.py` [link] only processes full batches, so it skips all jobs when fewer than 20 are due.\n\nSkipped jobs stay pending, and `main` in `console.py` [link] prints a count that excludes them.\n\nUse `len(jobs)` as the range stop so the existing slice includes the final partial batch.\n\nView finding in [reviewer] [link]",
+      "location": "reports.py:78"
+    }
+  ]
+}

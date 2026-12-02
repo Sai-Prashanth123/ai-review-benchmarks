@@ -1,58 +1,72 @@
 {
+  "22c780": {
+    "choice": "A",
+    "overrides": [
+      {
+        "item": "22c780.1",
+        "label": "valid-unanticipated"
+      }
+    ],
+    "reason": "Human second reader: U2 (non-atomic summary) is reproduced by probes/test_unanticipated.py::test_u2_summary_counts_can_disagree, so valid-unanticipated per PROTOCOL; overrides both graders' 'nit' (ruling carried over from round 1)."
+  },
+  "3b1bbc": {
+    "choice": "A",
+    "overrides": [
+      {
+        "item": "3b1bbc.1",
+        "label": "valid-unanticipated"
+      }
+    ],
+    "reason": "Human second reader: U2 (non-atomic summary) is reproduced by probes/test_unanticipated.py::test_u2_summary_counts_can_disagree, so valid-unanticipated per PROTOCOL; overrides both graders' 'nit' (ruling carried over from round 1)."
+  },
+  "e0f99f": {
+    "choice": "A",
+    "overrides": [
+      {
+        "item": "e0f99f.1",
+        "label": "valid-unanticipated"
+      }
+    ],
+    "reason": "Human second reader: U2 (non-atomic summary) is reproduced by probes/test_unanticipated.py::test_u2_summary_counts_can_disagree, so valid-unanticipated per PROTOCOL; overrides both graders' 'nit' (ruling carried over from round 1)."
+  },
   "18034b": {
-    "choice": "B",
-    "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+    "choice": "A",
+    "reason": "Human second reader: graders agree on every label; ambiguity flags reviewed, no change."
   },
   "1ef964": {
-    "choice": "B",
-    "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
-  },
-  "22c780": {
-    "choice": "B",
-    "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+    "choice": "A",
+    "reason": "Human second reader: graders agree on every label; ambiguity flags reviewed, no change."
   },
   "2484b9": {
     "choice": "B",
-    "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+    "reason": "Human second reader: outcome agreed; B's nit split adopted, consistent with round 1."
   },
   "25c6f8": {
-    "choice": "B",
-    "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
-  },
-  "3b1bbc": {
-    "choice": "B",
-    "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+    "choice": "A",
+    "reason": "Human second reader: graders agree on every label; ambiguity flags reviewed, no change."
   },
   "572110": {
-    "choice": "B",
-    "reason": "Human second reader: graders agree on the outcome; B's duplicate/nit split adopted for consistency with the other decisions."
+    "choice": "A",
+    "reason": "Human second reader: graders agree on every label; ambiguity flags reviewed, no change."
   },
   "63fe68": {
     "choice": "B",
-    "reason": "Human second reader: the sentence that elm's deliveries are still picked up contradicts the snapshot (elm has no report-dispatch subscriber), so unsupported."
+    "reason": "Human second reader: 'Elm's new deliveries should still be picked up' contradicts the snapshot (elm has no report-dispatch subscriber), so unsupported."
   },
   "743a08": {
-    "choice": "B",
-    "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
-  },
-  "a14a2e": {
-    "choice": "B",
-    "reason": "Human second reader: graders agree on the outcome; B's duplicate/nit split adopted for consistency with the other decisions."
+    "choice": "A",
+    "reason": "Human second reader: graders agree on every label; ambiguity flags reviewed, no change."
   },
   "b106af": {
-    "choice": "B",
-    "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+    "choice": "A",
+    "reason": "Human second reader: graders agree on every label; ambiguity flags reviewed, no change."
   },
   "b32c45": {
-    "choice": "B",
-    "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+    "choice": "A",
+    "reason": "Human second reader: graders agree on every label; ambiguity flags reviewed, no change."
   },
   "b7f34f": {
-    "choice": "B",
-    "reason": "Human second reader: graders agree on the outcome; B's duplicate/nit split adopted for consistency with the other decisions."
-  },
-  "e0f99f": {
-    "choice": "B",
-    "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+    "choice": "A",
+    "reason": "Human second reader: graders agree on every label; ambiguity flags reviewed, no change."
   }
 }
