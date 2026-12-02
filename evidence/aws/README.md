@@ -28,5 +28,5 @@ The same function was deployed from the CLI at two probe commits. Each is `main`
 
 Files: `live-case-03-verify.txt`, `live-case-03-invoke.json`, `live-case-09-verify.txt`, `live-case-09-invoke.json`.
 
-## Still in the account
-- The IAM OIDC provider `token.actions.githubusercontent.com` and the stack `ai-review-bench-github` (two roles, no compute), kept so the sample can be redeployed after review feedback. Remove them **in this order**, as in `docs/github-aws.md`: `aws cloudformation delete-stack --region us-east-1 --stack-name ai-review-bench-github`, then `aws cloudformation wait stack-delete-complete --region us-east-1 --stack-name ai-review-bench-github`, and only after that succeeds delete the OIDC provider (it was created only for this experiment).
+## Cleanup (2026-12-02)
+- After the screen recordings, the bootstrap stack `ai-review-bench-github` (the two IAM roles) was deleted and waited on with `stack-delete-complete` in `us-east-1`. Only after that was the GitHub OIDC provider removed. Before deleting it, we confirmed it carried this project's `Application=ai-review-benchmarks` tag. Verification: the stack "does not exist", the account has 0 OIDC providers, no `ai-review-bench` function exists, and no `/aws/lambda/ai-review-bench` log group exists. Nothing else in the account was touched. The repository variables `AWS_REGION`, `AWS_DEPLOY_ROLE_ARN` and `AWS_LAMBDA_ROLE_ARN` were removed. To redeploy, repeat the setup in `docs/github-aws.md`.

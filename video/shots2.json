@@ -1,0 +1,9 @@
+[
+ {"name":"results-top","url":"file:///D:/intern-project/results/index.html","title":"AI Review Benchmark","seconds":10,"load":4,"actions":[[-1,"zoom",-3],[5,"wheel",4],[7.5,"wheel",4]]},
+ {"name":"results-p03","url":"file:///D:/intern-project/results/index.html#proofline/03/code","title":"AI Review Benchmark","seconds":7,"load":4,"actions":[[-1,"zoom",-3],[-1,"wheel",3]]},
+ {"name":"results-c04s","url":"file:///D:/intern-project/results/index.html#coderabbit/04/snapshot","title":"AI Review Benchmark","seconds":7,"load":4,"actions":[[-1,"zoom",-3],[-1,"wheel",3]]},
+ {"name":"results-p04s","url":"file:///D:/intern-project/results/index.html#proofline/04/snapshot","title":"AI Review Benchmark","seconds":6,"load":4,"actions":[[-1,"zoom",-3],[-1,"wheel",3]]},
+ {"name":"gh-proofline-pr3","url":"https://github.com/Sai-Prashanth123/report-service-8/pull/3#discussion_r4758567179","title":"Batch queued deliveries","seconds":7,"load":9},
+ {"name":"gh-coderabbit-pr11","url":"https://github.com/Sai-Prashanth123/report-service-2/pull/11#issuecomment-7318789827","title":"Retire the legacy","seconds":8,"load":9,"actions":[[3,"wheel",3]]},
+ {"name":"gh-proofline-check11","url":"https://github.com/Sai-Prashanth123/report-service-8/runs/142861544184","title":"Retire the legacy","seconds":6,"load":9}
+]

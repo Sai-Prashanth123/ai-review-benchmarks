@@ -13,7 +13,7 @@ def find(sub):
             n = u.GetWindowTextLengthW(h)
             if n:
                 b = ctypes.create_unicode_buffer(n + 1); u.GetWindowTextW(h, b, n + 1)
-                if sub in b.value: hits.append((h, b.value))
+                if sub in b.value and not b.value.endswith("- Google Chrome") and "Visual Studio Code" not in b.value: hits.append((h, b.value))
         return True
     u.EnumWindows(cb, 0)
     return hits
