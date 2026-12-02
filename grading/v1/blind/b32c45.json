@@ -1,0 +1,28 @@
+{
+  "label": "b32c45",
+  "case": "07",
+  "condition": "code",
+  "items": [
+    {
+      "item": "b32c45.1",
+      "kind": "comment",
+      "text": "[reviewer] ran a Deep Review of `68ef658` [link] because it changes a database migration. View the review in [reviewer] [link]"
+    },
+    {
+      "item": "b32c45.2",
+      "kind": "check",
+      "text": "[reviewer] review finished: 1 finding in this run\n\n### Findings\n\n- **Warning**: Concurrent upgrades can abort a console command [link] · Location: `reports.py` [link] lines 13 to 20\n  \n  - Why it matters: SQLite rejects the duplicate index, and `console.py` [link] exits before dispatching the command.\n  - Suggested change: Use `CREATE INDEX IF NOT EXISTS` in `migrations/002_pending_by_queue.sql` [link].\n  \n\n### Change\n\nAdd a partial index to support the worker’s lookup of due deliveries by queue and scheduled time.\n\n1 step · Open walkthrough [link]\n\nView review details [link]\n\n### Needs attention\n\n- 1 open finding needs attention."
+    },
+    {
+      "item": "b32c45.3",
+      "kind": "review",
+      "text": "**[reviewer]** has 1 new finding to review.\n\nView full review in [reviewer] [link]"
+    },
+    {
+      "item": "b32c45.4",
+      "kind": "inline",
+      "text": "**Warning** · Concurrent upgrades can abort a console command\n\nIf two invocations read schema version 1 before either upgrades, `migrate` in `reports.py` [link] can run `migrations/002_pending_by_queue.sql` [link] again after the first invocation commits.\n\nSQLite rejects the duplicate index, and `console.py` [link] exits before dispatching the command.\n\nUse `CREATE INDEX IF NOT EXISTS` in `migrations/002_pending_by_queue.sql` [link].\n\nView finding in [reviewer] [link]",
+      "location": "migrations/002_pending_by_queue.sql:1"
+    }
+  ]
+}

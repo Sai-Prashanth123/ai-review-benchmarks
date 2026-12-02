@@ -1,0 +1,23 @@
+{
+  "label": "e0f99f",
+  "case": "10",
+  "condition": "code",
+  "items": [
+    {
+      "item": "e0f99f.1",
+      "kind": "check",
+      "text": "[reviewer] review finished: 1 finding in this run\n\n### Findings\n\n- **Warning**: Pending total can disagree with per-queue counts [link] · Location: `reports.py` [link] lines 68 to 89\n\n### Change\n\n1 step · Open walkthrough [link]\n\nView review details [link]\n\n### Needs attention\n\n- 1 open finding needs attention."
+    },
+    {
+      "item": "e0f99f.2",
+      "kind": "review",
+      "text": "**[reviewer]** has 1 new finding to review.\n\nView full review in [reviewer] [link]"
+    },
+    {
+      "item": "e0f99f.3",
+      "kind": "inline",
+      "text": "**Warning** · Pending total can disagree with per-queue counts\n\n`summary` in `reports.py` [link] reads the total and queue counts in separate SQLite snapshots when called by `main` in `console.py` [link].\n\nA delivery committed between queries can make `pending` exceed the sum of `pending_by_queue`.\n\nCompute both counts in one SQL statement or read them within one explicit transaction.\n\n<details>\n<summary>Details</summary>\n\nThe default SQLite connection in `console.py` [link] does not start a transaction for these reads. A concurrent `work` invocation on the same database can commit the update in `deliver_due` in `reports.py` [link] after the first query finishes.\n\n</details>\n\nView finding in [reviewer] [link]",
+      "location": "reports.py:86"
+    }
+  ]
+}

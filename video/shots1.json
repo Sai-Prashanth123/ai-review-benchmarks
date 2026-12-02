@@ -1,0 +1,10 @@
+[
+ {"name":"aws-run","url":"https://github.com/Sai-Prashanth123/ai-review-benchmarks/actions/runs/46697053084","title":"AWS sample deployment","seconds":5},
+ {"name":"aws-job-log","url":"https://github.com/Sai-Prashanth123/ai-review-benchmarks/actions/runs/46697053084/job/142819854322#step:5:1","title":"AWS sample deployment","seconds":8,"load":9,"actions":[[2,"wheel",3],[4.5,"wheel",3]]},
+ {"name":"trace-pr","url":"https://github.com/Sai-Prashanth123/ai-review-benchmarks/pull/1","title":"Index pending deliveries","seconds":6,"actions":[[2.5,"wheel",4]]},
+ {"name":"deviations","url":"https://github.com/Sai-Prashanth123/ai-review-benchmarks/blob/benchmark/protocol/DEVIATIONS.md","title":"DEVIATIONS","seconds":8,"actions":[[2,"wheel",4],[5,"wheel",4]]},
+ {"name":"protocol","url":"https://github.com/Sai-Prashanth123/ai-review-benchmarks/blob/benchmark/protocol/PROTOCOL.md","title":"PROTOCOL","seconds":8,"actions":[[2,"wheel",5],[5,"wheel",5]]},
+ {"name":"probes","url":"https://github.com/Sai-Prashanth123/ai-review-benchmarks/blob/benchmark/probes/test_answer_key.py#L60-L72","title":"test_answer_key","seconds":6,"load":8},
+ {"name":"runner","url":"https://github.com/Sai-Prashanth123/ai-review-benchmarks/blob/benchmark/bench/runner.py#L105-L130","title":"runner.py","seconds":6,"load":8},
+ {"name":"tag","url":"https://github.com/Sai-Prashanth123/ai-review-benchmarks/releases/tag/protocol-v1","title":"protocol-v1","seconds":4}
+]

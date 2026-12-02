@@ -1,0 +1,30 @@
+{
+  "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+  "branch": "change-01-r3",
+  "case": "01",
+  "collected_at": "2026-12-01T18:09:39Z",
+  "condition": "code",
+  "event_ids": [],
+  "first_response_at": null,
+  "head_sha": "b42257746fa78caad922340082a2a27ed00cdeb8",
+  "id": "greptile-01-code-r3",
+  "notes": [
+    "Greptile app produced no check, review or comment within 25 min on report-service-7 (app not active on the repo); batch not continued"
+  ],
+  "opened_at": "2026-12-01T17:47:03Z",
+  "pr_number": 1,
+  "pr_url": "https://github.com/Sai-Prashanth123/report-service-7/pull/1",
+  "provider": "greptile",
+  "raw_sha256": {
+    "check_runs": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "issue_comments": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "pull": "ddcac4853e95ce4ae37d459dd04a0ad0c3aaecb76272d683eb7c7ef0a47a7ebf",
+    "review_comments": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "reviews": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "scored_events": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "repeat": 3,
+  "repo": "Sai-Prashanth123/report-service-7",
+  "status": "timeout",
+  "triggered_at": "2026-12-01T17:47:03Z"
+}

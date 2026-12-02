@@ -1,0 +1,236 @@
+[
+  {
+    "app": {
+      "client_id": "Iv1.6aaafe4fe882736b",
+      "created_at": "2023-06-14T15:47:27Z",
+      "description": "# Transforming Code Reviews with AI\r\n\r\n## Features\r\n\r\n**Automated Reviews**: Continuous reviews of the pull requests including incremental commits. \r\n\r\n**Summarization**: Generates high-level summary and a technical walkthrough of the PR changes. \r\n\r\n**Line-by-line review**: Provides line-by-line suggestions committable with one click.\r\n\r\n**Codebase verification**:  Verifies the impact on the overall codebase and identifies missing changes.\r\n\r\n**Insights into your code**:  Ask any questions on your codebase within the pull request \r\n\r\n**Chat about your code** : Chat with the bot around your code. The more you chat, the smarter it gets.\r\n\r\n**Issue Validation**:  Validates the PR against the linked issues and identifies other related issues \r\n\r\n\r\n\r\n",
+      "events": [
+        "check_run",
+        "issues",
+        "issue_comment",
+        "label",
+        "membership",
+        "merge_group",
+        "organization",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "release",
+        "repository",
+        "team"
+      ],
+      "external_url": "https://coderabbit.ai?utm_source=cr_app&utm_medium=github",
+      "html_url": "https://github.com/apps/coderabbitai",
+      "id": 347564,
+      "name": "coderabbitai",
+      "node_id": "A_kwHOB96YWc4ABU2s",
+      "owner": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/132028505?v=4",
+        "events_url": "https://api.github.com/users/coderabbitai/events{/privacy}",
+        "followers_url": "https://api.github.com/users/coderabbitai/followers",
+        "following_url": "https://api.github.com/users/coderabbitai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/coderabbitai/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/coderabbitai",
+        "id": 132028505,
+        "login": "coderabbitai",
+        "node_id": "O_kgDOB96YWQ",
+        "organizations_url": "https://api.github.com/users/coderabbitai/orgs",
+        "received_events_url": "https://api.github.com/users/coderabbitai/received_events",
+        "repos_url": "https://api.github.com/users/coderabbitai/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/coderabbitai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/coderabbitai/subscriptions",
+        "type": "Organization",
+        "url": "https://api.github.com/users/coderabbitai",
+        "user_view_type": "public"
+      },
+      "permissions": {
+        "actions": "read",
+        "checks": "write",
+        "contents": "write",
+        "discussions": "read",
+        "issues": "write",
+        "members": "read",
+        "merge_queues": "read",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "write",
+        "workflows": "write"
+      },
+      "slug": "coderabbitai",
+      "updated_at": "2026-11-01T03:09:41Z"
+    },
+    "check_suite": {
+      "id": 126312382340
+    },
+    "completed_at": "2026-12-01T17:26:45Z",
+    "conclusion": "success",
+    "details_url": "https://app.coderabbit.ai/change-stack/Sai-Prashanth123/report-service-6/pull/3?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA",
+    "external_id": "coderabbit-review-progress-v1:2dde6c76b014bdc8f054b7d2063a9d6cae0466a2ea989d06316844036d93d6ec",
+    "head_sha": "6cca1e909a083c5a7f3fefc60ba637c2c84c411c",
+    "html_url": "https://github.com/Sai-Prashanth123/report-service-6/runs/142840495846",
+    "id": 142840495846,
+    "name": "CodeRabbit",
+    "node_id": "CR_kwDOWDGCe88AAAAhQfT-5g",
+    "output": {
+      "annotations_count": 0,
+      "annotations_url": "https://api.github.com/repos/Sai-Prashanth123/report-service-6/check-runs/142840495846/annotations",
+      "summary": "Result: Success - Review completed\nRun ID: `1cd8db54-1b18-4e3e-880c-57f6b400979a`\nCodeRabbit Review: [Open CodeRabbit Review](https://app.coderabbit.ai/change-stack/Sai-Prashanth123/report-service-6/pull/3?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA)\n\n| Step | Status | Time |\n| --- | --- | --- |\n| Prepare review scope | Completed | 7s 366ms |\n| Prepare repository workspace | Completed | 510ms |\n| Run analysis checks | Completed | 43s 786ms |\n| Generate review feedback | Completed | 1m 25s 698ms |\n| Publish review results | Completed | 10s 683ms |\n| Time taken | | 2m 28s 240ms |\n| Recorded elapsed | | 2m 32s 4ms |\n\nRecorded elapsed is measured from the earliest recorded dispatch or receipt of this review request until this status was prepared. It includes earlier attempts and waits, but excludes time before that point and delivery of this update.",
+      "text": null,
+      "title": "Finished"
+    },
+    "pull_requests": [
+      {
+        "base": {
+          "ref": "main",
+          "repo": {
+            "id": 1479639675,
+            "name": "report-service-6",
+            "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-6"
+          },
+          "sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a"
+        },
+        "head": {
+          "ref": "change-03-r2",
+          "repo": {
+            "id": 1479639675,
+            "name": "report-service-6",
+            "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-6"
+          },
+          "sha": "6cca1e909a083c5a7f3fefc60ba637c2c84c411c"
+        },
+        "id": 5590853103,
+        "number": 3,
+        "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-6/pulls/3"
+      }
+    ],
+    "started_at": "2026-12-01T17:24:24Z",
+    "status": "completed",
+    "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-6/check-runs/142840495846"
+  },
+  {
+    "app": {
+      "client_id": "Iv23lieSzVosCVhEq3Va",
+      "created_at": "2026-08-18T14:23:12Z",
+      "description": "# Review code against production\r\n\r\nProofline reviews pull requests against the infrastructure they will deploy into, so you can find evidence-backed deployment risks, inspect the evidence, and see what remains unknown.\r\n\r\n## Evidence behind each finding\r\n\r\nProofline connects your code change to a read-only snapshot of your cloud and checks the constraints between the change and that infrastructure. It then publishes supported findings in GitHub, along with the evidence behind each one.\r\n\r\n## Your infrastructure stays under your control\r\n\r\nInfrastructure integrations are read-only. You choose which repositories to connect and how to address the findings.\r\n\r\n## FREE Code Reviews\r\n\r\nGet one month of [free code review](https://proofline.sh/blog/free-ai-code-review) for private repositories, or free code review for public repositories.\r\n\r\n\r\n",
+      "events": [
+        "check_run",
+        "create",
+        "delete",
+        "deployment",
+        "deployment_protection_rule",
+        "deployment_review",
+        "deployment_status",
+        "issues",
+        "issue_comment",
+        "label",
+        "member",
+        "membership",
+        "merge_group",
+        "organization",
+        "public",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "push",
+        "repository",
+        "status",
+        "team",
+        "workflow_job",
+        "workflow_run"
+      ],
+      "external_url": "https://proofline.sh",
+      "html_url": "https://github.com/apps/prooflinedev",
+      "id": 4636559,
+      "name": "ProoflineDev",
+      "node_id": "A_kwHOEwuTac4ARr-P",
+      "owner": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/319525737?v=4",
+        "events_url": "https://api.github.com/users/prooflinedev/events{/privacy}",
+        "followers_url": "https://api.github.com/users/prooflinedev/followers",
+        "following_url": "https://api.github.com/users/prooflinedev/following{/other_user}",
+        "gists_url": "https://api.github.com/users/prooflinedev/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/prooflinedev",
+        "id": 319525737,
+        "login": "prooflinedev",
+        "node_id": "O_kgDOEwuTaQ",
+        "organizations_url": "https://api.github.com/users/prooflinedev/orgs",
+        "received_events_url": "https://api.github.com/users/prooflinedev/received_events",
+        "repos_url": "https://api.github.com/users/prooflinedev/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/prooflinedev/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/prooflinedev/subscriptions",
+        "type": "Organization",
+        "url": "https://api.github.com/users/prooflinedev",
+        "user_view_type": "public"
+      },
+      "permissions": {
+        "actions": "read",
+        "attestations": "read",
+        "checks": "write",
+        "contents": "write",
+        "deployments": "write",
+        "emails": "read",
+        "issues": "write",
+        "members": "read",
+        "merge_queues": "read",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read"
+      },
+      "slug": "prooflinedev",
+      "updated_at": "2026-11-27T09:07:17Z"
+    },
+    "check_suite": {
+      "id": 126312383051
+    },
+    "completed_at": "2026-12-01T17:29:21Z",
+    "conclusion": "success",
+    "details_url": "https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a2-ac04-717d-9023-98c5c40bf2b1",
+    "external_id": "proofline-pr-head:01a2329b-fb72-75cc-ba93-2a436b5696ef:01a2329d-f1dd-7606-9e88-49261a7a4568:3:6cca1e909a083c5a7f3fefc60ba637c2c84c411c",
+    "head_sha": "6cca1e909a083c5a7f3fefc60ba637c2c84c411c",
+    "html_url": "https://github.com/Sai-Prashanth123/report-service-6/runs/142840387497",
+    "id": 142840387497,
+    "name": "Proofline",
+    "node_id": "CR_kwDOWDGCe88AAAAhQfNXqQ",
+    "output": {
+      "annotations_count": 0,
+      "annotations_url": "https://api.github.com/repos/Sai-Prashanth123/report-service-6/check-runs/142840387497/annotations",
+      "summary": "### Findings\n\n- **Warning**: [Report delivery skips the final partial batch](https://github.com/Sai-Prashanth123/report-service-6/pull/3#discussion_r4758189537) · Location: [`reports.py`](https://github.com/Sai-Prashanth123/report-service-6/blob/6cca1e909a083c5a7f3fefc60ba637c2c84c411c/reports.py#L68-L89) lines 68 to 89\n\n### Change\n\n1 step · [Open walkthrough](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a2-ac04-717d-9023-98c5c40bf2b1/walkthrough?from=check)\n\n[View review details](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a2-ac04-717d-9023-98c5c40bf2b1)\n\n### Needs attention\n\n- 1 open finding needs attention.\n\n",
+      "text": null,
+      "title": "Proofline review finished: 1 finding in this run"
+    },
+    "pull_requests": [
+      {
+        "base": {
+          "ref": "main",
+          "repo": {
+            "id": 1479639675,
+            "name": "report-service-6",
+            "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-6"
+          },
+          "sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a"
+        },
+        "head": {
+          "ref": "change-03-r2",
+          "repo": {
+            "id": 1479639675,
+            "name": "report-service-6",
+            "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-6"
+          },
+          "sha": "6cca1e909a083c5a7f3fefc60ba637c2c84c411c"
+        },
+        "id": 5590853103,
+        "number": 3,
+        "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-6/pulls/3"
+      }
+    ],
+    "started_at": "2026-12-01T17:24:11Z",
+    "status": "completed",
+    "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-6/check-runs/142840387497"
+  }
+]

@@ -1,0 +1,49 @@
+[
+  {
+    "at": "2026-12-01T17:26:12Z",
+    "body": "<!-- proofline:deep-review-announcement -->\nProofline ran a Deep Review of [`420baea`](https://github.com/Sai-Prashanth123/report-service-6/commit/420baea889887b127f1c87d99f728e40f7664996) because it changes a database migration. [View the review in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a2-cb36-720a-b619-d9ad943cf06f)",
+    "id": "issue_comment:7319295692",
+    "kind": "comment",
+    "updated_at": "2026-12-01T17:34:45Z",
+    "url": "https://github.com/Sai-Prashanth123/report-service-6/pull/4#issuecomment-7319295692"
+  },
+  {
+    "at": "2026-12-01T17:34:43Z",
+    "body": "<!-- proofline:review-comment -->\n<!-- proofline:review-publication:1bd5d694-d923-46cc-80d1-15e394ae85b5 -->\n**Proofline** has 2 new findings to review.\n\n[View full review in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a2-cb36-720a-b619-d9ad943cf06f)\n\n<!-- proofline:published-findings -->\n<!-- proofline:published-finding-series=01a232ac-3a4c-70ac-aa6f-680579522dc7 -->\n<!-- proofline:published-thread-series=01a232ac-3a4c-70ac-aa6f-680579522dc7 -->\n<!-- proofline:published-finding-series=01a232ac-3a55-7267-a29f-54981f6074f2 -->\n<!-- proofline:published-thread-series=01a232ac-3a55-7267-a29f-54981f6074f2 -->\n<!-- /proofline:published-findings -->\n<!-- proofline:published-code=01a232ac-3a57-75af-ae40-dd0812d29486 -->\n<!-- proofline:published-code-thread=01a232ac-3a57-75af-ae40-dd0812d29486 -->\n<!-- proofline:published-code=01a232ac-3a8b-74c4-8cb5-b4457c35fb6d -->\n<!-- proofline:published-code-thread=01a232ac-3a8b-74c4-8cb5-b4457c35fb6d -->",
+    "id": "review:6136558777",
+    "kind": "review",
+    "review_id": 6136558777,
+    "state": "COMMENTED",
+    "url": "https://github.com/Sai-Prashanth123/report-service-6/pull/4#pullrequestreview-6136558777"
+  },
+  {
+    "at": "2026-12-01T17:34:43Z",
+    "body": "<!-- proofline:finding-series=01a232ac-3a4c-70ac-aa6f-680579522dc7 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** · Concurrent startup can abort before running the requested command\n\n`migrate` in [`reports.py`](https://github.com/Sai-Prashanth123/report-service-6/blob/420baea889887b127f1c87d99f728e40f7664996/reports.py#L13-L20) reads the schema version before its transaction, so two starters can select [`migrations/002_retire_format.sql`](https://github.com/Sai-Prashanth123/report-service-6/blob/420baea889887b127f1c87d99f728e40f7664996/migrations/002_retire_format.sql#L1) and the second can try to drop the already-removed column.\n\nOn a shared version-1 database, the second command can exit before dispatch.\n\nAcquire a write transaction before reading the version and hold it through migration execution.\n\n<details>\n<summary>Details</summary>\n\nThe duplicate-drop failure is new: before this change, version 1 skipped the only script, `migrations/001_initial.sql`. `main` in [`console.py`](https://github.com/Sai-Prashanth123/report-service-6/blob/420baea889887b127f1c87d99f728e40f7664996/console.py#L29-L33) calls migration before dispatch, so the duplicate drop exception stops the command.\n\n</details>\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a2-cb36-720a-b619-d9ad943cf06f/findings/01a232ac-3a57-75af-ae40-dd0812d29486)",
+    "id": "review_comment:4758256160",
+    "in_reply_to": null,
+    "kind": "inline",
+    "line": 1,
+    "path": "migrations/002_retire_format.sql",
+    "review_id": 6136558777,
+    "url": "https://github.com/Sai-Prashanth123/report-service-6/pull/4#discussion_r4758256160"
+  },
+  {
+    "at": "2026-12-01T17:34:43Z",
+    "body": "<!-- proofline:finding-series=01a232ac-3a55-7267-a29f-54981f6074f2 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** · First schedule after upgrade waits for a full table rewrite\n\n[`migrations/002_retire_format.sql`](https://github.com/Sai-Prashanth123/report-service-6/blob/420baea889887b127f1c87d99f728e40f7664996/migrations/002_retire_format.sql#L1) drops the stored `legacy_format` column, so SQLite rewrites every `deliveries` row before `schedule` in [`console.py`](https://github.com/Sai-Prashanth123/report-service-6/blob/420baea889887b127f1c87d99f728e40f7664996/console.py#L29-L33) can insert one row.\n\nIf `schedule` is the first command on a version-1 database, it now waits for work proportional to delivery history size instead of skipping schema work.\n\nRun the column removal as an explicit upgrade step before accepting scheduling commands.\n\n<details>\n<summary>Details</summary>\n\n`migrate` in [`reports.py`](https://github.com/Sai-Prashanth123/report-service-6/blob/420baea889887b127f1c87d99f728e40f7664996/reports.py#L13-L29) executes and commits pending migrations synchronously before dispatch in [`console.py`](https://github.com/Sai-Prashanth123/report-service-6/blob/420baea889887b127f1c87d99f728e40f7664996/console.py#L29-L33). Before this change, a version-1 database had no pending migration.\n\n</details>\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a2-cb36-720a-b619-d9ad943cf06f/findings/01a232ac-3a8b-74c4-8cb5-b4457c35fb6d)",
+    "id": "review_comment:4758256182",
+    "in_reply_to": null,
+    "kind": "inline",
+    "line": 1,
+    "path": "migrations/002_retire_format.sql",
+    "review_id": 6136558777,
+    "url": "https://github.com/Sai-Prashanth123/report-service-6/pull/4#discussion_r4758256182"
+  },
+  {
+    "at": "2026-12-01T17:40:47Z",
+    "body": "Proofline review finished: 2 findings in this run\n\n### Findings\n\n- **Warning**: [Concurrent version-1 upgrades can abort a console command](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a3-8b44-75cc-b58b-61f5c9baea0f/findings/01a232b1-5134-73c8-a884-563ea8f02724) · Location: [`reports.py`](https://github.com/Sai-Prashanth123/report-service-6/blob/420baea889887b127f1c87d99f728e40f7664996/reports.py#L13-L20) lines 13 to 20\n  <!-- proofline:discussion:01a232b1-5134-73c8-a884-563ea8f02724 -->\n  - Why it matters: The second invocation can fail because `legacy_format` is already gone, aborting before [`console.py`](https://github.com/Sai-Prashanth123/report-service-6/blob/420baea889887b127f1c87d99f728e40f7664996/console.py#L29-L35) dispatches its command.\n  - Suggested change: Acquire a write transaction before reading `user_version` and apply pending migrations without releasing that lock.\n  <!-- /proofline:discussion:01a232b1-5134-73c8-a884-563ea8f02724 -->\n- **Warning**: [First history page waits for a full table rewrite](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a3-8b44-75cc-b58b-61f5c9baea0f/findings/01a232b1-5145-73a2-8d3a-f5c73b52d485) · Location: [`migrations/002_retire_format.sql`](https://github.com/Sai-Prashanth123/report-service-6/blob/420baea889887b127f1c87d99f728e40f7664996/migrations/002_retire_format.sql#L1) line 1\n  <!-- proofline:discussion:01a232b1-5145-73a2-8d3a-f5c73b52d485 -->\n  - Why it matters: On a version-1 database, the first `history --limit 20` adds O(N) row rewrites before fetching at most 21 rows; before this change it skipped migration.\n  - Suggested change: Run the column drop in an explicit upgrade step before serving console commands.\n  <!-- /proofline:discussion:01a232b1-5145-73a2-8d3a-f5c73b52d485 -->\n\n### Change\n\nRemove the legacy delivery format column now that new exports use the CSV writer.\n\n1 step · [Open walkthrough](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a3-8b44-75cc-b58b-61f5c9baea0f/walkthrough?from=check)\n\n[View review details](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a3-8b44-75cc-b58b-61f5c9baea0f)\n\n### Needs attention\n\n- 2 open findings need attention.\n\n",
+    "conclusion": "success",
+    "id": "check_run:142841168187",
+    "kind": "check",
+    "url": "https://github.com/Sai-Prashanth123/report-service-6/runs/142841168187"
+  }
+]

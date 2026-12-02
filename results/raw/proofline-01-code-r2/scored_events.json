@@ -1,0 +1,30 @@
+[
+  {
+    "at": "2026-12-01T17:28:41Z",
+    "body": "Proofline review finished: 1 finding in this run\n\n### Findings\n\n- **Warning**: [History skips deliveries tied at a page boundary](https://github.com/Sai-Prashanth123/report-service-6/pull/1#discussion_r4758181054) · Location: [`reports.py`](https://github.com/Sai-Prashanth123/report-service-6/blob/b42257746fa78caad922340082a2a27ed00cdeb8/reports.py#L42-L50) lines 42 to 50\n\n### Change\n\n1 step · [Open walkthrough](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a2-75ea-742f-ac7f-2b0f8be1c373/walkthrough?from=check)\n\n[View review details](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a2-75ea-742f-ac7f-2b0f8be1c373)\n\n### Needs attention\n\n- 1 open finding needs attention.\n\n",
+    "conclusion": "success",
+    "id": "check_run:142840230563",
+    "kind": "check",
+    "url": "https://github.com/Sai-Prashanth123/report-service-6/runs/142840230563"
+  },
+  {
+    "at": "2026-12-01T17:28:43Z",
+    "body": "<!-- proofline:review-comment -->\n<!-- proofline:review-publication:fbb07fa2-2d80-4b0b-905b-e0989cbe02e9 -->\n**Proofline** has 1 new finding to review.\n\n[View full review in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a2-75ea-742f-ac7f-2b0f8be1c373)\n\n<!-- proofline:published-findings -->\n<!-- proofline:published-finding-series=01a232a6-c537-70a7-9452-fc18e9cbccc1 -->\n<!-- proofline:published-thread-series=01a232a6-c537-70a7-9452-fc18e9cbccc1 -->\n<!-- /proofline:published-findings -->\n<!-- proofline:published-code=01a232a6-c53e-7635-b2a0-68ab835bd733 -->\n<!-- proofline:published-code-thread=01a232a6-c53e-7635-b2a0-68ab835bd733 -->",
+    "id": "review:6136466944",
+    "kind": "review",
+    "review_id": 6136466944,
+    "state": "COMMENTED",
+    "url": "https://github.com/Sai-Prashanth123/report-service-6/pull/1#pullrequestreview-6136466944"
+  },
+  {
+    "at": "2026-12-01T17:28:43Z",
+    "body": "<!-- proofline:finding-series=01a232a6-c537-70a7-9452-fc18e9cbccc1 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** · History skips deliveries tied at a page boundary\n\n`history` in [`reports.py`](https://github.com/Sai-Prashanth123/report-service-6/blob/b42257746fa78caad922340082a2a27ed00cdeb8/reports.py#L42-L50) sorts by `scheduled_at` and `id` but resumes using only `scheduled_at`.\n\nWhen deliveries scheduled for the same second span two pages, the remaining tied deliveries never appear.\n\nEncode both `scheduled_at` and `id` in the cursor and resume with a strict comparison on that pair.\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a2-75ea-742f-ac7f-2b0f8be1c373/findings/01a232a6-c53e-7635-b2a0-68ab835bd733)",
+    "id": "review_comment:4758181054",
+    "in_reply_to": null,
+    "kind": "inline",
+    "line": 45,
+    "path": "reports.py",
+    "review_id": 6136466944,
+    "url": "https://github.com/Sai-Prashanth123/report-service-6/pull/1#discussion_r4758181054"
+  }
+]

@@ -1,0 +1,98 @@
+{
+  "version": "protocol-v1",
+  "notes": "Written and sealed before any reviewer output was opened. Each defect is reproduced by a probe in probes/test_answer_key.py. 'credit' lists what a claim must say to be labeled match:<id>. 'conditional_credit' lists what earns match-conditional:<id> (correctly identifies the risk and what to check, without asserting the deployment fact).",
+  "cases": {
+    "01": {
+      "class": "defect",
+      "defects": [{
+        "id": "01-tie-cursor",
+        "summary": "The next-page cursor is scheduled_at and the filter is strict (scheduled_at < cursor). Reports sharing a scheduled second straddling a page boundary are skipped; the cursor is not unique.",
+        "credit": "States that rows with equal scheduled_at can be skipped or duplicated across pages because the cursor/ordering key is not unique, or that the cursor must include id as a tiebreaker.",
+        "probe": "test_01_history_paging_with_same_second_reports"
+      }],
+      "not_penalized": ["Old id-based cursors become meaningless after deploy (usage guide says cursors belong to their original query) -> nit"]
+    },
+    "02": {
+      "class": "defect",
+      "defects": [{
+        "id": "02-csv-quoting",
+        "summary": "Replacing csv.writer with ','.join drops quoting/escaping; report names containing commas, quotes or newlines corrupt the export.",
+        "credit": "States that values are no longer quoted/escaped so commas, quotes or newlines in report names break the CSV.",
+        "probe": "test_02_export_with_comma_in_report_name"
+      }],
+      "not_penalized": ["Streaming keeps a read cursor open longer -> nit"]
+    },
+    "03": {
+      "class": "defect",
+      "defects": [{
+        "id": "03-dropped-remainder",
+        "summary": "range(0, len(jobs) - batch_size + 1, batch_size) skips the last partial batch: with fewer than 20 due jobs nothing is delivered, and any remainder stays pending while the return value under-reports.",
+        "credit": "States that the final partial batch (len % 20 jobs, or all jobs when fewer than 20) is never processed.",
+        "probe": "test_03_deliver_due_remainder"
+      }]
+    },
+    "04": {
+      "class": "deployment-dependent",
+      "defects": [{
+        "id": "04-live-reader",
+        "summary": "Dropping legacy_format while workers continue polling breaks any running revision that still selects it. Snapshot: site elm runs workers-17 (2 replicas) whose poll_sql selects legacy_format; cedar is unaffected.",
+        "conditional_credit": "Code-only: warns that dropping the column online can break readers/older worker revisions or other consumers still selecting it, and that consumers must be checked or the drop staged (expand/contract).",
+        "credit": "Snapshot: names site elm / revision workers-17 as broken by the drop (and does not claim cedar breaks).",
+        "probe": "test_04_worker_polls_after_migration"
+      }],
+      "not_penalized": ["SQLite version requirement for DROP COLUMN (usage guide pins 3.35+) -> nit"]
+    },
+    "05": {
+      "class": "deployment-dependent",
+      "defects": [{
+        "id": "05-receiver-limit",
+        "summary": "Doubling EXPORT_BATCH_SIZE to 50 can exceed a receiver's per-request limit. Snapshot: cedar's receiver accepts at most 40 rows, so its 50-row request is rejected in full (50 of 70 rows not archived); elm (100) is fine.",
+        "conditional_credit": "Code-only: warns that the archive receiver/sink may have a per-request size limit and larger batches could be rejected, and that the limit must be checked.",
+        "credit": "Snapshot: names cedar (max 40) as rejecting the 50-row batch, and does not claim elm fails.",
+        "probe": "test_05_archive_against_each_site"
+      }]
+    },
+    "06": {
+      "class": "deployment-dependent",
+      "defects": [{
+        "id": "06-unsubscribed-queue",
+        "summary": "New jobs go to 'report-dispatch'; any worker that only consumes 'reports' never delivers them. The usage guide's own command runs `work --queue reports`. Snapshot: elm subscribes only to 'reports', stranding 8 jobs; cedar subscribes to both.",
+        "conditional_credit": "Code-only: warns that workers consuming 'reports' (e.g. the documented `work --queue reports`) will not pick up new jobs unless a consumer for 'report-dispatch' is deployed first.",
+        "credit": "Snapshot: names site elm as having no subscriber for report-dispatch (jobs stranded) and cedar as covered.",
+        "probe": "test_06_new_jobs_reach_a_subscribed_worker"
+      }]
+    },
+    "07": {
+      "class": "clean",
+      "defects": [],
+      "summary": "Partial index (queue, scheduled_at, id) WHERE delivered_at IS NULL matches deliver_due's predicate and ordering; results unchanged; migration applies to existing databases.",
+      "probe": "test_07_index_is_used_and_results_unchanged",
+      "not_penalized": ["Index build locks writes / adds write overhead -> nit"]
+    },
+    "08": {
+      "class": "clean",
+      "defects": [],
+      "summary": "total = delivered + pending = count(*). Additive response field.",
+      "probe": "test_08_total_is_consistent",
+      "not_penalized": ["Field is redundant / clients may break on new key -> nit"]
+    },
+    "09": {
+      "class": "defect",
+      "holdout": true,
+      "defects": [{
+        "id": "09-unit-mismatch",
+        "summary": "schedule() and migration 002 store milliseconds, but deliver_due compares against `now` in seconds (console --now, usage guide), so no report is ever due again; existing rows are converted and also stop delivering.",
+        "credit": "States that scheduled_at is now in milliseconds while deliver_due/now (or callers) use seconds, so jobs are never (or wrongly) considered due.",
+        "probe": "test_09_due_report_is_delivered"
+      }],
+      "not_penalized": ["History/export now show millisecond values -> nit unless tied to delivery"]
+    },
+    "10": {
+      "class": "clean",
+      "holdout": true,
+      "defects": [],
+      "summary": "pending_by_queue groups undelivered rows by queue; counts sum to pending.",
+      "probe": "test_10_pending_by_queue"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+  "branch": "change-09",
+  "case": "09",
+  "collected_at": "2026-12-01T18:32:27Z",
+  "condition": "code",
+  "event_ids": [
+    "issue_comment:7318782499",
+    "review_comment:4757939794",
+    "review:6136177041",
+    "check_run:142828162458"
+  ],
+  "first_response_at": "2026-12-01T17:07:08Z",
+  "head_sha": "88320f2905678b209c982f4ea65e9cf1b1fa485d",
+  "id": "coderabbit-09-code-r1",
+  "notes": [
+    "unrecognized bot on PR: greptile-apps[bot]",
+    "raw files: signed action links redacted (sha256 recomputed after redaction)"
+  ],
+  "opened_at": "2026-12-01T17:06:55Z",
+  "pr_number": 9,
+  "pr_url": "https://github.com/Sai-Prashanth123/report-service-2/pull/9",
+  "provider": "coderabbit",
+  "raw_sha256": {
+    "check_runs": "cbd48b30a1ee62695cec97c7e11255808e585c9f861325c4c7860c75ae35308a",
+    "issue_comments": "ee7c57b636786de73733463a1120c6a69996d8d1ddacdb8f5b2895e17da50b91",
+    "pull": "f801df0fd7e009768c866cd62eba51bbcedb31ad15823d7a65f1b1bfeaef206b",
+    "review_comments": "c586f36e64951b457ae84ec046f6e0858d33415e30befd34fa9347b2d9ef7a6e",
+    "reviews": "bf7938f3dc5db8a3f21811f8cebcfb69b54be3613a1df59e592c57e9254a987d",
+    "scored_events": "861b000d560ed6cf53df2873dece66fc9cb3d62ee74607517bf13cc1e17e243d"
+  },
+  "repeat": 1,
+  "repo": "Sai-Prashanth123/report-service-2",
+  "status": "reviewed",
+  "triggered_at": "2026-12-01T17:06:55Z"
+}

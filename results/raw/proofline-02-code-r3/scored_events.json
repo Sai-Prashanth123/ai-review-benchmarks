@@ -1,0 +1,30 @@
+[
+  {
+    "at": "2026-12-01T17:55:23Z",
+    "body": "Proofline review finished: 1 finding in this run\n\n### Findings\n\n- **Warning**: [Report names with commas or line breaks break CSV exports](https://github.com/Sai-Prashanth123/report-service-8/pull/2#discussion_r4758517637) · Location: [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/9d551b83dc3a9b0c30868859ea97feef934e7b9b/reports.py#L52-L56) lines 52 to 56\n\n### Change\n\n1 step · [Open walkthrough](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232bd-9b0b-70f3-b736-b90c54207d35/walkthrough?from=check)\n\n[View review details](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232bd-9b0b-70f3-b736-b90c54207d35)\n\n### Needs attention\n\n- 1 open finding needs attention.\n\n",
+    "conclusion": "success",
+    "id": "check_run:142861109995",
+    "kind": "check",
+    "url": "https://github.com/Sai-Prashanth123/report-service-8/runs/142861109995"
+  },
+  {
+    "at": "2026-12-01T17:55:26Z",
+    "body": "<!-- proofline:review-comment -->\n<!-- proofline:review-publication:d709b4a7-1488-4621-bd9d-603ff5d44274 -->\n**Proofline** has 1 new finding to review.\n\n[View full review in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232bd-9b0b-70f3-b736-b90c54207d35)\n\n<!-- proofline:published-findings -->\n<!-- proofline:published-finding-series=01a232be-ce2c-7557-bd01-406d27f545e6 -->\n<!-- proofline:published-thread-series=01a232be-ce2c-7557-bd01-406d27f545e6 -->\n<!-- /proofline:published-findings -->\n<!-- proofline:published-code=01a232be-ce30-737c-ba88-4e84d93d7d52 -->\n<!-- proofline:published-code-thread=01a232be-ce30-737c-ba88-4e84d93d7d52 -->",
+    "id": "review:6136915157",
+    "kind": "review",
+    "review_id": 6136915157,
+    "state": "COMMENTED",
+    "url": "https://github.com/Sai-Prashanth123/report-service-8/pull/2#pullrequestreview-6136915157"
+  },
+  {
+    "at": "2026-12-01T17:55:26Z",
+    "body": "<!-- proofline:finding-series=01a232be-ce2c-7557-bd01-406d27f545e6 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** · Report names with commas or line breaks break CSV exports\n\n`write_export` in [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/9d551b83dc3a9b0c30868859ea97feef934e7b9b/reports.py#L52-L56) joins fields without CSV quoting, even though `schedule` accepts report names containing commas, quotes, or line breaks.\n\nCSV readers can split one report name into extra columns or records.\n\nRestore `csv.writer` and pass it each row while iterating the database cursor.\n\n<details>\n<summary>Details</summary>\n\n`main` in [`console.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/9d551b83dc3a9b0c30868859ea97feef934e7b9b/console.py#L17-L19) passes the name to `schedule` in [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/9d551b83dc3a9b0c30868859ea97feef934e7b9b/reports.py#L52-L56) without filtering CSV metacharacters. The candidate’s `None` case is not reachable through the schema in [`migrations/001_initial.sql`](https://github.com/Sai-Prashanth123/report-service-8/blob/9d551b83dc3a9b0c30868859ea97feef934e7b9b/migrations/001_initial.sql#L1-L4): the exported ID is an integer primary key, and both other exported columns are `NOT NULL`.\n\n</details>\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232bd-9b0b-70f3-b736-b90c54207d35/findings/01a232be-ce30-737c-ba88-4e84d93d7d52)",
+    "id": "review_comment:4758517637",
+    "in_reply_to": null,
+    "kind": "inline",
+    "line": 56,
+    "path": "reports.py",
+    "review_id": 6136915157,
+    "url": "https://github.com/Sai-Prashanth123/report-service-8/pull/2#discussion_r4758517637"
+  }
+]

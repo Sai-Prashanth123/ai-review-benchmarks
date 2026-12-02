@@ -1,0 +1,16 @@
+name = "copilot"
+# Isolated run repository: only the base app and case branches, nothing from this harness.
+# The repo name is deliberately neutral so the reviewer is not told it is being benchmarked.
+repo = "Sai-Prashanth123/report-service-4"
+bot_logins = ["copilot-pull-request-reviewer[bot]", "Copilot"]
+app_slugs = ["copilot-pull-request-reviewer"]
+trigger = "reviewer:@copilot"
+
+[settings]
+# Recorded after the runs from what was observed; 'not verified' means we could not confirm the control.
+plan = "none: Copilot code review not available on the account"
+installed_on = "not installed"
+learning_or_memory = "n/a"
+cross_repo_context = "n/a"
+custom_instructions = "n/a"
+observed_bot = "n/a"

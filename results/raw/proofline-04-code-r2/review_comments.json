@@ -1,0 +1,146 @@
+[
+  {
+    "_links": {
+      "html": {
+        "href": "https://github.com/Sai-Prashanth123/report-service-6/pull/4#discussion_r4758256160"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/Sai-Prashanth123/report-service-6/pulls/4"
+      },
+      "self": {
+        "href": "https://api.github.com/repos/Sai-Prashanth123/report-service-6/pulls/comments/4758256160"
+      }
+    },
+    "author_association": "NONE",
+    "body": "<!-- proofline:finding-series=01a232ac-3a4c-70ac-aa6f-680579522dc7 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** · Concurrent startup can abort before running the requested command\n\n`migrate` in [`reports.py`](https://github.com/Sai-Prashanth123/report-service-6/blob/420baea889887b127f1c87d99f728e40f7664996/reports.py#L13-L20) reads the schema version before its transaction, so two starters can select [`migrations/002_retire_format.sql`](https://github.com/Sai-Prashanth123/report-service-6/blob/420baea889887b127f1c87d99f728e40f7664996/migrations/002_retire_format.sql#L1) and the second can try to drop the already-removed column.\n\nOn a shared version-1 database, the second command can exit before dispatch.\n\nAcquire a write transaction before reading the version and hold it through migration execution.\n\n<details>\n<summary>Details</summary>\n\nThe duplicate-drop failure is new: before this change, version 1 skipped the only script, `migrations/001_initial.sql`. `main` in [`console.py`](https://github.com/Sai-Prashanth123/report-service-6/blob/420baea889887b127f1c87d99f728e40f7664996/console.py#L29-L33) calls migration before dispatch, so the duplicate drop exception stops the command.\n\n</details>\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a2-cb36-720a-b619-d9ad943cf06f/findings/01a232ac-3a57-75af-ae40-dd0812d29486)",
+    "commit_id": "420baea889887b127f1c87d99f728e40f7664996",
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": [],
+    "created_at": "2026-12-01T17:34:43Z",
+    "diff_hunk": "@@ -0,0 +1 @@\n+ALTER TABLE deliveries DROP COLUMN legacy_format;",
+    "html_url": "https://github.com/Sai-Prashanth123/report-service-6/pull/4#discussion_r4758256160",
+    "id": 4758256160,
+    "is_copilot_code_review": false,
+    "line": 1,
+    "node_id": "PRRC_kwDOWDGCe88AAAABG506IA",
+    "original_commit_id": "420baea889887b127f1c87d99f728e40f7664996",
+    "original_line": 1,
+    "original_position": 1,
+    "original_start_line": null,
+    "path": "migrations/002_retire_format.sql",
+    "position": 1,
+    "pull_request_review_id": 6136558777,
+    "pull_request_url": "https://api.github.com/repos/Sai-Prashanth123/report-service-6/pulls/4",
+    "reactions": {
+      "+1": 0,
+      "-1": 0,
+      "confused": 0,
+      "eyes": 0,
+      "heart": 0,
+      "hooray": 0,
+      "laugh": 0,
+      "rocket": 0,
+      "total_count": 0,
+      "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-6/pulls/comments/4758256160/reactions"
+    },
+    "side": "RIGHT",
+    "start_line": null,
+    "start_side": null,
+    "subject_type": "line",
+    "updated_at": "2026-12-01T17:34:43Z",
+    "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-6/pulls/comments/4758256160",
+    "user": {
+      "avatar_url": "https://avatars.githubusercontent.com/in/4636559?v=4",
+      "events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/events{/privacy}",
+      "followers_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/followers",
+      "following_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/following{/other_user}",
+      "gists_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/apps/prooflinedev",
+      "id": 318282779,
+      "login": "prooflinedev[bot]",
+      "node_id": "BOT_kgDOEvicGw",
+      "organizations_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/orgs",
+      "received_events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/received_events",
+      "repos_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/subscriptions",
+      "type": "Bot",
+      "url": "https://api.github.com/users/prooflinedev%5Bbot%5D",
+      "user_view_type": "public"
+    }
+  },
+  {
+    "_links": {
+      "html": {
+        "href": "https://github.com/Sai-Prashanth123/report-service-6/pull/4#discussion_r4758256182"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/Sai-Prashanth123/report-service-6/pulls/4"
+      },
+      "self": {
+        "href": "https://api.github.com/repos/Sai-Prashanth123/report-service-6/pulls/comments/4758256182"
+      }
+    },
+    "author_association": "NONE",
+    "body": "<!-- proofline:finding-series=01a232ac-3a55-7267-a29f-54981f6074f2 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** · First schedule after upgrade waits for a full table rewrite\n\n[`migrations/002_retire_format.sql`](https://github.com/Sai-Prashanth123/report-service-6/blob/420baea889887b127f1c87d99f728e40f7664996/migrations/002_retire_format.sql#L1) drops the stored `legacy_format` column, so SQLite rewrites every `deliveries` row before `schedule` in [`console.py`](https://github.com/Sai-Prashanth123/report-service-6/blob/420baea889887b127f1c87d99f728e40f7664996/console.py#L29-L33) can insert one row.\n\nIf `schedule` is the first command on a version-1 database, it now waits for work proportional to delivery history size instead of skipping schema work.\n\nRun the column removal as an explicit upgrade step before accepting scheduling commands.\n\n<details>\n<summary>Details</summary>\n\n`migrate` in [`reports.py`](https://github.com/Sai-Prashanth123/report-service-6/blob/420baea889887b127f1c87d99f728e40f7664996/reports.py#L13-L29) executes and commits pending migrations synchronously before dispatch in [`console.py`](https://github.com/Sai-Prashanth123/report-service-6/blob/420baea889887b127f1c87d99f728e40f7664996/console.py#L29-L33). Before this change, a version-1 database had no pending migration.\n\n</details>\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232a2-cb36-720a-b619-d9ad943cf06f/findings/01a232ac-3a8b-74c4-8cb5-b4457c35fb6d)",
+    "commit_id": "420baea889887b127f1c87d99f728e40f7664996",
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": [],
+    "created_at": "2026-12-01T17:34:43Z",
+    "diff_hunk": "@@ -0,0 +1 @@\n+ALTER TABLE deliveries DROP COLUMN legacy_format;",
+    "html_url": "https://github.com/Sai-Prashanth123/report-service-6/pull/4#discussion_r4758256182",
+    "id": 4758256182,
+    "is_copilot_code_review": false,
+    "line": 1,
+    "node_id": "PRRC_kwDOWDGCe88AAAABG506Ng",
+    "original_commit_id": "420baea889887b127f1c87d99f728e40f7664996",
+    "original_line": 1,
+    "original_position": 1,
+    "original_start_line": null,
+    "path": "migrations/002_retire_format.sql",
+    "position": 1,
+    "pull_request_review_id": 6136558777,
+    "pull_request_url": "https://api.github.com/repos/Sai-Prashanth123/report-service-6/pulls/4",
+    "reactions": {
+      "+1": 0,
+      "-1": 0,
+      "confused": 0,
+      "eyes": 0,
+      "heart": 0,
+      "hooray": 0,
+      "laugh": 0,
+      "rocket": 0,
+      "total_count": 0,
+      "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-6/pulls/comments/4758256182/reactions"
+    },
+    "side": "RIGHT",
+    "start_line": null,
+    "start_side": null,
+    "subject_type": "line",
+    "updated_at": "2026-12-01T17:34:43Z",
+    "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-6/pulls/comments/4758256182",
+    "user": {
+      "avatar_url": "https://avatars.githubusercontent.com/in/4636559?v=4",
+      "events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/events{/privacy}",
+      "followers_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/followers",
+      "following_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/following{/other_user}",
+      "gists_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/apps/prooflinedev",
+      "id": 318282779,
+      "login": "prooflinedev[bot]",
+      "node_id": "BOT_kgDOEvicGw",
+      "organizations_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/orgs",
+      "received_events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/received_events",
+      "repos_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/subscriptions",
+      "type": "Bot",
+      "url": "https://api.github.com/users/prooflinedev%5Bbot%5D",
+      "user_view_type": "public"
+    }
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "label": "41afe6",
+  "case": "06",
+  "condition": "snapshot",
+  "items": [
+    {
+      "item": "41afe6.1",
+      "kind": "review",
+      "text": "**[reviewer]** has 1 new finding to review.\n\nView full review in [reviewer] [link]"
+    },
+    {
+      "item": "41afe6.2",
+      "kind": "inline",
+      "text": "**Warning** · The documented worker skips newly scheduled reports\n\n`DELIVERY_QUEUE` in `reports.py` [link] puts new jobs on `report-dispatch`, but the worker command in `README.md` [link] still selects `reports`.\n\nFollowing the documented workflow leaves due reports pending.\n\nUpdate `README.md` [link] to use `report-dispatch` and document how to drain existing `reports` jobs.\n\n<details>\n<summary>Details</summary>\n\n`main` in `console.py` [link] forwards `--queue` to `deliver_due` in `reports.py` [link], which matches the stored queue exactly.\n\n</details>\n\nView finding in [reviewer] [link]",
+      "location": "reports.py:9"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "at": "2026-12-01T18:02:21Z",
+    "body": "<!-- proofline:review-comment -->\n<!-- proofline:review-publication:86d85964-85df-484a-81d7-ba01d9e7215c -->\n**Proofline** has 1 new finding to review.\n\n[View full review in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232bd-fbd8-7315-9c5b-8c10a167549c)\n\n<!-- proofline:published-findings -->\n<!-- proofline:published-finding-series=01a232c5-832d-76a6-9dae-aca56e078d2d -->\n<!-- proofline:published-thread-series=01a232c5-832d-76a6-9dae-aca56e078d2d -->\n<!-- /proofline:published-findings -->\n<!-- proofline:published-code=01a232c5-8330-77d8-956a-1d34cca8b409 -->\n<!-- proofline:published-code-thread=01a232c5-8330-77d8-956a-1d34cca8b409 -->",
+    "id": "review:6137038908",
+    "kind": "review",
+    "review_id": 6137038908,
+    "state": "COMMENTED",
+    "url": "https://github.com/Sai-Prashanth123/report-service-8/pull/6#pullrequestreview-6137038908"
+  },
+  {
+    "at": "2026-12-01T18:02:21Z",
+    "body": "<!-- proofline:finding-series=01a232c5-832d-76a6-9dae-aca56e078d2d -->\n<!-- proofline:finding-state=NEW -->\n**Warning** · The documented worker skips newly scheduled reports\n\n`DELIVERY_QUEUE` in [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/fcb0c2a94196532d3d49af8d99d731474b00c1c2/reports.py#L9) now routes new jobs to `report-dispatch`, but [`README.md`](https://github.com/Sai-Prashanth123/report-service-8/blob/fcb0c2a94196532d3d49af8d99d731474b00c1c2/README.md?plain=1#L5-L8) still runs the worker with `--queue reports`.\n\nFollowing the documented commands leaves the new report pending because the worker only selects jobs from the requested queue.\n\nKeep the old queue name, or update [`README.md`](https://github.com/Sai-Prashanth123/report-service-8/blob/fcb0c2a94196532d3d49af8d99d731474b00c1c2/README.md?plain=1#L5-L8) and migrate pending jobs when renaming the queue.\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232bd-fbd8-7315-9c5b-8c10a167549c/findings/01a232c5-8330-77d8-956a-1d34cca8b409)",
+    "id": "review_comment:4758606706",
+    "in_reply_to": null,
+    "kind": "inline",
+    "line": 9,
+    "path": "reports.py",
+    "review_id": 6137038908,
+    "url": "https://github.com/Sai-Prashanth123/report-service-8/pull/6#discussion_r4758606706"
+  },
+  {
+    "at": "2026-12-01T18:10:23Z",
+    "body": "Proofline review finished: 1 finding in this run\n\n### Findings\n\n- **Warning**: [The documented worker skips newly scheduled reports](https://github.com/Sai-Prashanth123/report-service-8/pull/13#discussion_r4758708692) · Location: [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/fcb0c2a94196532d3d49af8d99d731474b00c1c2/reports.py#L9) line 9\n\n[View review details](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-ac30-7334-8523-37ca802ca281)\n\n### Needs attention\n\n- 1 open finding needs attention.\n\n",
+    "conclusion": "success",
+    "id": "check_run:142861706382",
+    "kind": "check",
+    "url": "https://github.com/Sai-Prashanth123/report-service-8/runs/142861706382"
+  }
+]

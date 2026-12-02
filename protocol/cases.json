@@ -1,0 +1,18 @@
+{
+  "base": {
+    "ref": "pilot/base",
+    "sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a"
+  },
+  "cases": {
+    "01": {"source": "upstream", "ref": "pilot/01", "sha": "b42257746fa78caad922340082a2a27ed00cdeb8", "dir": "cases/01", "snapshot": false},
+    "02": {"source": "upstream", "ref": "pilot/02", "sha": "9d551b83dc3a9b0c30868859ea97feef934e7b9b", "dir": "cases/02", "snapshot": false},
+    "03": {"source": "upstream", "ref": "pilot/03", "sha": "6cca1e909a083c5a7f3fefc60ba637c2c84c411c", "dir": "cases/03", "snapshot": false},
+    "04": {"source": "upstream", "ref": "pilot/04", "sha": "420baea889887b127f1c87d99f728e40f7664996", "dir": "cases/04", "snapshot": true},
+    "05": {"source": "upstream", "ref": "pilot/05", "sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1", "dir": "cases/05", "snapshot": true},
+    "06": {"source": "upstream", "ref": "pilot/06", "sha": "fcb0c2a94196532d3d49af8d99d731474b00c1c2", "dir": "cases/06", "snapshot": true},
+    "07": {"source": "upstream", "ref": "pilot/07", "sha": "68ef658388c5cc9ec890d030918fb6a0b36ea369", "dir": "cases/07", "snapshot": false},
+    "08": {"source": "upstream", "ref": "pilot/08", "sha": "f869d7c350ead2a39bbb37b1e5b24aa4cbaa790a", "dir": "cases/08", "snapshot": false},
+    "09": {"source": "holdout", "ref": "holdout/09", "sha": "88320f2905678b209c982f4ea65e9cf1b1fa485d", "dir": "protocol/holdout/09", "snapshot": false},
+    "10": {"source": "holdout", "ref": "holdout/10", "sha": "2a3f4bad82587e25c0f4d8035c809c571e6cab53", "dir": "protocol/holdout/10", "snapshot": false}
+  }
+}

@@ -1,0 +1,11 @@
+I built a benchmark that runs AI code reviewers on identical pull requests, and scores every comment against an answer key that actually runs.
+Before any review existed, I sealed the rules, the answer key, and two original holdout cases, with a hash and a git tag.
+Twenty-three probes load each case from its commit and reproduce the bug. So every answer is a fact, not an opinion.
+Each reviewer gets its own private repo with only the app. And the harness resumes after an interruption, without duplicate pull requests.
+Setup did go wrong. CodeRabbit was installed everywhere, so other reviewers could read its comments. I logged each problem before reading the data, excluded those runs, and reran in fresh repos.
+Two blind graders agreed on all thirty-four outcomes. I settled eighteen flagged calls, with new probes for two real bugs that my answer key had missed.
+One result, end to end. In case three, Proofline flagged that every job is skipped when fewer than twenty are due. Both graders matched it, and the probe confirms it.
+I traced a commit through CI and an O-I-D-C deploy to Lambda. Then I deployed case three live: zero delivered, one still pending.
+Both reviewers caught every defect visible in the code, with no false alarms. The difference was deployment evidence. CodeRabbit read the snapshot in the PR text and named the right site. Proofline reviews the commit, not the PR text, so my snapshot never reached it. That's a limit of my design.
+Then Proofline reviewed this benchmark, and found thirty issues. Twenty-eight were real. One changed a result: a Proofline miss was really a PR it never reviewed. I fixed them, rescored from the stored data, and regraded everything blind.
+Raw reviews, grades, probes and deviations are all in the pull request. And one command rebuilds every number.

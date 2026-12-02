@@ -1,0 +1,12 @@
+{
+  "label": "078eea",
+  "case": "09",
+  "condition": "code",
+  "items": [
+    {
+      "item": "078eea.1",
+      "kind": "comment",
+      "text": "[reviewer] is running a Deep Review of `88320f2` [link] because it changes a database migration. It takes longer than a usual review, and [reviewer] posts its findings once, when it ends."
+    }
+  ]
+}

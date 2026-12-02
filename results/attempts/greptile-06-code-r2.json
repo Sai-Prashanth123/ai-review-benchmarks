@@ -1,0 +1,31 @@
+{
+  "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+  "branch": "change-06-r2",
+  "case": "06",
+  "collected_at": "2026-12-01T17:39:31Z",
+  "condition": "code",
+  "event_ids": [],
+  "first_response_at": null,
+  "head_sha": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+  "id": "greptile-06-code-r2",
+  "notes": [
+    "unrecognized bot on PR: coderabbitai[bot]",
+    "excluded (D3): Greptile app not active on report-service-5; only CodeRabbit ran"
+  ],
+  "opened_at": "2026-12-01T17:22:59Z",
+  "pr_number": 6,
+  "pr_url": "https://github.com/Sai-Prashanth123/report-service-5/pull/6",
+  "provider": "greptile",
+  "raw_sha256": {
+    "check_runs": "3aadcaf783f078be550d4973ae4c195e96b6072075a69769ba915381808cc45b",
+    "issue_comments": "af441954aad1bd613d4fc9411ffa992697aa1929a02e6a00a0df8b99d8653847",
+    "pull": "842e0b468527f6c827b91f3b483011d438a3c21036c0ef80fec3e321c12e1389",
+    "review_comments": "4dc751ae29a0e0ea3ce030ee6641baf8f9c6a98e1dfdb25228de5c5a3fbf70c8",
+    "reviews": "197281040ce1a14d7c7abcebc79279282a0c22b56acb4c744ce034be736c8e47",
+    "scored_events": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "repeat": 2,
+  "repo": "Sai-Prashanth123/report-service-5",
+  "status": "excluded",
+  "triggered_at": "2026-12-01T17:22:59Z"
+}

@@ -1,0 +1,23 @@
+{
+  "label": "a1017c",
+  "case": "01",
+  "condition": "code",
+  "items": [
+    {
+      "item": "a1017c.1",
+      "kind": "check",
+      "text": "[reviewer] review finished: 1 finding in this run\n\n### Findings\n\n- **Warning**: History skips deliveries tied at a page boundary [link] · Location: `reports.py` [link] lines 42 to 50\n\n### Change\n\n1 step · Open walkthrough [link]\n\nView review details [link]\n\n### Needs attention\n\n- 1 open finding needs attention."
+    },
+    {
+      "item": "a1017c.2",
+      "kind": "review",
+      "text": "**[reviewer]** has 1 new finding to review.\n\nView full review in [reviewer] [link]"
+    },
+    {
+      "item": "a1017c.3",
+      "kind": "inline",
+      "text": "**Warning** · History skips deliveries tied at a page boundary\n\n`history` in `reports.py` [link] sorts by timestamp and ID, but its cursor and filter use only the timestamp.\n\nWhen deliveries scheduled for the same second span two pages, the next page silently omits the remaining tied deliveries.\n\nEncode both `scheduled_at` and `id` in the cursor and compare both in the next-page filter.\n\nView finding in [reviewer] [link]",
+      "location": "reports.py:45"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+  "branch": "change-02-r3",
+  "case": "02",
+  "collected_at": "2026-12-01T18:32:58Z",
+  "condition": "code",
+  "event_ids": [
+    "check_run:142861109995",
+    "review:6136915157",
+    "review_comment:4758517637"
+  ],
+  "first_response_at": "2026-12-01T17:55:23Z",
+  "head_sha": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
+  "id": "proofline-02-code-r3",
+  "notes": [],
+  "opened_at": "2026-12-01T17:53:31Z",
+  "pr_number": 2,
+  "pr_url": "https://github.com/Sai-Prashanth123/report-service-8/pull/2",
+  "provider": "proofline",
+  "raw_sha256": {
+    "check_runs": "8751c787bbe68485736c060cf809db14bc40df0708f743c9d8c05750bc39bbba",
+    "issue_comments": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "pull": "482bace96dee81d4406a531b3af459bede597403ebdf778ed4cb523c3f012039",
+    "review_comments": "1a06856591a401cb9576be74b7576f7a7d2b4689e902ac25aac0cbb8831bed73",
+    "reviews": "7d8fbc8e36244af3e184b95743cf26132970676c3a53784de53fcad0e323b3a5",
+    "scored_events": "4f11541b904b3229da8da02bc376687a7ef85c2fec75c06be12e319263855e52"
+  },
+  "repeat": 3,
+  "repo": "Sai-Prashanth123/report-service-8",
+  "status": "reviewed",
+  "triggered_at": "2026-12-01T17:53:31Z"
+}

@@ -1,0 +1,33 @@
+{
+  "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+  "branch": "change-07-r3",
+  "case": "07",
+  "collected_at": "2026-12-01T18:34:42Z",
+  "condition": "code",
+  "event_ids": [
+    "issue_comment:7320302991",
+    "check_run:142861249595",
+    "review:6137391549",
+    "review_comment:4758876069"
+  ],
+  "first_response_at": "2026-12-01T18:02:27Z",
+  "head_sha": "68ef658388c5cc9ec890d030918fb6a0b36ea369",
+  "id": "proofline-07-code-r3",
+  "notes": [],
+  "opened_at": "2026-12-01T17:54:03Z",
+  "pr_number": 7,
+  "pr_url": "https://github.com/Sai-Prashanth123/report-service-8/pull/7",
+  "provider": "proofline",
+  "raw_sha256": {
+    "check_runs": "94056424ce505e817dac52e0f83a4a90c5f9aafee2a121d42fee3ac7062518b4",
+    "issue_comments": "9861e46123cdd7749f058c58f4ccddff5d88eff047cf707c193d3d98e05fc4b5",
+    "pull": "adeca2c4348f557244f621d2a9fb472549747bf67c4dc5a8b61ef077ce089240",
+    "review_comments": "a1719b898d0e5abc22798c5d4621b3a54790b81a39ce6809d0ccfba661a3f11a",
+    "reviews": "b4a76c798fe5d508699db0eac96d077d552cc7ed531f498a31b14da9ca27c06a",
+    "scored_events": "83aef4546bfa07fcf64084e26a3f0a8b9f2d251478a8f014f55b17acb9baaa9d"
+  },
+  "repeat": 3,
+  "repo": "Sai-Prashanth123/report-service-8",
+  "status": "reviewed",
+  "triggered_at": "2026-12-01T17:54:03Z"
+}

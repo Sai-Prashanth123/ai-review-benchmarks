@@ -1,0 +1,64 @@
+{
+  "label": "25c6f8",
+  "case": "09",
+  "condition": "code",
+  "items": [
+    {
+      "item": "25c6f8.1",
+      "kind": "comment",
+      "text": "[reviewer] ran a Deep Review of `88320f2` [link] because it changes a database migration. View the review in [reviewer] [link]"
+    },
+    {
+      "item": "25c6f8.2",
+      "kind": "check",
+      "text": "[reviewer] review finished: 7 findings in this run\n\n### Findings\n\n- **Serious**: Scheduling can raise OverflowError for previously accepted timestamps [link] · Location: `reports.py` [link] lines 23 to 29\n- **Warning**: Worker skips due reports after timestamps switch to milliseconds [link] · Location: `reports.py` [link] lines 23 to 29\n- **Warning**: Migration can round oversized timestamps [link] · Location: `migrations/002_scheduled_ms.sql` [link] line 1\n- **Warning**: Concurrent startup can multiply delivery timestamps twice [link] · Location: `reports.py` [link] lines 13 to 20\n- **Warning**: Report outputs return milliseconds instead of documented seconds [link] · Location: `README.md` [link] line 14\n- **Warning**: Upgrading can silently round large scheduled timestamps [link] · Location: `migrations/002_scheduled_ms.sql` [link] line 1\n- **Warning**: Numeric-string timestamps can be stored as infinity [link] · Location: `reports.py` [link] lines 23 to 29\n\n### Change\n\nStore delivery schedules in milliseconds so reports queued within the same second can retain their time order.\n\n1 step · Open walkthrough [link]\n\nView review details [link]\n\n### Needs attention\n\n- 7 open findings need attention."
+    },
+    {
+      "item": "25c6f8.3",
+      "kind": "review",
+      "text": "**[reviewer]** has 7 new findings to review.\n\nView full review in [reviewer] [link]"
+    },
+    {
+      "item": "25c6f8.4",
+      "kind": "inline",
+      "text": "**Serious** · Scheduling can raise OverflowError for previously accepted timestamps\n\n`schedule` in `reports.py` [link] multiplies seconds by 1,000 before binding the result. An integer that fit in SQLite before this change can exceed its signed 64-bit range after conversion.\n\nThe scheduling command raises `OverflowError` and does not enqueue the report.\n\nValidate the timestamp against the representable millisecond range and return a clear error before binding it.\n\nView finding in [reviewer] [link]",
+      "location": "reports.py:27"
+    },
+    {
+      "item": "25c6f8.5",
+      "kind": "inline",
+      "text": "**Warning** · Worker skips due reports after timestamps switch to milliseconds\n\n`deliver_due` in `reports.py` [link] compares stored milliseconds against the documented seconds-based `--now` from `console.py` [link]. History and exports also return raw milliseconds despite the seconds contract in `README.md` [link].\n\nThe documented worker command leaves due jobs pending, and output consumers receive timestamps 1,000 times larger.\n\nConvert the worker cutoff to milliseconds and preserve seconds in public outputs, or update all consumers and document the new units.\n\nView finding in [reviewer] [link]\n\nAlso at:\n- `reports.py` [link] lines 42 to 50\n- `reports.py` [link] lines 53 to 58\n- `reports.py` [link] lines 61 to 65",
+      "location": "reports.py:27"
+    },
+    {
+      "item": "25c6f8.6",
+      "kind": "inline",
+      "text": "**Warning** · Migration can round oversized timestamps\n\n`migrations/002_scheduled_ms.sql` [link] multiplies stored seconds by 1,000 without checking the signed 64-bit range. SQLite evaluates overflowing products as floating-point values.\n\nAn existing timestamp can be silently rounded during migration.\n\nCheck the range before multiplying and abort the migration if any timestamp cannot be represented exactly as integer milliseconds.\n\nView finding in [reviewer] [link]",
+      "location": "migrations/002_scheduled_ms.sql:1"
+    },
+    {
+      "item": "25c6f8.7",
+      "kind": "inline",
+      "text": "**Warning** · Concurrent startup can multiply delivery timestamps twice\n\n`migrate` in `reports.py` [link] reads `user_version` before starting the transaction, so two console processes can both run `migrations/002_scheduled_ms.sql` [link].\n\nStored delivery timestamps become 1,000 times larger than intended and can delay delivery.\n\nAcquire the write lock with `BEGIN IMMEDIATE` before reading `user_version`, then apply the migration and update the version in that same transaction.\n\n<details>\n<summary>Details</summary>\n\nIf both processes read version 1, the second can execute its already-selected migration after the first commits. The update then multiplies timestamps that are already in milliseconds.\n\n</details>\n\nView finding in [reviewer] [link]\n\nAlso at:\n- `console.py` [link] lines 29 to 33",
+      "location": "migrations/002_scheduled_ms.sql:1"
+    },
+    {
+      "item": "25c6f8.8",
+      "kind": "inline",
+      "text": "**Warning** · Report outputs return milliseconds instead of documented seconds\n\n`history`, `write_export`, and `export_to_sink` in `reports.py` [link] expose stored milliseconds as `scheduled_at`, but `README.md` [link] still specifies Unix seconds.\n\nClients following the documentation interpret nonzero timestamps as 1,000 times their intended value.\n\nConvert `scheduled_at` back to seconds in all three outputs.\n\nView finding in [reviewer] [link]\n\nAlso at:\n- `console.py` [link] lines 29 to 43\n- `reports.py` [link] lines 38 to 65\n- `reports.py` [link] lines 53 to 58\n- `reports.py` [link] lines 61 to 65",
+      "location": "reports.py:27"
+    },
+    {
+      "item": "25c6f8.9",
+      "kind": "inline",
+      "text": "**Warning** · Upgrading can silently round large scheduled timestamps\n\n`migrations/002_scheduled_ms.sql` [link] multiplies legacy `scheduled_at` values without checking range. SQLite promotes overflowing products to `REAL`, which the column accepts.\n\nAn upgrade can commit a rounded timestamp in place of the original exact value.\n\nCheck the signed 64-bit millisecond range before updating and abort the migration if any timestamp cannot be converted exactly.\n\n<details>\n<summary>Details</summary>\n\nBefore this change, `schedule` in `reports.py` [link] stored signed 64-bit seconds directly. `main` in `console.py` [link] accepts integer seconds and runs `migrate` in `reports.py` [link] on database open; `migrate` advances the version in the same transaction as the conversion.\n\n</details>\n\nView finding in [reviewer] [link]",
+      "location": "migrations/002_scheduled_ms.sql:1"
+    },
+    {
+      "item": "25c6f8.10",
+      "kind": "inline",
+      "text": "**Warning** · Numeric-string timestamps can be stored as infinity\n\nIn `reports.py` [link], `schedule` repeats decimal timestamp strings 1,000 times instead of scaling their numeric value. SQLite can store the resulting oversized number as infinity.\n\nA report scheduled with a positive decimal string never becomes due at a finite time.\n\nParse decimal timestamp strings as integers before multiplying by 1,000.\n\n<details>\n<summary>Details</summary>\n\nBefore this change, `reports.py` [link] passed the string directly to SQLite, whose integer affinity is declared in `migrations/001_initial.sql` [link]. The only caller found, in `console.py` [link], parses the argument as an integer and does not trigger this defect.\n\n</details>\n\nView finding in [reviewer] [link]",
+      "location": "reports.py:27"
+    }
+  ]
+}

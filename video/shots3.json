@@ -1,0 +1,83 @@
+[
+ {
+  "name": "results-top",
+  "url": "file:///D:/intern-project/results/index.html",
+  "title": "AI Review Benchmark",
+  "seconds": 10,
+  "load": 4,
+  "actions": [
+   [
+    -1,
+    "zoom",
+    -2
+   ],
+   [
+    5,
+    "wheel",
+    4
+   ],
+   [
+    7.5,
+    "wheel",
+    4
+   ]
+  ]
+ },
+ {
+  "name": "results-p03",
+  "url": "file:///D:/intern-project/results/index.html#proofline/03/code",
+  "title": "AI Review Benchmark",
+  "seconds": 7,
+  "load": 4,
+  "actions": [
+   [
+    -1,
+    "zoom",
+    -2
+   ],
+   [
+    -1,
+    "wheel",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "results-c04s",
+  "url": "file:///D:/intern-project/results/index.html#coderabbit/04/snapshot",
+  "title": "AI Review Benchmark",
+  "seconds": 7,
+  "load": 4,
+  "actions": [
+   [
+    -1,
+    "zoom",
+    -2
+   ],
+   [
+    -1,
+    "wheel",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "results-p04s",
+  "url": "file:///D:/intern-project/results/index.html#proofline/04/snapshot",
+  "title": "AI Review Benchmark",
+  "seconds": 6,
+  "load": 4,
+  "actions": [
+   [
+    -1,
+    "zoom",
+    -2
+   ],
+   [
+    -1,
+    "wheel",
+    3
+   ]
+  ]
+ }
+]

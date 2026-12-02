@@ -3,3 +3,9 @@ __pycache__/
 /reports.sqlite
 /reports.sqlite-*
 .DS_Store
+.venv/
+.pytest_cache/
+*.tmp
+video/raw/
+video/out/
+video/qa/

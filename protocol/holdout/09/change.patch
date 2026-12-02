@@ -1,0 +1,20 @@
+diff --git a/migrations/002_scheduled_ms.sql b/migrations/002_scheduled_ms.sql
+new file mode 100644
+index 0000000..7daed23
+--- /dev/null
++++ b/migrations/002_scheduled_ms.sql
+@@ -0,0 +1 @@
++UPDATE deliveries SET scheduled_at = scheduled_at * 1000;
+diff --git a/reports.py b/reports.py
+index 7cd951c..e142288 100644
+--- a/reports.py
++++ b/reports.py
+@@ -24,7 +24,7 @@ def schedule(db, report, scheduled_at):
+     with db:
+         row = db.execute(
+             "INSERT INTO deliveries (report, scheduled_at, queue) VALUES (?, ?, ?)",
+-            (report, scheduled_at, DELIVERY_QUEUE),
++            (report, scheduled_at * 1000, DELIVERY_QUEUE),
+         )
+     return row.lastrowid
+ 

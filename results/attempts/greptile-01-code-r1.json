@@ -1,0 +1,38 @@
+{
+  "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+  "branch": "change-01",
+  "case": "01",
+  "collected_at": "2026-12-01T17:15:51Z",
+  "condition": "code",
+  "event_ids": [
+    "issue_comment:7318846119",
+    "review_comment:4757931560",
+    "review_comment:4757931572",
+    "review:6136167197",
+    "check_run:142828510596"
+  ],
+  "first_response_at": "2026-12-01T17:09:26Z",
+  "head_sha": "b42257746fa78caad922340082a2a27ed00cdeb8",
+  "id": "greptile-01-code-r1",
+  "notes": [
+    "unrecognized bot on PR: coderabbitai[bot]",
+    "excluded (setup deviation D1): CodeRabbit was also installed on this repo and posted before Greptile's first response on every PR",
+    "raw files: signed action links redacted (sha256 recomputed after redaction)"
+  ],
+  "opened_at": "2026-12-01T17:07:31Z",
+  "pr_number": 1,
+  "pr_url": "https://github.com/Sai-Prashanth123/report-service-3/pull/1",
+  "provider": "greptile",
+  "raw_sha256": {
+    "check_runs": "9939e699054549065faf7221a87a8b458984271d5c6e3b6df5a4494bbd4515ca",
+    "issue_comments": "f2c2da32998fff8aa454ec9933706fa66c0a5505b71a9b1d9e5c4c060261e2fd",
+    "pull": "eb0357709d999e0e250b1747b8a791efe371709ec91bef42cf0dbd87e7b1c413",
+    "review_comments": "cbbafb8997ac8d851a2d3953886428913705b8d9bb6e53d78b645132b0e48d0f",
+    "reviews": "1e71ded680903dee3b20531aaa7abf2a5801f98866fc3494049bf07fb24738ef",
+    "scored_events": "9d15eff01a157a457a8262f817fb9a50842f4eadc871d7dc86e213e4b14fd6b8"
+  },
+  "repeat": 1,
+  "repo": "Sai-Prashanth123/report-service-3",
+  "status": "excluded",
+  "triggered_at": "2026-12-01T17:07:31Z"
+}

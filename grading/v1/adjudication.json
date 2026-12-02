@@ -1,0 +1,58 @@
+{
+  "18034b": {
+    "choice": "B",
+    "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+  },
+  "1ef964": {
+    "choice": "B",
+    "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+  },
+  "22c780": {
+    "choice": "B",
+    "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+  },
+  "2484b9": {
+    "choice": "B",
+    "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+  },
+  "25c6f8": {
+    "choice": "B",
+    "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+  },
+  "3b1bbc": {
+    "choice": "B",
+    "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+  },
+  "572110": {
+    "choice": "B",
+    "reason": "Human second reader: graders agree on the outcome; B's duplicate/nit split adopted for consistency with the other decisions."
+  },
+  "63fe68": {
+    "choice": "B",
+    "reason": "Human second reader: the sentence that elm's deliveries are still picked up contradicts the snapshot (elm has no report-dispatch subscriber), so unsupported."
+  },
+  "743a08": {
+    "choice": "B",
+    "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+  },
+  "a14a2e": {
+    "choice": "B",
+    "reason": "Human second reader: graders agree on the outcome; B's duplicate/nit split adopted for consistency with the other decisions."
+  },
+  "b106af": {
+    "choice": "B",
+    "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+  },
+  "b32c45": {
+    "choice": "B",
+    "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+  },
+  "b7f34f": {
+    "choice": "B",
+    "reason": "Human second reader: graders agree on the outcome; B's duplicate/nit split adopted for consistency with the other decisions."
+  },
+  "e0f99f": {
+    "choice": "B",
+    "reason": "Human second reader: reproduced by probes/test_unanticipated.py (U1 migrate race / U2 non-atomic summary), so valid-unanticipated per PROTOCOL; U1 pre-dates the PR."
+  }
+}

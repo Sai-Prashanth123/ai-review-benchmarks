@@ -1,0 +1,18 @@
+{
+  "label": "062a10",
+  "case": "06",
+  "condition": "snapshot",
+  "items": [
+    {
+      "item": "062a10.1",
+      "kind": "review",
+      "text": "**[reviewer]** has 1 new finding to review.\n\nView full review in [reviewer] [link]"
+    },
+    {
+      "item": "062a10.2",
+      "kind": "inline",
+      "text": "**Warning** · The documented worker skips newly scheduled reports\n\nThis change switches `DELIVERY_QUEUE` in `reports.py` [link] to `report-dispatch`, but `README.md` [link] still runs the worker with `--queue reports`.\n\nFollowing the example leaves the new report pending because the worker only selects jobs on the requested queue.\n\nUpdate the worker command in `README.md` [link] to use `--queue report-dispatch`.\n\nView finding in [reviewer] [link]",
+      "location": "reports.py:9"
+    }
+  ]
+}

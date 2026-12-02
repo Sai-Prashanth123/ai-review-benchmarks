@@ -1,0 +1,74 @@
+[
+  {
+    "_links": {
+      "html": {
+        "href": "https://github.com/Sai-Prashanth123/report-service-8/pull/10#discussion_r4758650036"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/Sai-Prashanth123/report-service-8/pulls/10"
+      },
+      "self": {
+        "href": "https://api.github.com/repos/Sai-Prashanth123/report-service-8/pulls/comments/4758650036"
+      }
+    },
+    "author_association": "NONE",
+    "body": "<!-- proofline:finding-series=01a232c7-fc7f-7595-8073-535de6edd5cd -->\n<!-- proofline:finding-state=NEW -->\n**Warning** · Pending total can disagree with per-queue counts\n\n`summary` in [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/2a3f4bad82587e25c0f4d8035c809c571e6cab53/reports.py#L68-L89) reads the total and queue counts in separate SQLite snapshots when called by `main` in [`console.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/2a3f4bad82587e25c0f4d8035c809c571e6cab53/console.py#L30-L41).\n\nA delivery committed between queries can make `pending` exceed the sum of `pending_by_queue`.\n\nCompute both counts in one SQL statement or read them within one explicit transaction.\n\n<details>\n<summary>Details</summary>\n\nThe default SQLite connection in [`console.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/2a3f4bad82587e25c0f4d8035c809c571e6cab53/console.py#L30-L41) does not start a transaction for these reads. A concurrent `work` invocation on the same database can commit the update in `deliver_due` in [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/2a3f4bad82587e25c0f4d8035c809c571e6cab53/reports.py#L68-L89) after the first query finishes.\n\n</details>\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-6560-74ba-b826-319b7b031a28/findings/01a232c7-fc83-76ae-b559-9f8c5d08ec77)",
+    "commit_id": "2a3f4bad82587e25c0f4d8035c809c571e6cab53",
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": [],
+    "created_at": "2026-12-01T18:05:49Z",
+    "diff_hunk": "@@ -83,4 +83,7 @@ def summary(db):\n     sent, waiting = db.execute(\n         \"SELECT count(delivered_at), count(*) - count(delivered_at) FROM deliveries\"\n     ).fetchone()\n-    return {\"delivered\": sent, \"pending\": waiting}\n+    by_queue = dict(db.execute(",
+    "html_url": "https://github.com/Sai-Prashanth123/report-service-8/pull/10#discussion_r4758650036",
+    "id": 4758650036,
+    "is_copilot_code_review": false,
+    "line": 86,
+    "node_id": "PRRC_kwDOWDH4pc8AAAABG6M8tA",
+    "original_commit_id": "2a3f4bad82587e25c0f4d8035c809c571e6cab53",
+    "original_line": 86,
+    "original_position": 5,
+    "original_start_line": null,
+    "path": "reports.py",
+    "position": 5,
+    "pull_request_review_id": 6137102763,
+    "pull_request_url": "https://api.github.com/repos/Sai-Prashanth123/report-service-8/pulls/10",
+    "reactions": {
+      "+1": 0,
+      "-1": 0,
+      "confused": 0,
+      "eyes": 0,
+      "heart": 0,
+      "hooray": 0,
+      "laugh": 0,
+      "rocket": 0,
+      "total_count": 0,
+      "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-8/pulls/comments/4758650036/reactions"
+    },
+    "side": "RIGHT",
+    "start_line": null,
+    "start_side": null,
+    "subject_type": "line",
+    "updated_at": "2026-12-01T18:05:49Z",
+    "url": "https://api.github.com/repos/Sai-Prashanth123/report-service-8/pulls/comments/4758650036",
+    "user": {
+      "avatar_url": "https://avatars.githubusercontent.com/in/4636559?v=4",
+      "events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/events{/privacy}",
+      "followers_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/followers",
+      "following_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/following{/other_user}",
+      "gists_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/apps/prooflinedev",
+      "id": 318282779,
+      "login": "prooflinedev[bot]",
+      "node_id": "BOT_kgDOEvicGw",
+      "organizations_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/orgs",
+      "received_events_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/received_events",
+      "repos_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/prooflinedev%5Bbot%5D/subscriptions",
+      "type": "Bot",
+      "url": "https://api.github.com/users/prooflinedev%5Bbot%5D",
+      "user_view_type": "public"
+    }
+  }
+]

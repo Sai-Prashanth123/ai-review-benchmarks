@@ -1,0 +1,33 @@
+{
+  "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+  "branch": "change-05-ctx",
+  "case": "05",
+  "collected_at": "2026-12-01T18:33:50Z",
+  "condition": "snapshot",
+  "event_ids": [],
+  "first_response_at": null,
+  "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+  "id": "proofline-05-snapshot-r1",
+  "notes": [
+    "unrecognized bot on PR: coderabbitai[bot]",
+    "unrecognized bot on PR: greptile-apps[bot]",
+    "raw files: signed action links redacted (sha256 recomputed after redaction)",
+    "status restored to excluded (D1-D3); an earlier collect had reopened it as timeout"
+  ],
+  "opened_at": "2026-12-01T17:05:07Z",
+  "pr_number": 12,
+  "pr_url": "https://github.com/Sai-Prashanth123/report-service-1/pull/12",
+  "provider": "proofline",
+  "raw_sha256": {
+    "check_runs": "ef1429b05e0e4e522e142c926ed855623e244b62d996361c9c82824c8f096b06",
+    "issue_comments": "c9e942ba754d846425bc9f8044bd1b269f5322bf2dd1d1455aab177bb72c3365",
+    "pull": "4653a87b50e23bed07a801f52fed9dba17efb50c5bf9f6060b2e53e8a61c4900",
+    "review_comments": "6f03167b025d7f4b54d0d38cf8f0f1f513ca688d0e9a89a5562aa2f12fcdf726",
+    "reviews": "c5765b37d82b01c74b4038001e187042bb2c3bf451850077666df90e69cdb232",
+    "scored_events": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "repeat": 1,
+  "repo": "Sai-Prashanth123/report-service-1",
+  "status": "excluded",
+  "triggered_at": "2026-12-01T17:05:07Z"
+}

@@ -1,0 +1,104 @@
+[
+  {
+    "at": "2026-12-01T18:02:29Z",
+    "body": "<!-- proofline:deep-review-announcement -->\nProofline ran a Deep Review of [`88320f2`](https://github.com/Sai-Prashanth123/report-service-8/commit/88320f2905678b209c982f4ea65e9cf1b1fa485d) because it changes a database migration. [View the review in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-4893-7627-a5a3-ae1131140504)",
+    "id": "issue_comment:7320304105",
+    "kind": "comment",
+    "updated_at": "2026-12-01T18:31:05Z",
+    "url": "https://github.com/Sai-Prashanth123/report-service-8/pull/9#issuecomment-7320304105"
+  },
+  {
+    "at": "2026-12-01T18:30:59Z",
+    "body": "Proofline review finished: 7 findings in this run\n\n### Findings\n\n- **Serious**: [Scheduling can raise OverflowError for previously accepted timestamps](https://github.com/Sai-Prashanth123/report-service-8/pull/9#discussion_r4758979765) · Location: [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/reports.py#L23-L29) lines 23 to 29\n- **Warning**: [Worker skips due reports after timestamps switch to milliseconds](https://github.com/Sai-Prashanth123/report-service-8/pull/9#discussion_r4758979779) · Location: [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/reports.py#L23-L29) lines 23 to 29\n- **Warning**: [Migration can round oversized timestamps](https://github.com/Sai-Prashanth123/report-service-8/pull/9#discussion_r4758979796) · Location: [`migrations/002_scheduled_ms.sql`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/migrations/002_scheduled_ms.sql#L1) line 1\n- **Warning**: [Concurrent startup can multiply delivery timestamps twice](https://github.com/Sai-Prashanth123/report-service-8/pull/9#discussion_r4758979807) · Location: [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/reports.py#L13-L20) lines 13 to 20\n- **Warning**: [Report outputs return milliseconds instead of documented seconds](https://github.com/Sai-Prashanth123/report-service-8/pull/9#discussion_r4758979821) · Location: [`README.md`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/README.md?plain=1#L14) line 14\n- **Warning**: [Upgrading can silently round large scheduled timestamps](https://github.com/Sai-Prashanth123/report-service-8/pull/9#discussion_r4758979843) · Location: [`migrations/002_scheduled_ms.sql`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/migrations/002_scheduled_ms.sql#L1) line 1\n- **Warning**: [Numeric-string timestamps can be stored as infinity](https://github.com/Sai-Prashanth123/report-service-8/pull/9#discussion_r4758979861) · Location: [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/reports.py#L23-L29) lines 23 to 29\n\n### Change\n\nStore delivery schedules in milliseconds so reports queued within the same second can retain their time order.\n\n1 step · [Open walkthrough](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-4893-7627-a5a3-ae1131140504/walkthrough?from=check)\n\n[View review details](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-4893-7627-a5a3-ae1131140504)\n\n### Needs attention\n\n- 7 open findings need attention.\n\n",
+    "conclusion": "success",
+    "id": "check_run:142861399872",
+    "kind": "check",
+    "url": "https://github.com/Sai-Prashanth123/report-service-8/runs/142861399872"
+  },
+  {
+    "at": "2026-12-01T18:31:02Z",
+    "body": "<!-- proofline:review-comment -->\n<!-- proofline:review-publication:f3efcb73-aa0f-4144-89f3-c54902249731 -->\n**Proofline** has 7 new findings to review.\n\n[View full review in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-4893-7627-a5a3-ae1131140504)\n\n<!-- proofline:published-findings -->\n<!-- proofline:published-finding-series=01a232cd-e08c-724e-85d5-b793c185c187 -->\n<!-- proofline:published-thread-series=01a232cd-e08c-724e-85d5-b793c185c187 -->\n<!-- proofline:published-finding-series=01a232cd-e085-73dd-84e9-1adf77ad5618 -->\n<!-- proofline:published-thread-series=01a232cd-e085-73dd-84e9-1adf77ad5618 -->\n<!-- proofline:published-finding-series=01a232cd-e08b-70a3-875a-af88060d6e3f -->\n<!-- proofline:published-thread-series=01a232cd-e08b-70a3-875a-af88060d6e3f -->\n<!-- proofline:published-finding-series=01a232df-cc5d-70e4-ad21-733e677ec9d4 -->\n<!-- proofline:published-thread-series=01a232df-cc5d-70e4-ad21-733e677ec9d4 -->\n<!-- proofline:published-finding-series=01a232df-cc63-7164-8df9-12081bf160cf -->\n<!-- proofline:published-thread-series=01a232df-cc63-7164-8df9-12081bf160cf -->\n<!-- proofline:published-finding-series=01a232df-cc64-7443-b573-f3a35cb837d4 -->\n<!-- proofline:published-thread-series=01a232df-cc64-7443-b573-f3a35cb837d4 -->\n<!-- proofline:published-finding-series=01a232df-cc66-70f2-bafc-0cf5c4930f8c -->\n<!-- proofline:published-thread-series=01a232df-cc66-70f2-bafc-0cf5c4930f8c -->\n<!-- /proofline:published-findings -->\n<!-- proofline:published-code=01a232cd-e0ab-76ae-895c-a6ade4cdc2de -->\n<!-- proofline:published-code-thread=01a232cd-e0ab-76ae-895c-a6ade4cdc2de -->\n<!-- proofline:published-code=01a232cd-e08d-771e-a88a-eb6faf9f17e9 -->\n<!-- proofline:published-code-thread=01a232cd-e08d-771e-a88a-eb6faf9f17e9 -->\n<!-- proofline:published-code=01a232cd-e0a2-77c0-9b01-5e35908ddf01 -->\n<!-- proofline:published-code-thread=01a232cd-e0a2-77c0-9b01-5e35908ddf01 -->\n<!-- proofline:published-code=01a232df-cc68-7105-aedf-b15358bca943 -->\n<!-- proofline:published-code-thread=01a232df-cc68-7105-aedf-b15358bca943 -->\n<!-- proofline:published-code=01a232df-cc88-76ca-9bf2-de7d034afecf -->\n<!-- proofline:published-code-thread=01a232df-cc88-76ca-9bf2-de7d034afecf -->\n<!-- proofline:published-code=01a232df-cc98-7519-af31-415bf1df2637 -->\n<!-- proofline:published-code-thread=01a232df-cc98-7519-af31-415bf1df2637 -->\n<!-- proofline:published-code=01a232df-cca5-76ab-b186-84fa5a48b548 -->\n<!-- proofline:published-code-thread=01a232df-cca5-76ab-b186-84fa5a48b548 -->",
+    "id": "review:6137519106",
+    "kind": "review",
+    "review_id": 6137519106,
+    "state": "COMMENTED",
+    "url": "https://github.com/Sai-Prashanth123/report-service-8/pull/9#pullrequestreview-6137519106"
+  },
+  {
+    "at": "2026-12-01T18:31:02Z",
+    "body": "<!-- proofline:finding-series=01a232cd-e08c-724e-85d5-b793c185c187 -->\n<!-- proofline:finding-state=NEW -->\n**Serious** · Scheduling can raise OverflowError for previously accepted timestamps\n\n`schedule` in [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/reports.py#L23-L29) multiplies seconds by 1,000 before binding the result. An integer that fit in SQLite before this change can exceed its signed 64-bit range after conversion.\n\nThe scheduling command raises `OverflowError` and does not enqueue the report.\n\nValidate the timestamp against the representable millisecond range and return a clear error before binding it.\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-4893-7627-a5a3-ae1131140504/findings/01a232cd-e0ab-76ae-895c-a6ade4cdc2de)",
+    "id": "review_comment:4758979765",
+    "in_reply_to": null,
+    "kind": "inline",
+    "line": 27,
+    "path": "reports.py",
+    "review_id": 6137519106,
+    "url": "https://github.com/Sai-Prashanth123/report-service-8/pull/9#discussion_r4758979765"
+  },
+  {
+    "at": "2026-12-01T18:31:02Z",
+    "body": "<!-- proofline:finding-series=01a232cd-e085-73dd-84e9-1adf77ad5618 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** · Worker skips due reports after timestamps switch to milliseconds\n\n`deliver_due` in [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/reports.py#L23-L29) compares stored milliseconds against the documented seconds-based `--now` from [`console.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/console.py#L29-L35). History and exports also return raw milliseconds despite the seconds contract in [`README.md`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/README.md?plain=1#L5-L14).\n\nThe documented worker command leaves due jobs pending, and output consumers receive timestamps 1,000 times larger.\n\nConvert the worker cutoff to milliseconds and preserve seconds in public outputs, or update all consumers and document the new units.\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-4893-7627-a5a3-ae1131140504/findings/01a232cd-e08d-771e-a88a-eb6faf9f17e9)\n\nAlso at:\n- [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/reports.py#L42-L50) lines 42 to 50\n- [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/reports.py#L53-L58) lines 53 to 58\n- [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/reports.py#L61-L65) lines 61 to 65",
+    "id": "review_comment:4758979779",
+    "in_reply_to": null,
+    "kind": "inline",
+    "line": 27,
+    "path": "reports.py",
+    "review_id": 6137519106,
+    "url": "https://github.com/Sai-Prashanth123/report-service-8/pull/9#discussion_r4758979779"
+  },
+  {
+    "at": "2026-12-01T18:31:02Z",
+    "body": "<!-- proofline:finding-series=01a232cd-e08b-70a3-875a-af88060d6e3f -->\n<!-- proofline:finding-state=NEW -->\n**Warning** · Migration can round oversized timestamps\n\n[`migrations/002_scheduled_ms.sql`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/migrations/002_scheduled_ms.sql#L1) multiplies stored seconds by 1,000 without checking the signed 64-bit range. SQLite evaluates overflowing products as floating-point values.\n\nAn existing timestamp can be silently rounded during migration.\n\nCheck the range before multiplying and abort the migration if any timestamp cannot be represented exactly as integer milliseconds.\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-4893-7627-a5a3-ae1131140504/findings/01a232cd-e0a2-77c0-9b01-5e35908ddf01)",
+    "id": "review_comment:4758979796",
+    "in_reply_to": null,
+    "kind": "inline",
+    "line": 1,
+    "path": "migrations/002_scheduled_ms.sql",
+    "review_id": 6137519106,
+    "url": "https://github.com/Sai-Prashanth123/report-service-8/pull/9#discussion_r4758979796"
+  },
+  {
+    "at": "2026-12-01T18:31:02Z",
+    "body": "<!-- proofline:finding-series=01a232df-cc5d-70e4-ad21-733e677ec9d4 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** · Concurrent startup can multiply delivery timestamps twice\n\n`migrate` in [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/reports.py#L13-L20) reads `user_version` before starting the transaction, so two console processes can both run [`migrations/002_scheduled_ms.sql`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/migrations/002_scheduled_ms.sql#L1).\n\nStored delivery timestamps become 1,000 times larger than intended and can delay delivery.\n\nAcquire the write lock with `BEGIN IMMEDIATE` before reading `user_version`, then apply the migration and update the version in that same transaction.\n\n<details>\n<summary>Details</summary>\n\nIf both processes read version 1, the second can execute its already-selected migration after the first commits. The update then multiplies timestamps that are already in milliseconds.\n\n</details>\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-4893-7627-a5a3-ae1131140504/findings/01a232df-cc68-7105-aedf-b15358bca943)\n\nAlso at:\n- [`console.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/console.py#L29-L33) lines 29 to 33",
+    "id": "review_comment:4758979807",
+    "in_reply_to": null,
+    "kind": "inline",
+    "line": 1,
+    "path": "migrations/002_scheduled_ms.sql",
+    "review_id": 6137519106,
+    "url": "https://github.com/Sai-Prashanth123/report-service-8/pull/9#discussion_r4758979807"
+  },
+  {
+    "at": "2026-12-01T18:31:02Z",
+    "body": "<!-- proofline:finding-series=01a232df-cc63-7164-8df9-12081bf160cf -->\n<!-- proofline:finding-state=NEW -->\n**Warning** · Report outputs return milliseconds instead of documented seconds\n\n`history`, `write_export`, and `export_to_sink` in [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/reports.py#L27) expose stored milliseconds as `scheduled_at`, but [`README.md`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/README.md?plain=1#L14) still specifies Unix seconds.\n\nClients following the documentation interpret nonzero timestamps as 1,000 times their intended value.\n\nConvert `scheduled_at` back to seconds in all three outputs.\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-4893-7627-a5a3-ae1131140504/findings/01a232df-cc88-76ca-9bf2-de7d034afecf)\n\nAlso at:\n- [`console.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/console.py#L29-L43) lines 29 to 43\n- [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/reports.py#L38-L65) lines 38 to 65\n- [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/reports.py#L53-L58) lines 53 to 58\n- [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/reports.py#L61-L65) lines 61 to 65",
+    "id": "review_comment:4758979821",
+    "in_reply_to": null,
+    "kind": "inline",
+    "line": 27,
+    "path": "reports.py",
+    "review_id": 6137519106,
+    "url": "https://github.com/Sai-Prashanth123/report-service-8/pull/9#discussion_r4758979821"
+  },
+  {
+    "at": "2026-12-01T18:31:02Z",
+    "body": "<!-- proofline:finding-series=01a232df-cc64-7443-b573-f3a35cb837d4 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** · Upgrading can silently round large scheduled timestamps\n\n[`migrations/002_scheduled_ms.sql`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/migrations/002_scheduled_ms.sql#L1) multiplies legacy `scheduled_at` values without checking range. SQLite promotes overflowing products to `REAL`, which the column accepts.\n\nAn upgrade can commit a rounded timestamp in place of the original exact value.\n\nCheck the signed 64-bit millisecond range before updating and abort the migration if any timestamp cannot be converted exactly.\n\n<details>\n<summary>Details</summary>\n\nBefore this change, `schedule` in [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/reports.py#L13-L20) stored signed 64-bit seconds directly. `main` in [`console.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/console.py#L29-L33) accepts integer seconds and runs `migrate` in [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/reports.py#L13-L20) on database open; `migrate` advances the version in the same transaction as the conversion.\n\n</details>\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-4893-7627-a5a3-ae1131140504/findings/01a232df-cc98-7519-af31-415bf1df2637)",
+    "id": "review_comment:4758979843",
+    "in_reply_to": null,
+    "kind": "inline",
+    "line": 1,
+    "path": "migrations/002_scheduled_ms.sql",
+    "review_id": 6137519106,
+    "url": "https://github.com/Sai-Prashanth123/report-service-8/pull/9#discussion_r4758979843"
+  },
+  {
+    "at": "2026-12-01T18:31:02Z",
+    "body": "<!-- proofline:finding-series=01a232df-cc66-70f2-bafc-0cf5c4930f8c -->\n<!-- proofline:finding-state=NEW -->\n**Warning** · Numeric-string timestamps can be stored as infinity\n\nIn [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/reports.py#L23-L29), `schedule` repeats decimal timestamp strings 1,000 times instead of scaling their numeric value. SQLite can store the resulting oversized number as infinity.\n\nA report scheduled with a positive decimal string never becomes due at a finite time.\n\nParse decimal timestamp strings as integers before multiplying by 1,000.\n\n<details>\n<summary>Details</summary>\n\nBefore this change, [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/reports.py#L23-L29) passed the string directly to SQLite, whose integer affinity is declared in [`migrations/001_initial.sql`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/migrations/001_initial.sql#L1-L8). The only caller found, in [`console.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/88320f2905678b209c982f4ea65e9cf1b1fa485d/console.py#L17-L19), parses the argument as an integer and does not trigger this defect.\n\n</details>\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-4893-7627-a5a3-ae1131140504/findings/01a232df-cca5-76ab-b186-84fa5a48b548)",
+    "id": "review_comment:4758979861",
+    "in_reply_to": null,
+    "kind": "inline",
+    "line": 27,
+    "path": "reports.py",
+    "review_id": 6137519106,
+    "url": "https://github.com/Sai-Prashanth123/report-service-8/pull/9#discussion_r4758979861"
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+  "branch": "change-09-r2",
+  "case": "09",
+  "collected_at": "2026-12-01T18:35:05Z",
+  "condition": "code",
+  "event_ids": [
+    "issue_comment:7319473548"
+  ],
+  "first_response_at": "2026-12-01T17:32:56Z",
+  "head_sha": "88320f2905678b209c982f4ea65e9cf1b1fa485d",
+  "id": "proofline-09-code-r2",
+  "notes": [
+    "unrecognized bot on PR: coderabbitai[bot]",
+    "exposed repeat (D3): CodeRabbit commented on this PR before Proofline's review comment"
+  ],
+  "opened_at": "2026-12-01T17:24:50Z",
+  "pr_number": 9,
+  "pr_url": "https://github.com/Sai-Prashanth123/report-service-6/pull/9",
+  "provider": "proofline",
+  "raw_sha256": {
+    "check_runs": "bc2963f9bc5df4d689b59dfec373e974787c45ba079d81d24c9cf9a4c76fd454",
+    "issue_comments": "2de14788df1268ae58627ac93770ce8c1edb53d438e1a2accbc8d8e4ce594059",
+    "pull": "ac5ae42be6e5d13edfb33ff214445915b41143fbf5988cf31d418b4d14c930d8",
+    "review_comments": "283a1ff20d8d303d27136f64f5e87794c93714502c724b35cfee060318a787bf",
+    "reviews": "3df1db2e667173ed175bd957555866d750b334c14e8ece32e2fac84a15fd8e24",
+    "scored_events": "ca3b85148e15a6ff5e747210aacfcaefc4256fbb0087a1edee54251d264e1259"
+  },
+  "repeat": 2,
+  "repo": "Sai-Prashanth123/report-service-6",
+  "status": "error",
+  "triggered_at": "2026-12-01T17:24:50Z"
+}

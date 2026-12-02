@@ -1,0 +1,22 @@
+[
+  {
+    "at": "2026-12-01T18:10:25Z",
+    "body": "<!-- proofline:review-comment -->\n<!-- proofline:review-publication:edbdf931-8999-450c-a7ef-466fe57a29c3 -->\n**Proofline** has 1 new finding to review.\n\n[View full review in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-ac30-7334-8523-37ca802ca281)\n\n<!-- proofline:published-findings -->\n<!-- proofline:published-finding-series=01a232cc-818f-73b7-82b2-9a05295a789e -->\n<!-- proofline:published-thread-series=01a232cc-818f-73b7-82b2-9a05295a789e -->\n<!-- /proofline:published-findings -->\n<!-- proofline:published-code=01a232cc-8193-73c5-a998-b2b41f21e5a2 -->\n<!-- proofline:published-code-thread=01a232cc-8193-73c5-a998-b2b41f21e5a2 -->",
+    "id": "review:6137187655",
+    "kind": "review",
+    "review_id": 6137187655,
+    "state": "COMMENTED",
+    "url": "https://github.com/Sai-Prashanth123/report-service-8/pull/13#pullrequestreview-6137187655"
+  },
+  {
+    "at": "2026-12-01T18:10:26Z",
+    "body": "<!-- proofline:finding-series=01a232cc-818f-73b7-82b2-9a05295a789e -->\n<!-- proofline:finding-state=NEW -->\n**Warning** · The documented worker skips newly scheduled reports\n\nThis change switches `DELIVERY_QUEUE` in [`reports.py`](https://github.com/Sai-Prashanth123/report-service-8/blob/fcb0c2a94196532d3d49af8d99d731474b00c1c2/reports.py#L9) to `report-dispatch`, but [`README.md`](https://github.com/Sai-Prashanth123/report-service-8/blob/fcb0c2a94196532d3d49af8d99d731474b00c1c2/README.md?plain=1#L5-L8) still runs the worker with `--queue reports`.\n\nFollowing the example leaves the new report pending because the worker only selects jobs on the requested queue.\n\nUpdate the worker command in [`README.md`](https://github.com/Sai-Prashanth123/report-service-8/blob/fcb0c2a94196532d3d49af8d99d731474b00c1c2/README.md?plain=1#L5-L8) to use `--queue report-dispatch`.\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a2329b-fb72-75cc-ba93-2a436b5696ef/reviews/01a232be-ac30-7334-8523-37ca802ca281/findings/01a232cc-8193-73c5-a998-b2b41f21e5a2)",
+    "id": "review_comment:4758708692",
+    "in_reply_to": null,
+    "kind": "inline",
+    "line": 9,
+    "path": "reports.py",
+    "review_id": 6137187655,
+    "url": "https://github.com/Sai-Prashanth123/report-service-8/pull/13#discussion_r4758708692"
+  }
+]
