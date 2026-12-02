@@ -49,7 +49,7 @@ sample	UNKNOWN STEP	2026-12-01T16:59:09.6439803Z   set-safe-directory: true
 sample	UNKNOWN STEP	2026-12-01T16:59:09.6440337Z   allow-unsafe-pr-checkout: false
 sample	UNKNOWN STEP	2026-12-01T16:59:09.6441246Z env:
 sample	UNKNOWN STEP	2026-12-01T16:59:09.6441680Z   AWS_REGION: us-east-1
-sample	UNKNOWN STEP	2026-12-01T16:59:09.6442518Z   RUNTIME_ROLE: arn:aws:iam::146183084568:role/ai-review-bench-github-RuntimeRole-LD23ZwKP30c1
+sample	UNKNOWN STEP	2026-12-01T16:59:09.6442518Z   RUNTIME_ROLE: arn:aws:iam::<aws-account-id>:role/ai-review-bench-github-RuntimeRole-LD23ZwKP30c1
 sample	UNKNOWN STEP	2026-12-01T16:59:09.6443560Z   STACK: ai-review-bench
 sample	UNKNOWN STEP	2026-12-01T16:59:09.6444033Z ##[endgroup]
 sample	UNKNOWN STEP	2026-12-01T16:59:09.9710060Z Syncing repository: Sai-Prashanth123/ai-review-benchmarks
@@ -151,12 +151,12 @@ sample	UNKNOWN STEP	2026-12-01T16:59:10.6634156Z Removing credentials config '/h
 sample	UNKNOWN STEP	2026-12-01T16:59:10.6646543Z ##[endgroup]
 sample	UNKNOWN STEP	2026-12-01T16:59:10.7220435Z ##[group]Run aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd
 sample	UNKNOWN STEP	2026-12-01T16:59:10.7222324Z with:
-sample	UNKNOWN STEP	2026-12-01T16:59:10.7224035Z   role-to-assume: arn:aws:iam::146183084568:role/ai-review-bench-github-DeploymentRole-I4fp2dLSfYBI
+sample	UNKNOWN STEP	2026-12-01T16:59:10.7224035Z   role-to-assume: arn:aws:iam::<aws-account-id>:role/ai-review-bench-github-DeploymentRole-I4fp2dLSfYBI
 sample	UNKNOWN STEP	2026-12-01T16:59:10.7225960Z   aws-region: us-east-1
 sample	UNKNOWN STEP	2026-12-01T16:59:10.7226884Z   audience: sts.amazonaws.com
 sample	UNKNOWN STEP	2026-12-01T16:59:10.7227833Z env:
 sample	UNKNOWN STEP	2026-12-01T16:59:10.7228575Z   AWS_REGION: us-east-1
-sample	UNKNOWN STEP	2026-12-01T16:59:10.7230180Z   RUNTIME_ROLE: arn:aws:iam::146183084568:role/ai-review-bench-github-RuntimeRole-LD23ZwKP30c1
+sample	UNKNOWN STEP	2026-12-01T16:59:10.7230180Z   RUNTIME_ROLE: arn:aws:iam::<aws-account-id>:role/ai-review-bench-github-RuntimeRole-LD23ZwKP30c1
 sample	UNKNOWN STEP	2026-12-01T16:59:10.7232011Z   STACK: ai-review-bench
 sample	UNKNOWN STEP	2026-12-01T16:59:10.7232927Z ##[endgroup]
 sample	UNKNOWN STEP	2026-12-01T16:59:11.0023955Z Assuming role with OIDC
@@ -166,7 +166,7 @@ sample	UNKNOWN STEP	2026-12-01T16:59:11.1815710Z ^[[36;1mpython3 aws/deploy.py d
 sample	UNKNOWN STEP	2026-12-01T16:59:11.1854547Z shell: /usr/bin/bash -e {0}
 sample	UNKNOWN STEP	2026-12-01T16:59:11.1855089Z env:
 sample	UNKNOWN STEP	2026-12-01T16:59:11.1855533Z   AWS_REGION: us-east-1
-sample	UNKNOWN STEP	2026-12-01T16:59:11.1856238Z   RUNTIME_ROLE: arn:aws:iam::146183084568:role/ai-review-bench-github-RuntimeRole-LD23ZwKP30c1
+sample	UNKNOWN STEP	2026-12-01T16:59:11.1856238Z   RUNTIME_ROLE: arn:aws:iam::<aws-account-id>:role/ai-review-bench-github-RuntimeRole-LD23ZwKP30c1
 sample	UNKNOWN STEP	2026-12-01T16:59:11.1857000Z   STACK: ai-review-bench
 sample	UNKNOWN STEP	2026-12-01T16:59:11.1857497Z   AWS_DEFAULT_REGION: us-east-1
 sample	UNKNOWN STEP	2026-12-01T16:59:11.1858385Z   AWS_ACCESS_KEY_ID: ***

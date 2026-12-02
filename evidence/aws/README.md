@@ -1,6 +1,6 @@
 # AWS deployment trace
 
-Account `146183084568`, region `us-east-1`, stack `ai-review-bench`. All of this ran on 2026-12-01. Each fact below is labeled with its source: **live** (observed from AWS or GitHub) or **snapshot** (synthetic input supplied with the case).
+Account `<aws-account-id>`, region `us-east-1`, stack `ai-review-bench`. All of this ran on 2026-12-01. Each fact below is labeled with its source: **live** (observed from AWS or GitHub) or **snapshot** (synthetic input supplied with the case).
 
 ## One commit from PR to verified invocation (live)
 

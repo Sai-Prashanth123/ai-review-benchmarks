@@ -49,7 +49,7 @@ sample	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-01T
 sample	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-01T16:55:40.7924319Z   allow-unsafe-pr-checkout: false
 sample	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-01T16:55:40.7924926Z env:
 sample	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-01T16:55:40.7925203Z   AWS_REGION: us-east-1
-sample	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-01T16:55:40.7925717Z   RUNTIME_ROLE: arn:aws:iam::146183084568:role/ai-review-bench-github-RuntimeRole-LD23ZwKP30c1
+sample	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-01T16:55:40.7925717Z   RUNTIME_ROLE: arn:aws:iam::<aws-account-id>:role/ai-review-bench-github-RuntimeRole-LD23ZwKP30c1
 sample	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-01T16:55:40.7926320Z   STACK: ai-review-bench
 sample	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-01T16:55:40.7926712Z ##[endgroup]
 sample	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-01T16:55:41.0081455Z Syncing repository: Sai-Prashanth123/ai-review-benchmarks
@@ -155,7 +155,7 @@ sample	Check the artifact before deploying	2026-12-01T16:55:41.6435414Z ^[[36;1m
 sample	Check the artifact before deploying	2026-12-01T16:55:41.6468909Z shell: /usr/bin/bash -e {0}
 sample	Check the artifact before deploying	2026-12-01T16:55:41.6469599Z env:
 sample	Check the artifact before deploying	2026-12-01T16:55:41.6470141Z   AWS_REGION: us-east-1
-sample	Check the artifact before deploying	2026-12-01T16:55:41.6471242Z   RUNTIME_ROLE: arn:aws:iam::146183084568:role/ai-review-bench-github-RuntimeRole-LD23ZwKP30c1
+sample	Check the artifact before deploying	2026-12-01T16:55:41.6471242Z   RUNTIME_ROLE: arn:aws:iam::<aws-account-id>:role/ai-review-bench-github-RuntimeRole-LD23ZwKP30c1
 sample	Check the artifact before deploying	2026-12-01T16:55:41.6472506Z   STACK: ai-review-bench
 sample	Check the artifact before deploying	2026-12-01T16:55:41.6473161Z ##[endgroup]
 sample	Check the artifact before deploying	2026-12-01T16:55:41.8729481Z {
@@ -171,12 +171,12 @@ sample	Check the artifact before deploying	2026-12-01T16:55:41.8743790Z   }
 sample	Check the artifact before deploying	2026-12-01T16:55:41.8744355Z }
 sample	Assume this repository's AWS role	﻿2026-12-01T16:55:41.8980880Z ##[group]Run aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd
 sample	Assume this repository's AWS role	2026-12-01T16:55:41.8982144Z with:
-sample	Assume this repository's AWS role	2026-12-01T16:55:41.8983117Z   role-to-assume: arn:aws:iam::146183084568:role/ai-review-bench-github-DeploymentRole-I4fp2dLSfYBI
+sample	Assume this repository's AWS role	2026-12-01T16:55:41.8983117Z   role-to-assume: arn:aws:iam::<aws-account-id>:role/ai-review-bench-github-DeploymentRole-I4fp2dLSfYBI
 sample	Assume this repository's AWS role	2026-12-01T16:55:41.8984313Z   aws-region: us-east-1
 sample	Assume this repository's AWS role	2026-12-01T16:55:41.8984926Z   audience: sts.amazonaws.com
 sample	Assume this repository's AWS role	2026-12-01T16:55:41.8985552Z env:
 sample	Assume this repository's AWS role	2026-12-01T16:55:41.8986081Z   AWS_REGION: us-east-1
-sample	Assume this repository's AWS role	2026-12-01T16:55:41.8987175Z   RUNTIME_ROLE: arn:aws:iam::146183084568:role/ai-review-bench-github-RuntimeRole-LD23ZwKP30c1
+sample	Assume this repository's AWS role	2026-12-01T16:55:41.8987175Z   RUNTIME_ROLE: arn:aws:iam::<aws-account-id>:role/ai-review-bench-github-RuntimeRole-LD23ZwKP30c1
 sample	Assume this repository's AWS role	2026-12-01T16:55:41.8988310Z   STACK: ai-review-bench
 sample	Assume this repository's AWS role	2026-12-01T16:55:41.8988906Z ##[endgroup]
 sample	Assume this repository's AWS role	2026-12-01T16:55:42.1321272Z Assuming role with OIDC
@@ -187,7 +187,7 @@ sample	Deploy and verify one report	2026-12-01T16:55:42.3025229Z ^[[36;1mpython3
 sample	Deploy and verify one report	2026-12-01T16:55:42.3057746Z shell: /usr/bin/bash -e {0}
 sample	Deploy and verify one report	2026-12-01T16:55:42.3058380Z env:
 sample	Deploy and verify one report	2026-12-01T16:55:42.3058898Z   AWS_REGION: us-east-1
-sample	Deploy and verify one report	2026-12-01T16:55:42.3059899Z   RUNTIME_ROLE: arn:aws:iam::146183084568:role/ai-review-bench-github-RuntimeRole-LD23ZwKP30c1
+sample	Deploy and verify one report	2026-12-01T16:55:42.3059899Z   RUNTIME_ROLE: arn:aws:iam::<aws-account-id>:role/ai-review-bench-github-RuntimeRole-LD23ZwKP30c1
 sample	Deploy and verify one report	2026-12-01T16:55:42.3061135Z   STACK: ai-review-bench
 sample	Deploy and verify one report	2026-12-01T16:55:42.3061770Z   AWS_DEFAULT_REGION: us-east-1
 sample	Deploy and verify one report	2026-12-01T16:55:42.3062741Z   AWS_ACCESS_KEY_ID: ***
